@@ -15,6 +15,8 @@
  *
  */ 
 package org.apache.bcel.verifier.exc;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /**
@@ -33,12 +35,16 @@ public abstract class VerificationException extends VerifierConstraintViolatedEx
 	/**
 	 * Constructs a new VerificationException with null as its error message string.
 	 */
+	@SideEffectFree
+	@Impure
 	VerificationException(){
 		super();
 	}
 	/**
 	 * Constructs a new VerificationException with the specified error message.
 	 */
+	@SideEffectFree
+	@Impure
 	VerificationException(String message){
 		super(message);
 	}

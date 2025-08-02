@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * LSUB - Substract longs
@@ -26,6 +28,8 @@ package org.apache.bcel.generic;
  */
 public class LSUB extends ArithmeticInstruction {
 
+    @SideEffectFree
+    @Impure
     public LSUB() {
         super(org.apache.bcel.Constants.LSUB);
     }
@@ -39,6 +43,7 @@ public class LSUB extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

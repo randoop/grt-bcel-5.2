@@ -16,6 +16,10 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -38,6 +42,8 @@ public final class ConstantString extends Constant implements ConstantObject {
     /**
      * Initialize from another object.
      */
+    @SideEffectFree
+    @Impure
     public ConstantString(ConstantString c) {
         this(c.getStringIndex());
     }
@@ -49,6 +55,7 @@ public final class ConstantString extends Constant implements ConstantObject {
      * @param file Input stream
      * @throws IOException
      */
+    @Impure
     ConstantString(DataInputStream file) throws IOException {
         this(file.readUnsignedShort());
     }
@@ -57,6 +64,8 @@ public final class ConstantString extends Constant implements ConstantObject {
     /**
      * @param string_index Index of Constant_Utf8 in constant pool
      */
+    @SideEffectFree
+    @Impure
     public ConstantString(int string_index) {
         super(Constants.CONSTANT_String);
         this.string_index = string_index;
@@ -70,6 +79,7 @@ public final class ConstantString extends Constant implements ConstantObject {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitConstantString(this);
     }
@@ -81,6 +91,7 @@ public final class ConstantString extends Constant implements ConstantObject {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         file.writeByte(tag);
         file.writeShort(string_index);
@@ -90,6 +101,7 @@ public final class ConstantString extends Constant implements ConstantObject {
     /**
      * @return Index in constant pool of the string (ConstantUtf8).
      */
+    @Pure
     public final int getStringIndex() {
         return string_index;
     }
@@ -98,6 +110,7 @@ public final class ConstantString extends Constant implements ConstantObject {
     /**
      * @param string_index the index into the constant of the string value
      */
+    @Impure
     public final void setStringIndex( int string_index ) {
         this.string_index = string_index;
     }
@@ -106,6 +119,7 @@ public final class ConstantString extends Constant implements ConstantObject {
     /**
      * @return String representation.
      */
+    @SideEffectFree
     public final String toString() {
         return super.toString() + "(string_index = " + string_index + ")";
     }
@@ -113,6 +127,9 @@ public final class ConstantString extends Constant implements ConstantObject {
 
     /** @return String object
      */
+    @Pure
+    @Deterministic
+    @Impure
     public Object getConstantValue( ConstantPool cp ) {
         Constant c = cp.getConstant(string_index, Constants.CONSTANT_Utf8);
         return ((ConstantUtf8) c).getBytes();
@@ -121,6 +138,9 @@ public final class ConstantString extends Constant implements ConstantObject {
 
     /** @return dereferenced string
      */
+    @Pure
+    @Deterministic
+    @Impure
     public String getBytes( ConstantPool cp ) {
         return (String) getConstantValue(cp);
     }

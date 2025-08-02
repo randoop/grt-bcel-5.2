@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -43,6 +46,7 @@ public final class StackMapType implements Cloneable {
      * @param file Input stream
      * @throws IOException
      */
+    @Impure
     StackMapType(DataInputStream file, ConstantPool constant_pool) throws IOException {
         this(file.readByte(), -1, constant_pool);
         if (hasIndex()) {
@@ -56,6 +60,7 @@ public final class StackMapType implements Cloneable {
      * @param type type tag as defined in the Constants interface
      * @param index index to constant pool, or byte code offset
      */
+    @Impure
     public StackMapType(byte type, int index, ConstantPool constant_pool) {
         setType(type);
         setIndex(index);
@@ -63,6 +68,7 @@ public final class StackMapType implements Cloneable {
     }
 
 
+    @Impure
     public void setType( byte t ) {
         if ((t < Constants.ITEM_Bogus) || (t > Constants.ITEM_NewObject)) {
             throw new RuntimeException("Illegal type for StackMapType: " + t);
@@ -71,11 +77,13 @@ public final class StackMapType implements Cloneable {
     }
 
 
+    @Pure
     public byte getType() {
         return type;
     }
 
 
+    @Impure
     public void setIndex( int t ) {
         index = t;
     }
@@ -84,6 +92,7 @@ public final class StackMapType implements Cloneable {
     /** @return index to constant pool if type == ITEM_Object, or offset
      * in byte code, if type == ITEM_NewObject, and -1 otherwise
      */
+    @Pure
     public int getIndex() {
         return index;
     }
@@ -95,6 +104,7 @@ public final class StackMapType implements Cloneable {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         file.writeByte(type);
         if (hasIndex()) {
@@ -105,11 +115,13 @@ public final class StackMapType implements Cloneable {
 
     /** @return true, if type is either ITEM_Object or ITEM_NewObject
      */
+    @Pure
     public final boolean hasIndex() {
         return ((type == Constants.ITEM_Object) || (type == Constants.ITEM_NewObject));
     }
 
 
+    @Impure
     private String printIndex() {
         if (type == Constants.ITEM_Object) {
             if (index < 0) {
@@ -127,6 +139,7 @@ public final class StackMapType implements Cloneable {
     /**
      * @return String representation
      */
+    @Impure
     public final String toString() {
         return "(type=" + Constants.ITEM_NAMES[type] + printIndex() + ")";
     }
@@ -135,6 +148,7 @@ public final class StackMapType implements Cloneable {
     /**
      * @return deep copy of this object
      */
+    @SideEffectFree
     public StackMapType copy() {
         try {
             return (StackMapType) clone();
@@ -147,6 +161,7 @@ public final class StackMapType implements Cloneable {
     /**
      * @return Constant pool used by this object.
      */
+    @Pure
     public final ConstantPool getConstantPool() {
         return constant_pool;
     }
@@ -155,6 +170,7 @@ public final class StackMapType implements Cloneable {
     /**
      * @param constant_pool Constant pool to be used for this object.
      */
+    @Impure
     public final void setConstantPool( ConstantPool constant_pool ) {
         this.constant_pool = constant_pool;
     }

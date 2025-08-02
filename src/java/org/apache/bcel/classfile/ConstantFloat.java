@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -38,6 +41,8 @@ public final class ConstantFloat extends Constant implements ConstantObject {
     /** 
      * @param bytes Data
      */
+    @SideEffectFree
+    @Impure
     public ConstantFloat(float bytes) {
         super(Constants.CONSTANT_Float);
         this.bytes = bytes;
@@ -48,6 +53,8 @@ public final class ConstantFloat extends Constant implements ConstantObject {
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use clone() for a physical copy.
      */
+    @SideEffectFree
+    @Impure
     public ConstantFloat(ConstantFloat c) {
         this(c.getBytes());
     }
@@ -59,6 +66,7 @@ public final class ConstantFloat extends Constant implements ConstantObject {
      * @param file Input stream
      * @throws IOException
      */
+    @Impure
     ConstantFloat(DataInputStream file) throws IOException {
         this(file.readFloat());
     }
@@ -71,6 +79,7 @@ public final class ConstantFloat extends Constant implements ConstantObject {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitConstantFloat(this);
     }
@@ -82,6 +91,7 @@ public final class ConstantFloat extends Constant implements ConstantObject {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         file.writeByte(tag);
         file.writeFloat(bytes);
@@ -91,6 +101,7 @@ public final class ConstantFloat extends Constant implements ConstantObject {
     /**
      * @return data, i.e., 4 bytes.
      */
+    @Pure
     public final float getBytes() {
         return bytes;
     }
@@ -99,6 +110,7 @@ public final class ConstantFloat extends Constant implements ConstantObject {
     /**
      * @param bytes the raw bytes that represent this float
      */
+    @Impure
     public final void setBytes( float bytes ) {
         this.bytes = bytes;
     }
@@ -107,6 +119,7 @@ public final class ConstantFloat extends Constant implements ConstantObject {
     /**
      * @return String representation.
      */
+    @SideEffectFree
     public final String toString() {
         return super.toString() + "(bytes = " + bytes + ")";
     }
@@ -114,6 +127,7 @@ public final class ConstantFloat extends Constant implements ConstantObject {
 
     /** @return Float object
      */
+    @Impure
     public Object getConstantValue( ConstantPool cp ) {
         return new Float(bytes);
     }

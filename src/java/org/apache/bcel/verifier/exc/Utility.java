@@ -17,6 +17,8 @@
 package org.apache.bcel.verifier.exc;
 
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 
@@ -28,9 +30,11 @@ import java.io.StringWriter;
  */
 public final class Utility{
 	/** This class is not instantiable. */
+	@SideEffectFree
 	private Utility(){}
 
 	/** This method returns the stack trace of a Throwable instance as a String. */
+	@Impure
 	public static String getStackTrace(Throwable t){
 		StringWriter sw = new StringWriter();
 		PrintWriter pw = new PrintWriter(sw);

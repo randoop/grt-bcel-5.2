@@ -15,6 +15,10 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Super class for instructions dealing with array access such as IALOAD.
@@ -29,6 +33,8 @@ public abstract class ArrayInstruction extends Instruction implements ExceptionT
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     ArrayInstruction() {
     }
 
@@ -36,11 +42,14 @@ public abstract class ArrayInstruction extends Instruction implements ExceptionT
     /**
      * @param opcode of instruction
      */
+    @SideEffectFree
+    @Impure
     protected ArrayInstruction(short opcode) {
         super(opcode, (short) 1);
     }
 
 
+    @Pure
     public Class[] getExceptions() {
         return org.apache.bcel.ExceptionConstants.EXCS_ARRAY_EXCEPTION;
     }
@@ -48,6 +57,8 @@ public abstract class ArrayInstruction extends Instruction implements ExceptionT
 
     /** @return type associated with the instruction
      */
+    @Pure
+    @Deterministic
     public Type getType( ConstantPoolGen cp ) {
         switch (opcode) {
             case org.apache.bcel.Constants.IALOAD:

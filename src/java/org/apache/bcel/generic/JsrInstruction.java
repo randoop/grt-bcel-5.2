@@ -15,6 +15,9 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * Super class for JSR - Jump to subroutine
@@ -25,6 +28,7 @@ package org.apache.bcel.generic;
 public abstract class JsrInstruction extends BranchInstruction implements UnconditionalBranch,
         TypedInstruction, StackProducer {
 
+    @Impure
     JsrInstruction(short opcode, InstructionHandle target) {
         super(opcode, target);
     }
@@ -34,12 +38,16 @@ public abstract class JsrInstruction extends BranchInstruction implements Uncond
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     JsrInstruction() {
     }
 
 
     /** @return return address type
      */
+    @SideEffectFree
+    @Impure
     public Type getType( ConstantPoolGen cp ) {
         return new ReturnaddressType(physicalSuccessor());
     }
@@ -56,6 +64,8 @@ public abstract class JsrInstruction extends BranchInstruction implements Uncond
      * @return an InstructionHandle to the "next" instruction that
      * will be executed when RETurned from a subroutine.
      */
+    @Pure
+    @Impure
     public InstructionHandle physicalSuccessor() {
         InstructionHandle ih = this.target;
         // Rewind!

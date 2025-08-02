@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * SWAP - Swa top operand stack word
@@ -25,6 +27,8 @@ package org.apache.bcel.generic;
  */
 public class SWAP extends StackInstruction implements StackConsumer, StackProducer {
 
+    @SideEffectFree
+    @Impure
     public SWAP() {
         super(org.apache.bcel.Constants.SWAP);
     }
@@ -38,6 +42,7 @@ public class SWAP extends StackInstruction implements StackConsumer, StackProduc
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackConsumer(this);
         v.visitStackProducer(this);

@@ -17,6 +17,10 @@
 package org.apache.bcel.verifier.statics;
 
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Deterministic;
 import org.apache.bcel.classfile.Code;
 import org.apache.bcel.classfile.CodeException;
 import org.apache.bcel.classfile.ConstantClass;
@@ -78,6 +82,7 @@ public class StringRepresentation extends org.apache.bcel.classfile.EmptyVisitor
      *
      * @see #toString()
      */
+    @Impure
     public StringRepresentation(Node n) {
         this.n = n;
         n.accept(this); // assign a string representation to field 'tostring' if we know n's class.
@@ -86,6 +91,8 @@ public class StringRepresentation extends org.apache.bcel.classfile.EmptyVisitor
     /**
      * Returns the String representation.
      */
+    @Pure
+    @Deterministic
     public String toString() {
 // The run-time check below is needed because we don't want to omit inheritance
 // of "EmptyVisitor" and provide a thousand empty methods.
@@ -103,6 +110,7 @@ public class StringRepresentation extends org.apache.bcel.classfile.EmptyVisitor
      * this is obj.toString() if it does not throw any RuntimeException,
      * or else it is a string derived only from obj's class name.
      */
+    @SideEffectFree
     private String toString(Node obj) {
         String ret;
         try {
@@ -122,127 +130,158 @@ public class StringRepresentation extends org.apache.bcel.classfile.EmptyVisitor
     // We don't of course need to call some default implementation:
     // e.g. we could also simply output "Code" instead of a possibly
     // lengthy Code attribute's toString().
+    @Impure
     public void visitCode(Code obj) {
         //tostring = toString(obj);
         tostring = "<CODE>"; // We don't need real code outputs.
     }
 
+    @Impure
     public void visitCodeException(CodeException obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitConstantClass(ConstantClass obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitConstantDouble(ConstantDouble obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitConstantFieldref(ConstantFieldref obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitConstantFloat(ConstantFloat obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitConstantInteger(ConstantInteger obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitConstantInterfaceMethodref(ConstantInterfaceMethodref obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitConstantLong(ConstantLong obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitConstantMethodref(ConstantMethodref obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitConstantNameAndType(ConstantNameAndType obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitConstantPool(ConstantPool obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitConstantString(ConstantString obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitConstantUtf8(ConstantUtf8 obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitConstantValue(ConstantValue obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitDeprecated(Deprecated obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitExceptionTable(ExceptionTable obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitField(Field obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitInnerClass(InnerClass obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitInnerClasses(InnerClasses obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitJavaClass(JavaClass obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitLineNumber(LineNumber obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitLineNumberTable(LineNumberTable obj) {
         tostring = "<LineNumberTable: " + toString(obj) + ">";
     }
 
+    @Impure
     public void visitLocalVariable(LocalVariable obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitLocalVariableTable(LocalVariableTable obj) {
         tostring = "<LocalVariableTable: " + toString(obj) + ">";
     }
 
+    @Impure
     public void visitMethod(Method obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitSignature(Signature obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitSourceFile(SourceFile obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitStackMap(StackMap obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitSynthetic(Synthetic obj) {
         tostring = toString(obj);
     }
 
+    @Impure
     public void visitUnknown(Unknown obj) {
         tostring = toString(obj);
     }

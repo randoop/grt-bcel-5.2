@@ -15,6 +15,9 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /** 
  * ACONST_NULL - Push null reference
@@ -28,6 +31,8 @@ public class ACONST_NULL extends Instruction implements PushInstruction, TypedIn
     /** 
      * Push null reference
      */
+    @SideEffectFree
+    @Impure
     public ACONST_NULL() {
         super(org.apache.bcel.Constants.ACONST_NULL, (short) 1);
     }
@@ -35,6 +40,7 @@ public class ACONST_NULL extends Instruction implements PushInstruction, TypedIn
 
     /** @return Type.NULL
      */
+    @Pure
     public Type getType( ConstantPoolGen cp ) {
         return Type.NULL;
     }
@@ -48,6 +54,7 @@ public class ACONST_NULL extends Instruction implements PushInstruction, TypedIn
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackProducer(this);
         v.visitPushInstruction(this);

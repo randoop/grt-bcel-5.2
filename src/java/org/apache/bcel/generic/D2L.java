@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * D2L - Convert double to long
@@ -27,6 +29,8 @@ public class D2L extends ConversionInstruction {
 
     /** Convert double to long
      */
+    @SideEffectFree
+    @Impure
     public D2L() {
         super(org.apache.bcel.Constants.D2L);
     }
@@ -40,6 +44,7 @@ public class D2L extends ConversionInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * LOR - Bitwise OR long
@@ -25,6 +27,8 @@ package org.apache.bcel.generic;
  */
 public class LOR extends ArithmeticInstruction {
 
+    @SideEffectFree
+    @Impure
     public LOR() {
         super(org.apache.bcel.Constants.LOR);
     }
@@ -38,6 +42,7 @@ public class LOR extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

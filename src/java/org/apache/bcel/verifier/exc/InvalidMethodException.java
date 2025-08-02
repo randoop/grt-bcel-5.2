@@ -15,6 +15,7 @@
  *
  */ 
 package org.apache.bcel.verifier.exc;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * Instances of this class are thrown by BCEL's class file verifier "JustIce"
@@ -26,6 +27,7 @@ package org.apache.bcel.verifier.exc;
 public class InvalidMethodException extends RuntimeException{
 	
 	/** Constructs an InvalidMethodException with the specified detail message. */
+	@SideEffectFree
 	public InvalidMethodException(String message){
 		super(message);
 	}

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -38,6 +41,8 @@ public final class ConstantUtf8 extends Constant {
     /**
      * Initialize from another object.
      */
+    @SideEffectFree
+    @Impure
     public ConstantUtf8(ConstantUtf8 c) {
         this(c.getBytes());
     }
@@ -49,6 +54,7 @@ public final class ConstantUtf8 extends Constant {
      * @param file Input stream
      * @throws IOException
      */
+    @Impure
     ConstantUtf8(DataInputStream file) throws IOException {
         super(Constants.CONSTANT_Utf8);
         bytes = file.readUTF();
@@ -58,6 +64,8 @@ public final class ConstantUtf8 extends Constant {
     /**
      * @param bytes Data
      */
+    @SideEffectFree
+    @Impure
     public ConstantUtf8(String bytes) {
         super(Constants.CONSTANT_Utf8);
         if (bytes == null) {
@@ -74,6 +82,7 @@ public final class ConstantUtf8 extends Constant {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitConstantUtf8(this);
     }
@@ -85,6 +94,7 @@ public final class ConstantUtf8 extends Constant {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         file.writeByte(tag);
         file.writeUTF(bytes);
@@ -94,6 +104,7 @@ public final class ConstantUtf8 extends Constant {
     /**
      * @return Data converted to string.
      */
+    @Pure
     public final String getBytes() {
         return bytes;
     }
@@ -102,6 +113,7 @@ public final class ConstantUtf8 extends Constant {
     /**
      * @param bytes the raw bytes of this Utf-8
      */
+    @Impure
     public final void setBytes( String bytes ) {
         this.bytes = bytes;
     }
@@ -110,6 +122,7 @@ public final class ConstantUtf8 extends Constant {
     /**
      * @return String representation
      */
+    @Impure
     public final String toString() {
         return super.toString() + "(\"" + Utility.replace(bytes, "\n", "\\n") + "\")";
     }

@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * AALOAD - Load reference from array
@@ -27,6 +29,8 @@ public class AALOAD extends ArrayInstruction implements StackProducer {
 
     /** Load reference from array
      */
+    @SideEffectFree
+    @Impure
     public AALOAD() {
         super(org.apache.bcel.Constants.AALOAD);
     }
@@ -40,6 +44,7 @@ public class AALOAD extends ArrayInstruction implements StackProducer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackProducer(this);
         v.visitExceptionThrower(this);

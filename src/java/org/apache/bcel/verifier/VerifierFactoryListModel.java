@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.verifier;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import javax.swing.event.ListDataEvent;
 
 /**
@@ -32,12 +35,14 @@ public class VerifierFactoryListModel implements org.apache.bcel.verifier.Verifi
     private java.util.TreeSet cache = new java.util.TreeSet();
 
 
+    @Impure
     public VerifierFactoryListModel() {
         VerifierFactory.attach(this);
         update(null); // fill cache.
     }
 
 
+    @Impure
     public synchronized void update( String s ) {
         int size = listeners.size();
         Verifier[] verifiers = VerifierFactory.getVerifiers();
@@ -54,21 +59,25 @@ public class VerifierFactoryListModel implements org.apache.bcel.verifier.Verifi
     }
 
 
+    @Impure
     public synchronized void addListDataListener( javax.swing.event.ListDataListener l ) {
         listeners.add(l);
     }
 
 
+    @Impure
     public synchronized void removeListDataListener( javax.swing.event.ListDataListener l ) {
         listeners.remove(l);
     }
 
 
+    @Pure
     public synchronized int getSize() {
         return cache.size();
     }
 
 
+    @SideEffectFree
     public synchronized Object getElementAt( int index ) {
         return (cache.toArray())[index];
     }

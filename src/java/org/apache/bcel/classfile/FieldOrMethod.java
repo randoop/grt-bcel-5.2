@@ -16,6 +16,10 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -36,6 +40,8 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
     protected ConstantPool constant_pool;
 
 
+    @SideEffectFree
+    @Impure
     FieldOrMethod() {
     }
 
@@ -44,6 +50,7 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use clone() for a physical copy.
      */
+    @Impure
     protected FieldOrMethod(FieldOrMethod c) {
         this(c.getAccessFlags(), c.getNameIndex(), c.getSignatureIndex(), c.getAttributes(), c
                 .getConstantPool());
@@ -56,6 +63,7 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
      * @throws IOException
      * @throws ClassFormatException
      */
+    @Impure
     protected FieldOrMethod(DataInputStream file, ConstantPool constant_pool) throws IOException,
             ClassFormatException {
         this(file.readUnsignedShort(), file.readUnsignedShort(), file.readUnsignedShort(), null,
@@ -75,6 +83,7 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
      * @param attributes Collection of attributes
      * @param constant_pool Array of constants
      */
+    @Impure
     protected FieldOrMethod(int access_flags, int name_index, int signature_index,
             Attribute[] attributes, ConstantPool constant_pool) {
         this.access_flags = access_flags;
@@ -91,6 +100,7 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         file.writeShort(access_flags);
         file.writeShort(name_index);
@@ -105,6 +115,7 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
     /**
      * @return Collection of object attributes.
      */
+    @Pure
     public final Attribute[] getAttributes() {
         return attributes;
     }
@@ -113,6 +124,7 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
     /**
      * @param attributes Collection of object attributes.
      */
+    @Impure
     public final void setAttributes( Attribute[] attributes ) {
         this.attributes = attributes;
         attributes_count = (attributes == null) ? 0 : attributes.length;
@@ -122,6 +134,7 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
     /**
      * @return Constant pool used by this object.
      */
+    @Pure
     public final ConstantPool getConstantPool() {
         return constant_pool;
     }
@@ -130,6 +143,7 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
     /**
      * @param constant_pool Constant pool to be used for this object.
      */
+    @Impure
     public final void setConstantPool( ConstantPool constant_pool ) {
         this.constant_pool = constant_pool;
     }
@@ -138,6 +152,7 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
     /**
      * @return Index in constant pool of object's name.
      */
+    @Pure
     public final int getNameIndex() {
         return name_index;
     }
@@ -146,6 +161,7 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
     /**
      * @param name_index Index in constant pool of object's name.
      */
+    @Impure
     public final void setNameIndex( int name_index ) {
         this.name_index = name_index;
     }
@@ -154,6 +170,7 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
     /**
      * @return Index in constant pool of field signature.
      */
+    @Pure
     public final int getSignatureIndex() {
         return signature_index;
     }
@@ -162,6 +179,7 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
     /**
      * @param signature_index Index in constant pool of field signature.
      */
+    @Impure
     public final void setSignatureIndex( int signature_index ) {
         this.signature_index = signature_index;
     }
@@ -170,6 +188,9 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
     /**
      * @return Name of object, i.e., method name or field name
      */
+    @Pure
+    @Deterministic
+    @Impure
     public final String getName() {
         ConstantUtf8 c;
         c = (ConstantUtf8) constant_pool.getConstant(name_index, Constants.CONSTANT_Utf8);
@@ -180,6 +201,9 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
     /**
      * @return String representation of object's type signature (java style)
      */
+    @Pure
+    @Deterministic
+    @Impure
     public final String getSignature() {
         ConstantUtf8 c;
         c = (ConstantUtf8) constant_pool.getConstant(signature_index, Constants.CONSTANT_Utf8);
@@ -190,6 +214,7 @@ public abstract class FieldOrMethod extends AccessFlags implements Cloneable, No
     /**
      * @return deep copy of this field
      */
+    @Impure
     protected FieldOrMethod copy_( ConstantPool _constant_pool ) {
         try {
             FieldOrMethod c = (FieldOrMethod) clone();

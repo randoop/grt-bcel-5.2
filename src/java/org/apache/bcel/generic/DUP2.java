@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * DUP2 - Duplicate two top operand stack words
@@ -25,6 +27,8 @@ package org.apache.bcel.generic;
  */
 public class DUP2 extends StackInstruction implements PushInstruction {
 
+    @SideEffectFree
+    @Impure
     public DUP2() {
         super(org.apache.bcel.Constants.DUP2);
     }
@@ -38,6 +42,7 @@ public class DUP2 extends StackInstruction implements PushInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackProducer(this);
         v.visitPushInstruction(this);

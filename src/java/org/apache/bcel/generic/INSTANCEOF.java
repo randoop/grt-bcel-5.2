@@ -15,6 +15,9 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /** 
  * INSTANCEOF - Determine if object is of given type
@@ -30,20 +33,25 @@ public class INSTANCEOF extends CPInstruction implements LoadClass, ExceptionThr
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     INSTANCEOF() {
     }
 
 
+    @Impure
     public INSTANCEOF(int index) {
         super(org.apache.bcel.Constants.INSTANCEOF, index);
     }
 
 
+    @Pure
     public Class[] getExceptions() {
         return org.apache.bcel.ExceptionConstants.EXCS_CLASS_AND_INTERFACE_RESOLUTION;
     }
 
 
+    @Impure
     public ObjectType getLoadClassType( ConstantPoolGen cpg ) {
         Type t = getType(cpg);
         if (t instanceof ArrayType) {
@@ -61,6 +69,7 @@ public class INSTANCEOF extends CPInstruction implements LoadClass, ExceptionThr
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitLoadClass(this);
         v.visitExceptionThrower(this);

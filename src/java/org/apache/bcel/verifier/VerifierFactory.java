@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.verifier;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -47,6 +49,7 @@ public class VerifierFactory {
     /**
      * The VerifierFactory is not instantiable.
      */
+    @SideEffectFree
     private VerifierFactory() {
     }
 
@@ -56,6 +59,7 @@ public class VerifierFactory {
      * Possibly a new Verifier object is transparently created.
      * @return the (only) verifier responsible for the class with the given name.
      */
+    @Impure
     public static Verifier getVerifier( String fully_qualified_classname ) {
         Verifier v = (Verifier) (hashMap.get(fully_qualified_classname));
         if (v == null) {
@@ -70,6 +74,7 @@ public class VerifierFactory {
     /**
      * Notifies the observers of a newly generated Verifier.
      */
+    @Impure
     private static void notify( String fully_qualified_classname ) {
         // notify the observers
         Iterator i = observers.iterator();
@@ -87,6 +92,7 @@ public class VerifierFactory {
      * and if you want to verify the transitive hull of
      * referenced class files.
      */
+    @SideEffectFree
     public static Verifier[] getVerifiers() {
         Verifier[] vs = new Verifier[hashMap.values().size()];
         return (Verifier[]) (hashMap.values().toArray(vs)); // Because vs is big enough, vs is used to store the values into and returned!
@@ -96,6 +102,7 @@ public class VerifierFactory {
     /**
      * Adds the VerifierFactoryObserver o to the list of observers.
      */
+    @Impure
     public static void attach( VerifierFactoryObserver o ) {
         observers.add(o);
     }
@@ -104,6 +111,7 @@ public class VerifierFactory {
     /**
      * Removes the VerifierFactoryObserver o from the list of observers.
      */
+    @Impure
     public static void detach( VerifierFactoryObserver o ) {
         observers.remove(o);
     }

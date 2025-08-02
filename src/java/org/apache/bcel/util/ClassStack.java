@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Stack;
 import org.apache.bcel.classfile.JavaClass;
 
@@ -31,21 +33,25 @@ public class ClassStack implements java.io.Serializable {
     private Stack stack = new Stack();
 
 
+    @Impure
     public void push( JavaClass clazz ) {
         stack.push(clazz);
     }
 
 
+    @Impure
     public JavaClass pop() {
         return (JavaClass) stack.pop();
     }
 
 
+    @Pure
     public JavaClass top() {
         return (JavaClass) stack.peek();
     }
 
 
+    @Pure
     public boolean empty() {
         return stack.empty();
     }

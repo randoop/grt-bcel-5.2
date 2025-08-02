@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.DataOutputStream;
 import java.io.IOException;
 
@@ -31,10 +33,13 @@ public class JSR extends JsrInstruction implements VariableLengthInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     JSR() {
     }
 
 
+    @Impure
     public JSR(InstructionHandle target) {
         super(org.apache.bcel.Constants.JSR, target);
     }
@@ -44,6 +49,7 @@ public class JSR extends JsrInstruction implements VariableLengthInstruction {
      * Dump instruction as byte code to stream out.
      * @param out Output stream
      */
+    @Impure
     public void dump( DataOutputStream out ) throws IOException {
         index = getTargetOffset();
         if (opcode == org.apache.bcel.Constants.JSR) {
@@ -56,6 +62,7 @@ public class JSR extends JsrInstruction implements VariableLengthInstruction {
     }
 
 
+    @Impure
     protected int updatePosition( int offset, int max_offset ) {
         int i = getTargetOffset(); // Depending on old position value
         position += offset; // Position may be shifted by preceding expansions
@@ -76,6 +83,7 @@ public class JSR extends JsrInstruction implements VariableLengthInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackProducer(this);
         v.visitVariableLengthInstruction(this);

@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * FADD - Add floats
@@ -27,6 +29,8 @@ public class FADD extends ArithmeticInstruction {
 
     /** Add floats
      */
+    @SideEffectFree
+    @Impure
     public FADD() {
         super(org.apache.bcel.Constants.FADD);
     }
@@ -40,6 +44,7 @@ public class FADD extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * I2L - Convert int to long
@@ -27,6 +29,8 @@ public class I2L extends ConversionInstruction {
 
     /** Convert int to long
      */
+    @SideEffectFree
+    @Impure
     public I2L() {
         super(org.apache.bcel.Constants.I2L);
     }
@@ -40,6 +44,7 @@ public class I2L extends ConversionInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

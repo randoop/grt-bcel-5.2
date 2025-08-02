@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import org.apache.bcel.util.ByteSequence;
@@ -32,10 +34,13 @@ public class JSR_W extends JsrInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     JSR_W() {
     }
 
 
+    @Impure
     public JSR_W(InstructionHandle target) {
         super(org.apache.bcel.Constants.JSR_W, target);
         length = 5;
@@ -46,6 +51,7 @@ public class JSR_W extends JsrInstruction {
      * Dump instruction as byte code to stream out.
      * @param out Output stream
      */
+    @Impure
     public void dump( DataOutputStream out ) throws IOException {
         index = getTargetOffset();
         out.writeByte(opcode);
@@ -56,6 +62,7 @@ public class JSR_W extends JsrInstruction {
     /**
      * Read needed data (e.g. index) from file.
      */
+    @Impure
     protected void initFromFile( ByteSequence bytes, boolean wide ) throws IOException {
         index = bytes.readInt();
         length = 5;
@@ -70,6 +77,7 @@ public class JSR_W extends JsrInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackProducer(this);
         v.visitBranchInstruction(this);

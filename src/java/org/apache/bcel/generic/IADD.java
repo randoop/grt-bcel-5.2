@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * IADD - Add ints
@@ -27,6 +29,8 @@ public class IADD extends ArithmeticInstruction {
 
     /** Add ints
      */
+    @SideEffectFree
+    @Impure
     public IADD() {
         super(org.apache.bcel.Constants.IADD);
     }
@@ -40,6 +44,7 @@ public class IADD extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

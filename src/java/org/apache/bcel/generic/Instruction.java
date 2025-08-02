@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.Serializable;
@@ -41,10 +44,12 @@ public abstract class Instruction implements Cloneable, Serializable {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
     Instruction() {
     }
 
 
+    @SideEffectFree
     public Instruction(short opcode, short length) {
         this.length = length;
         this.opcode = opcode;
@@ -55,6 +60,7 @@ public abstract class Instruction implements Cloneable, Serializable {
      * Dump instruction as byte code to stream out.
      * @param out Output stream
      */
+    @Impure
     public void dump( DataOutputStream out ) throws IOException {
         out.writeByte(opcode); // Common for all instructions
     }
@@ -62,6 +68,7 @@ public abstract class Instruction implements Cloneable, Serializable {
 
     /** @return name of instruction, i.e., opcode name
      */
+    @Pure
     public String getName() {
         return Constants.OPCODE_NAMES[opcode];
     }
@@ -76,6 +83,7 @@ public abstract class Instruction implements Cloneable, Serializable {
      * @param verbose long/short format switch
      * @return mnemonic for instruction
      */
+    @Impure
     public String toString( boolean verbose ) {
         if (verbose) {
             return getName() + "[" + opcode + "](" + length + ")";
@@ -88,6 +96,7 @@ public abstract class Instruction implements Cloneable, Serializable {
     /**
      * @return mnemonic for instruction in verbose format
      */
+    @Impure
     public String toString() {
         return toString(true);
     }
@@ -96,6 +105,7 @@ public abstract class Instruction implements Cloneable, Serializable {
     /**
      * @return mnemonic for instruction with sumbolic references resolved
      */
+    @Impure
     public String toString( ConstantPool cp ) {
         return toString(false);
     }
@@ -109,6 +119,7 @@ public abstract class Instruction implements Cloneable, Serializable {
      * @see BranchInstruction
      * @return (shallow) copy of an instruction
      */
+    @Impure
     public Instruction copy() {
         Instruction i = null;
         // "Constant" instruction, no need to duplicate
@@ -131,6 +142,7 @@ public abstract class Instruction implements Cloneable, Serializable {
      * @param bytes byte sequence to read from
      * @param wide "wide" instruction flag
      */
+    @Impure
     protected void initFromFile( ByteSequence bytes, boolean wide ) throws IOException {
     }
 
@@ -142,6 +154,7 @@ public abstract class Instruction implements Cloneable, Serializable {
      * @param bytes input stream bytes
      * @return instruction object being read
      */
+    @Impure
     public static final Instruction readInstruction( ByteSequence bytes ) throws IOException {
         boolean wide = false;
         short opcode = (short) bytes.readUnsignedByte();
@@ -180,6 +193,7 @@ public abstract class Instruction implements Cloneable, Serializable {
     }
 
 
+    @Impure
     private static final String className( short opcode ) {
         String name = Constants.OPCODE_NAMES[opcode].toUpperCase(Locale.ENGLISH);
         /* ICONST_0, etc. will be shortened to ICONST, etc., since ICONST_0 and the like
@@ -208,6 +222,7 @@ public abstract class Instruction implements Cloneable, Serializable {
      *  @return Number of words consumed from stack by this instruction,
      * or Constants.UNPREDICTABLE, if this can not be computed statically
      */
+    @Impure
     public int consumeStack( ConstantPoolGen cpg ) {
         return Constants.CONSUME_STACK[opcode];
     }
@@ -220,6 +235,7 @@ public abstract class Instruction implements Cloneable, Serializable {
      * @return Number of words produced onto stack by this instruction,
      * or Constants.UNPREDICTABLE, if this can not be computed statically
      */
+    @Impure
     public int produceStack( ConstantPoolGen cpg ) {
         return Constants.PRODUCE_STACK[opcode];
     }
@@ -228,6 +244,7 @@ public abstract class Instruction implements Cloneable, Serializable {
     /**
      * @return this instructions opcode
      */
+    @Pure
     public short getOpcode() {
         return opcode;
     }
@@ -236,6 +253,7 @@ public abstract class Instruction implements Cloneable, Serializable {
     /**
      * @return length (in bytes) of instruction
      */
+    @Pure
     public int getLength() {
         return length;
     }
@@ -244,6 +262,7 @@ public abstract class Instruction implements Cloneable, Serializable {
     /**
      * Needed in readInstruction.
      */
+    @Impure
     private void setOpcode( short opcode ) {
         this.opcode = opcode;
     }
@@ -251,6 +270,7 @@ public abstract class Instruction implements Cloneable, Serializable {
 
     /** Some instructions may be reused, so don't do anything by default.
      */
+    @Impure
     void dispose() {
     }
 
@@ -263,6 +283,7 @@ public abstract class Instruction implements Cloneable, Serializable {
      *
      * @param v Visitor object
      */
+    @Impure
     public abstract void accept( Visitor v );
 
 
@@ -271,6 +292,7 @@ public abstract class Instruction implements Cloneable, Serializable {
      *
      * @return currently used comparator for equals()
      */
+    @Pure
     public static InstructionComparator getComparator() {
         return cmp;
     }
@@ -278,6 +300,7 @@ public abstract class Instruction implements Cloneable, Serializable {
 
     /** Set comparator to be used for equals().
      */
+    @Impure
     public static void setComparator( InstructionComparator c ) {
         cmp = c;
     }
@@ -286,6 +309,7 @@ public abstract class Instruction implements Cloneable, Serializable {
     /** Check for equality, delegated to comparator
      * @return true if that is an Instruction and has the same opcode
      */
+    @Impure
     public boolean equals( Object that ) {
         return (that instanceof Instruction) ? cmp.equals(this, (Instruction) that) : false;
     }

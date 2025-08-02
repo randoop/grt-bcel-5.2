@@ -15,6 +15,8 @@
  *
  */ 
 package org.apache.bcel.verifier.exc;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /**
@@ -29,6 +31,8 @@ public class LoadingException extends VerifierConstraintViolatedException{
 	/**
 	 * Constructs a new LoadingException with null as its error message string.
 	 */
+	@SideEffectFree
+	@Impure
 	public LoadingException(){
 		super();
 	}
@@ -36,6 +40,8 @@ public class LoadingException extends VerifierConstraintViolatedException{
 	/**
 	 * Constructs a new LoadingException with the specified error message.
 	 */
+	@SideEffectFree
+	@Impure
 	public LoadingException(String message){
 		super (message);
 	}

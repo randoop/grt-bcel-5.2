@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.IOException;
 import org.apache.bcel.util.ByteSequence;
 
@@ -33,10 +35,13 @@ public class LDC_W extends LDC {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     LDC_W() {
     }
 
 
+    @Impure
     public LDC_W(int index) {
         super(index);
     }
@@ -45,6 +50,7 @@ public class LDC_W extends LDC {
     /**
      * Read needed data (i.e., index) from file.
      */
+    @Impure
     protected void initFromFile( ByteSequence bytes, boolean wide ) throws IOException {
         setIndex(bytes.readUnsignedShort());
         // Override just in case it has been changed

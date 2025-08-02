@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
@@ -42,6 +45,7 @@ public class ClassLoaderRepository implements Repository {
     private Map loadedClasses = new HashMap(); // CLASSNAME X JAVACLASS
 
 
+    @SideEffectFree
     public ClassLoaderRepository(java.lang.ClassLoader loader) {
         this.loader = loader;
     }
@@ -50,6 +54,7 @@ public class ClassLoaderRepository implements Repository {
     /**
      * Store a new JavaClass into this Repository.
      */
+    @Impure
     public void storeClass( JavaClass clazz ) {
         loadedClasses.put(clazz.getClassName(), clazz);
         clazz.setRepository(this);
@@ -59,6 +64,7 @@ public class ClassLoaderRepository implements Repository {
     /**
      * Remove class from repository
      */
+    @Impure
     public void removeClass( JavaClass clazz ) {
         loadedClasses.remove(clazz.getClassName());
     }
@@ -67,6 +73,7 @@ public class ClassLoaderRepository implements Repository {
     /**
      * Find an already defined JavaClass.
      */
+    @Pure
     public JavaClass findClass( String className ) {
         if (loadedClasses.containsKey(className)) {
             return (JavaClass) loadedClasses.get(className);
@@ -79,6 +86,7 @@ public class ClassLoaderRepository implements Repository {
     /**
      * Lookup a JavaClass object from the Class Name provided.
      */
+    @Impure
     public JavaClass loadClass( String className ) throws ClassNotFoundException {
         String classFile = className.replace('.', '/');
         JavaClass RC = findClass(className);
@@ -100,6 +108,7 @@ public class ClassLoaderRepository implements Repository {
     }
 
 
+    @Impure
     public JavaClass loadClass( Class clazz ) throws ClassNotFoundException {
         return loadClass(clazz.getName());
     }
@@ -107,6 +116,7 @@ public class ClassLoaderRepository implements Repository {
 
     /** Clear all entries from cache.
      */
+    @Impure
     public void clear() {
         loadedClasses.clear();
     }
@@ -115,6 +125,7 @@ public class ClassLoaderRepository implements Repository {
     /*
      * @return null
      */
+    @Pure
     public ClassPath getClassPath() {
         return null;
     }

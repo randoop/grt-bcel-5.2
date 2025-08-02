@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.bcel.Constants;
@@ -37,10 +40,13 @@ public abstract class FieldGenOrMethodGen extends AccessFlags implements NamedAn
     private List attribute_vec = new ArrayList();
 
 
+    @SideEffectFree
+    @Impure
     protected FieldGenOrMethodGen() {
     }
 
 
+    @Impure
     public void setType( Type type ) {
         if (type.getType() == Constants.T_ADDRESS) {
             throw new IllegalArgumentException("Type can not be " + type);
@@ -49,6 +55,7 @@ public abstract class FieldGenOrMethodGen extends AccessFlags implements NamedAn
     }
 
 
+    @Pure
     public Type getType() {
         return type;
     }
@@ -56,21 +63,25 @@ public abstract class FieldGenOrMethodGen extends AccessFlags implements NamedAn
 
     /** @return name of method/field.
      */
+    @Pure
     public String getName() {
         return name;
     }
 
 
+    @Impure
     public void setName( String name ) {
         this.name = name;
     }
 
 
+    @Pure
     public ConstantPoolGen getConstantPool() {
         return cp;
     }
 
 
+    @Impure
     public void setConstantPool( ConstantPoolGen cp ) {
         this.cp = cp;
     }
@@ -84,6 +95,7 @@ public abstract class FieldGenOrMethodGen extends AccessFlags implements NamedAn
      *
      * @param a attribute to be added
      */
+    @Impure
     public void addAttribute( Attribute a ) {
         attribute_vec.add(a);
     }
@@ -92,6 +104,7 @@ public abstract class FieldGenOrMethodGen extends AccessFlags implements NamedAn
     /**
      * Remove an attribute.
      */
+    @Impure
     public void removeAttribute( Attribute a ) {
         attribute_vec.remove(a);
     }
@@ -100,6 +113,7 @@ public abstract class FieldGenOrMethodGen extends AccessFlags implements NamedAn
     /**
      * Remove all attributes.
      */
+    @Impure
     public void removeAttributes() {
         attribute_vec.clear();
     }
@@ -108,6 +122,7 @@ public abstract class FieldGenOrMethodGen extends AccessFlags implements NamedAn
     /**
      * @return all attributes of this method.
      */
+    @SideEffectFree
     public Attribute[] getAttributes() {
         Attribute[] attributes = new Attribute[attribute_vec.size()];
         attribute_vec.toArray(attributes);
@@ -117,9 +132,11 @@ public abstract class FieldGenOrMethodGen extends AccessFlags implements NamedAn
 
     /** @return signature of method/field.
      */
+    @Impure
     public abstract String getSignature();
 
 
+    @Impure
     public Object clone() {
         try {
             return super.clone();

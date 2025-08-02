@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * Denote entity that has both name and type. This is true for local variables,
@@ -25,14 +27,18 @@ package org.apache.bcel.generic;
  */
 public interface NamedAndTyped {
 
+    @Pure
     public String getName();
 
 
+    @Pure
     public Type getType();
 
 
+    @Impure
     public void setName( String name );
 
 
+    @Impure
     public void setType( Type type );
 }

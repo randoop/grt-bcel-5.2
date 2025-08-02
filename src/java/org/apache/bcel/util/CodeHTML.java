@@ -16,6 +16,7 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -51,6 +52,7 @@ final class CodeHTML implements org.apache.bcel.Constants {
     private static boolean wide = false;
 
 
+    @Impure
     CodeHTML(String dir, String class_name, Method[] methods, ConstantPool constant_pool,
             ConstantHTML constant_html) throws IOException {
         this.class_name = class_name;
@@ -74,6 +76,7 @@ final class CodeHTML implements org.apache.bcel.Constants {
      * @param  stream data input stream
      * @return String representation of byte code
      */
+    @Impure
     private final String codeToHTML( ByteSequence bytes, int method_number ) throws IOException {
         short opcode = (short) bytes.readUnsignedByte();
         StringBuffer buf;
@@ -362,6 +365,7 @@ final class CodeHTML implements org.apache.bcel.Constants {
      * Find all target addresses in code, so that they can be marked
      * with &lt;A NAME = ...&gt;. Target addresses are kept in an BitSet object.
      */
+    @Impure
     private final void findGotos( ByteSequence bytes, Method method, Code code ) throws IOException {
         int index;
         goto_set = new BitSet(bytes.available());
@@ -471,6 +475,7 @@ final class CodeHTML implements org.apache.bcel.Constants {
     /**
      * Write a single method with the byte code associated with it.
      */
+    @Impure
     private void writeMethod( Method method, int method_number ) throws IOException {
         // Get raw signature
         String signature = method.getSignature();

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.CharArrayReader;
@@ -43,17 +46,20 @@ import org.apache.bcel.util.ByteSequence;
  */
 public abstract class Utility {
 
+    @Impure
     private static int unwrap( ThreadLocal tl ) {
         return ((Integer) tl.get()).intValue();
     }
 
 
+    @Impure
     private static void wrap( ThreadLocal tl, int value ) {
         tl.set(new Integer(value));
     }
 
     private static ThreadLocal consumed_chars = new ThreadLocal() {
 
+        @SideEffectFree
         protected Object initialValue() {
             return new Integer(0);
         }
@@ -79,6 +85,7 @@ public abstract class Utility {
      * @param  access_flags Access flags
      * @return String representation of flags
      */
+    @Impure
     public static final String accessToString( int access_flags ) {
         return accessToString(access_flags, false);
     }
@@ -96,6 +103,7 @@ public abstract class Utility {
      * @param  for_class access flags are for class qualifiers ?
      * @return String representation of flags
      */
+    @Impure
     public static final String accessToString( int access_flags, boolean for_class ) {
         StringBuffer buf = new StringBuffer();
         int p = 0;
@@ -120,6 +128,7 @@ public abstract class Utility {
     /**
      * @return "class" or "interface", depending on the ACC_INTERFACE flag
      */
+    @Pure
     public static final String classOrInterface( int access_flags ) {
         return ((access_flags & Constants.ACC_INTERFACE) != 0) ? "interface" : "class";
     }
@@ -139,6 +148,7 @@ public abstract class Utility {
      * @param  verbose be verbose, e.g. print constant pool index
      * @return String representation of byte codes
      */
+    @Impure
     public static final String codeToString( byte[] code, ConstantPool constant_pool, int index,
             int length, boolean verbose ) {
         StringBuffer buf = new StringBuffer(code.length * 20); // Should be sufficient
@@ -163,6 +173,7 @@ public abstract class Utility {
     }
 
 
+    @Impure
     public static final String codeToString( byte[] code, ConstantPool constant_pool, int index,
             int length ) {
         return codeToString(code, constant_pool, index, length, true);
@@ -178,6 +189,7 @@ public abstract class Utility {
      * @param  verbose be verbose, e.g. print constant pool index
      * @return String representation of byte code
      */
+    @Impure
     public static final String codeToString( ByteSequence bytes, ConstantPool constant_pool,
             boolean verbose ) throws IOException {
         short opcode = (short) bytes.readUnsignedByte();
@@ -421,6 +433,7 @@ public abstract class Utility {
     }
 
 
+    @Impure
     public static final String codeToString( ByteSequence bytes, ConstantPool constant_pool )
             throws IOException {
         return codeToString(bytes, constant_pool, true);
@@ -434,6 +447,8 @@ public abstract class Utility {
      * @param str The long class name
      * @return Compacted class name
      */
+    @SideEffectFree
+    @Impure
     public static final String compactClassName( String str ) {
         return compactClassName(str, true);
     }
@@ -450,6 +465,7 @@ public abstract class Utility {
      * @param chopit Flag that determines whether chopping is executed or not
      * @return Compacted class name
      */
+    @SideEffectFree
     public static final String compactClassName( String str, String prefix, boolean chopit ) {
         int len = prefix.length();
         str = str.replace('/', '.'); // Is `/' on all systems, even DOS
@@ -473,6 +489,8 @@ public abstract class Utility {
      * @param chopit Flag that determines whether chopping is executed or not
      * @return Compacted class name
      */
+    @SideEffectFree
+    @Impure
     public static final String compactClassName( String str, boolean chopit ) {
         return compactClassName(str, "java.lang.", chopit);
     }
@@ -481,6 +499,8 @@ public abstract class Utility {
     /**
      * @return `flag' with bit `i' set to 1
      */
+    @Pure
+    @Impure
     public static final int setBit( int flag, int i ) {
         return flag | pow2(i);
     }
@@ -489,6 +509,8 @@ public abstract class Utility {
     /**
      * @return `flag' with bit `i' set to 0
      */
+    @Pure
+    @Impure
     public static final int clearBit( int flag, int i ) {
         int bit = pow2(i);
         return (flag & bit) == 0 ? flag : flag ^ bit;
@@ -498,6 +520,8 @@ public abstract class Utility {
     /**
      * @return true, if bit `i' in `flag' is set
      */
+    @Pure
+    @Impure
     public static final boolean isSet( int flag, int i ) {
         return (flag & pow2(i)) != 0;
     }
@@ -511,6 +535,7 @@ public abstract class Utility {
      * @param  argv Types of method arguments
      * @return Byte code representation of method signature
      */
+    @Impure
     public final static String methodTypeToSignature( String ret, String[] argv )
             throws ClassFormatException {
         StringBuffer buf = new StringBuffer("(");
@@ -535,6 +560,7 @@ public abstract class Utility {
      * @return Array of argument types
      * @throws  ClassFormatException  
      */
+    @Impure
     public static final String[] methodSignatureArgumentTypes( String signature )
             throws ClassFormatException {
         return methodSignatureArgumentTypes(signature, true);
@@ -547,6 +573,7 @@ public abstract class Utility {
      * @return Array of argument types
      * @throws  ClassFormatException  
      */
+    @Impure
     public static final String[] methodSignatureArgumentTypes( String signature, boolean chopit )
             throws ClassFormatException {
         List vec = new ArrayList();
@@ -573,6 +600,7 @@ public abstract class Utility {
      * @return return type of method
      * @throws  ClassFormatException  
      */
+    @Impure
     public static final String methodSignatureReturnType( String signature )
             throws ClassFormatException {
         return methodSignatureReturnType(signature, true);
@@ -585,6 +613,7 @@ public abstract class Utility {
      * @return return type of method
      * @throws  ClassFormatException  
      */
+    @Impure
     public static final String methodSignatureReturnType( String signature, boolean chopit )
             throws ClassFormatException {
         int index;
@@ -608,11 +637,13 @@ public abstract class Utility {
      * @param access flags of method
      * @return Human readable signature
      */
+    @Impure
     public static final String methodSignatureToString( String signature, String name, String access ) {
         return methodSignatureToString(signature, name, access, true);
     }
 
 
+    @Impure
     public static final String methodSignatureToString( String signature, String name,
             String access, boolean chopit ) {
         return methodSignatureToString(signature, name, access, chopit, null);
@@ -620,7 +651,7 @@ public abstract class Utility {
 
 
     /**
-     * A return�type signature represents the return value from a method.
+     * A returnÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ­type signature represents the return value from a method.
      * It is a series of bytes in the following grammar:
      *
      * <return_signature> ::= <field_type> | V
@@ -646,6 +677,7 @@ public abstract class Utility {
      * @return Java type declaration
      * @throws  ClassFormatException  
      */
+    @Impure
     public static final String methodSignatureToString( String signature, String name,
             String access, boolean chopit, LocalVariableTable vars ) throws ClassFormatException {
         StringBuffer buf = new StringBuffer("(");
@@ -693,6 +725,7 @@ public abstract class Utility {
 
 
     // Guess what this does
+    @Pure
     private static final int pow2( int n ) {
         return 1 << n;
     }
@@ -706,6 +739,7 @@ public abstract class Utility {
      * @param new_ Replacement string
      * @return new String object
      */
+    @Impure
     public static final String replace( String str, String old, String new_ ) {
         int index, old_index;
         StringBuffer buf = new StringBuffer();
@@ -734,6 +768,7 @@ public abstract class Utility {
      * @param signature to convert
      * @return Human readable signature
      */
+    @Impure
     public static final String signatureToString( String signature ) {
         return signatureToString(signature, true);
     }
@@ -773,6 +808,7 @@ public abstract class Utility {
      * @return Java type declaration
      * @throws ClassFormatException
      */
+    @Impure
     public static final String signatureToString( String signature, boolean chopit ) {
         //corrected concurrent private static field acess
         wrap(consumed_chars, 1); // This is the default, read just one char like `B'
@@ -839,6 +875,7 @@ public abstract class Utility {
      * @param  type Java type
      * @return byte code signature
      */
+    @Impure
     public static String getSignature( String type ) {
         StringBuffer buf = new StringBuffer();
         char[] chars = type.toCharArray();
@@ -891,6 +928,7 @@ public abstract class Utility {
     }
 
 
+    @SideEffectFree
     private static int countBrackets( String brackets ) {
         char[] chars = brackets.toCharArray();
         int count = 0;
@@ -928,6 +966,8 @@ public abstract class Utility {
      * @return type of method signature
      * @see    Constants
      */
+    @SideEffectFree
+    @Impure
     public static final byte typeOfMethodSignature( String signature ) throws ClassFormatException {
         int index;
         try {
@@ -949,6 +989,8 @@ public abstract class Utility {
      * @return type of signature
      * @see    Constants
      */
+    @SideEffectFree
+    @Impure
     public static final byte typeOfSignature( String signature ) throws ClassFormatException {
         try {
             switch (signature.charAt(0)) {
@@ -985,6 +1027,7 @@ public abstract class Utility {
 
     /** Map opcode names to opcode numbers. E.g., return Constants.ALOAD for "aload"
      */
+    @SideEffectFree
     public static short searchOpcode( String name ) {
         name = name.toLowerCase(Locale.ENGLISH);
         for (short i = 0; i < Constants.OPCODE_NAMES.length; i++) {
@@ -1000,6 +1043,7 @@ public abstract class Utility {
      * Convert (signed) byte to (unsigned) short value, i.e., all negative
      * values become positive.
      */
+    @Pure
     private static final short byteToShort( byte b ) {
         return (b < 0) ? (short) (256 + b) : (short) b;
     }
@@ -1009,6 +1053,7 @@ public abstract class Utility {
      *
      * @return bytes as hexidecimal string, e.g. 00 FA 12 ...
      */
+    @Impure
     public static final String toHexString( byte[] bytes ) {
         StringBuffer buf = new StringBuffer();
         for (int i = 0; i < bytes.length; i++) {
@@ -1036,6 +1081,7 @@ public abstract class Utility {
      * @param fill fill character
      * @return formatted int
      */
+    @Impure
     public static final String format( int i, int length, boolean left_justify, char fill ) {
         return fillup(Integer.toString(i), length, left_justify, fill);
     }
@@ -1050,6 +1096,7 @@ public abstract class Utility {
      * @param fill fill character
      * @return formatted string
      */
+    @Impure
     public static final String fillup( String str, int length, boolean left_justify, char fill ) {
         int len = length - str.length();
         char[] buf = new char[(len < 0) ? 0 : len];
@@ -1063,6 +1110,7 @@ public abstract class Utility {
     }
 
 
+    @Pure
     static final boolean equals( byte[] a, byte[] b ) {
         int size;
         if ((size = a.length) != b.length) {
@@ -1077,26 +1125,31 @@ public abstract class Utility {
     }
 
 
+    @Impure
     public static final void printArray( PrintStream out, Object[] obj ) {
         out.println(printArray(obj, true));
     }
 
 
+    @Impure
     public static final void printArray( PrintWriter out, Object[] obj ) {
         out.println(printArray(obj, true));
     }
 
 
+    @Impure
     public static final String printArray( Object[] obj ) {
         return printArray(obj, true);
     }
 
 
+    @Impure
     public static final String printArray( Object[] obj, boolean braces ) {
         return printArray(obj, braces, false);
     }
 
 
+    @Impure
     public static final String printArray( Object[] obj, boolean braces, boolean quote ) {
         if (obj == null) {
             return null;
@@ -1125,6 +1178,7 @@ public abstract class Utility {
 
     /** @return true, if character is one of (a, ... z, A, ... Z, 0, ... 9, _)
      */
+    @Pure
     public static boolean isJavaIdentifierPart( char ch ) {
         return ((ch >= 'a') && (ch <= 'z')) || ((ch >= 'A') && (ch <= 'Z'))
                 || ((ch >= '0') && (ch <= '9')) || (ch == '_');
@@ -1147,6 +1201,7 @@ public abstract class Utility {
      * @param bytes the byte array to convert
      * @param compress use gzip to minimize string
      */
+    @Impure
     public static String encode( byte[] bytes, boolean compress ) throws IOException {
         if (compress) {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -1171,6 +1226,7 @@ public abstract class Utility {
      * @param s the string to convert
      * @param uncompress use gzip to uncompress the stream of bytes
      */
+    @Impure
     public static byte[] decode( String s, boolean uncompress ) throws IOException {
         char[] chars = s.toCharArray();
         CharArrayReader car = new CharArrayReader(chars);
@@ -1227,11 +1283,13 @@ public abstract class Utility {
      */
     private static class JavaReader extends FilterReader {
 
+        @Impure
         public JavaReader(Reader in) {
             super(in);
         }
 
 
+        @Impure
         public int read() throws IOException {
             int b = in.read();
             if (b != ESCAPE_CHAR) {
@@ -1256,6 +1314,7 @@ public abstract class Utility {
         }
 
 
+        @Impure
         public int read( char[] cbuf, int off, int len ) throws IOException {
             for (int i = 0; i < len; i++) {
                 cbuf[off + i] = (char) read();
@@ -1269,11 +1328,13 @@ public abstract class Utility {
      */
     private static class JavaWriter extends FilterWriter {
 
+        @Impure
         public JavaWriter(Writer out) {
             super(out);
         }
 
 
+        @Impure
         public void write( int b ) throws IOException {
             if (isJavaIdentifierPart((char) b) && (b != ESCAPE_CHAR)) {
                 out.write(b);
@@ -1296,6 +1357,7 @@ public abstract class Utility {
         }
 
 
+        @Impure
         public void write( char[] cbuf, int off, int len ) throws IOException {
             for (int i = 0; i < len; i++) {
                 write(cbuf[off + i]);
@@ -1303,6 +1365,7 @@ public abstract class Utility {
         }
 
 
+        @Impure
         public void write( String str, int off, int len ) throws IOException {
             write(str.toCharArray(), off, len);
         }
@@ -1312,6 +1375,7 @@ public abstract class Utility {
     /**
      * Escape all occurences of newline chars '\n', quotes \", etc.
      */
+    @Impure
     public static final String convertString( String label ) {
         char[] ch = label.toCharArray();
         StringBuffer buf = new StringBuffer();

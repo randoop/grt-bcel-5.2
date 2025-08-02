@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.HashMap;
 import java.util.Map;
 import org.apache.bcel.Constants;
@@ -63,6 +66,7 @@ public class ConstantPoolGen implements java.io.Serializable {
         int index;
 
 
+        @SideEffectFree
         Index(int i) {
             index = i;
         }
@@ -74,6 +78,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      *
      * @param cs array of given constants, new ones will be appended
      */
+    @Impure
     public ConstantPoolGen(Constant[] cs) {
         if (cs.length > size) {
             size = cs.length;
@@ -141,6 +146,7 @@ public class ConstantPoolGen implements java.io.Serializable {
     /**
      * Initialize with given constant pool.
      */
+    @Impure
     public ConstantPoolGen(ConstantPool cp) {
         this(cp.getConstantPool());
     }
@@ -149,12 +155,14 @@ public class ConstantPoolGen implements java.io.Serializable {
     /**
      * Create empty constant pool.
      */
+    @SideEffectFree
     public ConstantPoolGen() {
     }
 
 
     /** Resize internal array of constants.
      */
+    @Impure
     protected void adjustSize() {
         if (index + 3 >= size) {
             Constant[] cs = constants;
@@ -173,6 +181,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param str String to search for
      * @return index on success, -1 otherwise
      */
+    @Pure
     public int lookupString( String str ) {
         Index index = (Index) string_table.get(str);
         return (index != null) ? index.index : -1;
@@ -185,6 +194,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param str String to add
      * @return index of entry
      */
+    @Impure
     public int addString( String str ) {
         int ret;
         if ((ret = lookupString(str)) != -1) {
@@ -210,12 +220,14 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param str String to search for
      * @return index on success, -1 otherwise
      */
+    @SideEffectFree
     public int lookupClass( String str ) {
         Index index = (Index) class_table.get(str.replace('.', '/'));
         return (index != null) ? index.index : -1;
     }
 
 
+    @Impure
     private int addClass_( String clazz ) {
         int ret;
         if ((ret = lookupClass(clazz)) != -1) {
@@ -238,6 +250,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param str Class to add
      * @return index of entry
      */
+    @Impure
     public int addClass( String str ) {
         return addClass_(str.replace('.', '/'));
     }
@@ -249,6 +262,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param type Class to add
      * @return index of entry
      */
+    @Impure
     public int addClass( ObjectType type ) {
         return addClass(type.getClassName());
     }
@@ -261,6 +275,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param type type of array class
      * @return index of entry
      */
+    @Impure
     public int addArrayClass( ArrayType type ) {
         return addClass_(type.getSignature());
     }
@@ -272,6 +287,8 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param n integer number to look for
      * @return index on success, -1 otherwise
      */
+    @Pure
+    @Impure
     public int lookupInteger( int n ) {
         for (int i = 1; i < index; i++) {
             if (constants[i] instanceof ConstantInteger) {
@@ -291,6 +308,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param n integer number to add
      * @return index of entry
      */
+    @Impure
     public int addInteger( int n ) {
         int ret;
         if ((ret = lookupInteger(n)) != -1) {
@@ -309,6 +327,8 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param n Float number to look for
      * @return index on success, -1 otherwise
      */
+    @Pure
+    @Impure
     public int lookupFloat( float n ) {
         int bits = Float.floatToIntBits(n);
         for (int i = 1; i < index; i++) {
@@ -329,6 +349,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param n Float number to add
      * @return index of entry
      */
+    @Impure
     public int addFloat( float n ) {
         int ret;
         if ((ret = lookupFloat(n)) != -1) {
@@ -349,6 +370,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param n Utf8 string to look for
      * @return index on success, -1 otherwise
      */
+    @Pure
     public int lookupUtf8( String n ) {
         Index index = (Index) utf8_table.get(n);
         return (index != null) ? index.index : -1;
@@ -361,6 +383,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param n Utf8 string to add
      * @return index of entry
      */
+    @Impure
     public int addUtf8( String n ) {
         int ret;
         if ((ret = lookupUtf8(n)) != -1) {
@@ -382,6 +405,8 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param n Long number to look for
      * @return index on success, -1 otherwise
      */
+    @Pure
+    @Impure
     public int lookupLong( long n ) {
         for (int i = 1; i < index; i++) {
             if (constants[i] instanceof ConstantLong) {
@@ -401,6 +426,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param n Long number to add
      * @return index of entry
      */
+    @Impure
     public int addLong( long n ) {
         int ret;
         if ((ret = lookupLong(n)) != -1) {
@@ -420,6 +446,8 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param n Double number to look for
      * @return index on success, -1 otherwise
      */
+    @Pure
+    @Impure
     public int lookupDouble( double n ) {
         long bits = Double.doubleToLongBits(n);
         for (int i = 1; i < index; i++) {
@@ -440,6 +468,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param n Double number to add
      * @return index of entry
      */
+    @Impure
     public int addDouble( double n ) {
         int ret;
         if ((ret = lookupDouble(n)) != -1) {
@@ -462,6 +491,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param signature of variable/method
      * @return index on success, -1 otherwise
      */
+    @Pure
     public int lookupNameAndType( String name, String signature ) {
         Index _index = (Index) n_a_t_table.get(name + NAT_DELIM + signature);
         return (_index != null) ? _index.index : -1;
@@ -476,6 +506,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param signature signature string to add
      * @return index of entry
      */
+    @Impure
     public int addNameAndType( String name, String signature ) {
         int ret;
         int name_index, signature_index;
@@ -505,6 +536,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param signature return and argument types
      * @return index on success, -1 otherwise
      */
+    @Pure
     public int lookupMethodref( String class_name, String method_name, String signature ) {
         Index index = (Index) cp_table.get(class_name + METHODREF_DELIM + method_name
                 + METHODREF_DELIM + signature);
@@ -512,6 +544,7 @@ public class ConstantPoolGen implements java.io.Serializable {
     }
 
 
+    @Impure
     public int lookupMethodref( MethodGen method ) {
         return lookupMethodref(method.getClassName(), method.getName(), method.getSignature());
     }
@@ -526,6 +559,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param signature method signature string to add
      * @return index of entry
      */
+    @Impure
     public int addMethodref( String class_name, String method_name, String signature ) {
         int ret, class_index, name_and_type_index;
         if ((ret = lookupMethodref(class_name, method_name, signature)) != -1) {
@@ -544,6 +578,7 @@ public class ConstantPoolGen implements java.io.Serializable {
     }
 
 
+    @Impure
     public int addMethodref( MethodGen method ) {
         return addMethodref(method.getClassName(), method.getName(), method.getSignature());
     }
@@ -557,6 +592,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param signature return and argument types
      * @return index on success, -1 otherwise
      */
+    @Pure
     public int lookupInterfaceMethodref( String class_name, String method_name, String signature ) {
         Index index = (Index) cp_table.get(class_name + IMETHODREF_DELIM + method_name
                 + IMETHODREF_DELIM + signature);
@@ -564,6 +600,7 @@ public class ConstantPoolGen implements java.io.Serializable {
     }
 
 
+    @Impure
     public int lookupInterfaceMethodref( MethodGen method ) {
         return lookupInterfaceMethodref(method.getClassName(), method.getName(), method
                 .getSignature());
@@ -579,6 +616,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param signature signature string to add
      * @return index of entry
      */
+    @Impure
     public int addInterfaceMethodref( String class_name, String method_name, String signature ) {
         int ret, class_index, name_and_type_index;
         if ((ret = lookupInterfaceMethodref(class_name, method_name, signature)) != -1) {
@@ -597,6 +635,7 @@ public class ConstantPoolGen implements java.io.Serializable {
     }
 
 
+    @Impure
     public int addInterfaceMethodref( MethodGen method ) {
         return addInterfaceMethodref(method.getClassName(), method.getName(), method.getSignature());
     }
@@ -610,6 +649,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param signature return and argument types
      * @return index on success, -1 otherwise
      */
+    @Pure
     public int lookupFieldref( String class_name, String field_name, String signature ) {
         Index index = (Index) cp_table.get(class_name + FIELDREF_DELIM + field_name
                 + FIELDREF_DELIM + signature);
@@ -626,6 +666,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param signature signature string to add
      * @return index of entry
      */
+    @Impure
     public int addFieldref( String class_name, String field_name, String signature ) {
         int ret;
         int class_index, name_and_type_index;
@@ -649,6 +690,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param i index in constant pool
      * @return constant pool entry at index i
      */
+    @Pure
     public Constant getConstant( int i ) {
         return constants[i];
     }
@@ -660,6 +702,7 @@ public class ConstantPoolGen implements java.io.Serializable {
      * @param i index in constant pool
      * @param c new constant pool entry at index i
      */
+    @Impure
     public void setConstant( int i, Constant c ) {
         constants[i] = c;
     }
@@ -668,6 +711,7 @@ public class ConstantPoolGen implements java.io.Serializable {
     /**
      * @return intermediate constant pool
      */
+    @Impure
     public ConstantPool getConstantPool() {
         return new ConstantPool(constants);
     }
@@ -676,6 +720,7 @@ public class ConstantPoolGen implements java.io.Serializable {
     /**
      * @return current size of constant pool
      */
+    @Pure
     public int getSize() {
         return index;
     }
@@ -684,6 +729,7 @@ public class ConstantPoolGen implements java.io.Serializable {
     /**
      * @return constant pool with proper length
      */
+    @Impure
     public ConstantPool getFinalConstantPool() {
         Constant[] cs = new Constant[index];
         System.arraycopy(constants, 0, cs, 0, index);
@@ -694,6 +740,7 @@ public class ConstantPoolGen implements java.io.Serializable {
     /**
      * @return String representation.
      */
+    @Impure
     public String toString() {
         StringBuffer buf = new StringBuffer();
         for (int i = 1; i < index; i++) {
@@ -705,6 +752,7 @@ public class ConstantPoolGen implements java.io.Serializable {
 
     /** Import constant from another ConstantPool and return new index.
      */
+    @Impure
     public int addConstant( Constant c, ConstantPoolGen cp ) {
         Constant[] constants = cp.getConstantPool().getConstantPool();
         switch (c.getTag()) {

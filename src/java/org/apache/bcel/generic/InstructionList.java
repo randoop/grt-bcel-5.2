@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -58,6 +61,7 @@ public class InstructionList implements Serializable {
     /**
      * Create (empty) instruction list.
      */
+    @SideEffectFree
     public InstructionList() {
     }
 
@@ -66,6 +70,7 @@ public class InstructionList implements Serializable {
      * Create instruction list containing one instruction.
      * @param i initial instruction
      */
+    @Impure
     public InstructionList(Instruction i) {
         append(i);
     }
@@ -75,6 +80,7 @@ public class InstructionList implements Serializable {
      * Create instruction list containing one instruction.
      * @param i initial instruction
      */
+    @Impure
     public InstructionList(BranchInstruction i) {
         append(i);
     }
@@ -86,6 +92,7 @@ public class InstructionList implements Serializable {
      *
      * @param c compound instruction (list)
      */
+    @Impure
     public InstructionList(CompoundInstruction c) {
         append(c.getInstructionList());
     }
@@ -94,6 +101,7 @@ public class InstructionList implements Serializable {
     /**
      * Test for empty list.
      */
+    @Pure
     public boolean isEmpty() {
         return start == null;
     } // && end == null
@@ -109,6 +117,7 @@ public class InstructionList implements Serializable {
      * @param target target position to search for
      * @return target position's instruction handle if available
      */
+    @Pure
     public static InstructionHandle findHandle( InstructionHandle[] ihs, int[] pos, int count,
             int target ) {
         int l = 0, r = count - 1;
@@ -137,6 +146,7 @@ public class InstructionList implements Serializable {
      * @param pos byte code position to search for
      * @return target position's instruction handle if available
      */
+    @Impure
     public InstructionHandle findHandle( int pos ) {
         InstructionHandle[] ihs = getInstructionHandles();
         return findHandle(ihs, byte_positions, length, pos);
@@ -148,6 +158,7 @@ public class InstructionList implements Serializable {
      *
      * @param code byte array containing the instructions
      */
+    @Impure
     public InstructionList(byte[] code) {
         ByteSequence bytes = new ByteSequence(code);
         InstructionHandle[] ihs = new InstructionHandle[code.length];
@@ -220,6 +231,7 @@ public class InstructionList implements Serializable {
      * @param il Instruction list to append to this one
      * @return instruction handle pointing to the <B>first</B> appended instruction
      */
+    @Impure
     public InstructionHandle append( InstructionHandle ih, InstructionList il ) {
         if (il == null) {
             throw new ClassGenException("Appending null InstructionList");
@@ -250,6 +262,7 @@ public class InstructionList implements Serializable {
      * @param il Instruction list to append to this one
      * @return instruction handle pointing to the <B>first</B> appended instruction
      */
+    @Impure
     public InstructionHandle append( Instruction i, InstructionList il ) {
         InstructionHandle ih;
         if ((ih = findInstruction2(i)) == null) {
@@ -266,6 +279,7 @@ public class InstructionList implements Serializable {
      * @param il list to append to end of this list
      * @return instruction handle of the <B>first</B> appended instruction
      */
+    @Impure
     public InstructionHandle append( InstructionList il ) {
         if (il == null) {
             throw new ClassGenException("Appending null InstructionList");
@@ -290,6 +304,7 @@ public class InstructionList implements Serializable {
      *
      * @param ih instruction to append
      */
+    @Impure
     private void append( InstructionHandle ih ) {
         if (isEmpty()) {
             start = end = ih;
@@ -310,6 +325,7 @@ public class InstructionList implements Serializable {
      * @param i instruction to append
      * @return instruction handle of the appended instruction
      */
+    @Impure
     public InstructionHandle append( Instruction i ) {
         InstructionHandle ih = InstructionHandle.getInstructionHandle(i);
         append(ih);
@@ -323,6 +339,7 @@ public class InstructionList implements Serializable {
      * @param i branch instruction to append
      * @return branch instruction handle of the appended instruction
      */
+    @Impure
     public BranchHandle append( BranchInstruction i ) {
         BranchHandle ih = BranchHandle.getBranchHandle(i);
         append(ih);
@@ -338,6 +355,7 @@ public class InstructionList implements Serializable {
      * @param j Instruction to append after i in list
      * @return instruction handle of the first appended instruction
      */
+    @Impure
     public InstructionHandle append( Instruction i, Instruction j ) {
         return append(i, new InstructionList(j));
     }
@@ -350,6 +368,7 @@ public class InstructionList implements Serializable {
      * @param c The composite instruction (containing an InstructionList)
      * @return instruction handle of the first appended instruction
      */
+    @Impure
     public InstructionHandle append( Instruction i, CompoundInstruction c ) {
         return append(i, c.getInstructionList());
     }
@@ -361,6 +380,7 @@ public class InstructionList implements Serializable {
      * @param c The composite instruction (containing an InstructionList)
      * @return instruction handle of the first appended instruction
      */
+    @Impure
     public InstructionHandle append( CompoundInstruction c ) {
         return append(c.getInstructionList());
     }
@@ -373,6 +393,7 @@ public class InstructionList implements Serializable {
      * @param c The composite instruction (containing an InstructionList)
      * @return instruction handle of the first appended instruction
      */
+    @Impure
     public InstructionHandle append( InstructionHandle ih, CompoundInstruction c ) {
         return append(ih, c.getInstructionList());
     }
@@ -385,6 +406,7 @@ public class InstructionList implements Serializable {
      * @param i Instruction to append
      * @return instruction handle pointing to the <B>first</B> appended instruction
      */
+    @Impure
     public InstructionHandle append( InstructionHandle ih, Instruction i ) {
         return append(ih, new InstructionList(i));
     }
@@ -397,6 +419,7 @@ public class InstructionList implements Serializable {
      * @param i Instruction to append
      * @return instruction handle pointing to the <B>first</B> appended instruction
      */
+    @Impure
     public BranchHandle append( InstructionHandle ih, BranchInstruction i ) {
         BranchHandle bh = BranchHandle.getBranchHandle(i);
         InstructionList il = new InstructionList();
@@ -414,6 +437,7 @@ public class InstructionList implements Serializable {
      * @param il Instruction list to insert
      * @return instruction handle of the first inserted instruction
      */
+    @Impure
     public InstructionHandle insert( InstructionHandle ih, InstructionList il ) {
         if (il == null) {
             throw new ClassGenException("Inserting null InstructionList");
@@ -442,6 +466,7 @@ public class InstructionList implements Serializable {
      * @param il list to insert before start of this list
      * @return instruction handle of the first inserted instruction
      */
+    @Impure
     public InstructionHandle insert( InstructionList il ) {
         if (isEmpty()) {
             append(il); // Code is identical for this case
@@ -457,6 +482,7 @@ public class InstructionList implements Serializable {
      *
      * @param ih instruction to insert
      */
+    @Impure
     private void insert( InstructionHandle ih ) {
         if (isEmpty()) {
             start = end = ih;
@@ -480,6 +506,7 @@ public class InstructionList implements Serializable {
      * @return instruction handle pointing to the first inserted instruction,
      * i.e., il.getStart()
      */
+    @Impure
     public InstructionHandle insert( Instruction i, InstructionList il ) {
         InstructionHandle ih;
         if ((ih = findInstruction1(i)) == null) {
@@ -495,6 +522,7 @@ public class InstructionList implements Serializable {
      * @param i instruction to insert
      * @return instruction handle of the inserted instruction
      */
+    @Impure
     public InstructionHandle insert( Instruction i ) {
         InstructionHandle ih = InstructionHandle.getInstructionHandle(i);
         insert(ih);
@@ -508,6 +536,7 @@ public class InstructionList implements Serializable {
      * @param i branch instruction to insert
      * @return branch instruction handle of the appended instruction
      */
+    @Impure
     public BranchHandle insert( BranchInstruction i ) {
         BranchHandle ih = BranchHandle.getBranchHandle(i);
         insert(ih);
@@ -523,6 +552,7 @@ public class InstructionList implements Serializable {
      * @param j Instruction to insert before i in list
      * @return instruction handle of the first inserted instruction
      */
+    @Impure
     public InstructionHandle insert( Instruction i, Instruction j ) {
         return insert(i, new InstructionList(j));
     }
@@ -535,6 +565,7 @@ public class InstructionList implements Serializable {
      * @param c The composite instruction (containing an InstructionList)
      * @return instruction handle of the first inserted instruction
      */
+    @Impure
     public InstructionHandle insert( Instruction i, CompoundInstruction c ) {
         return insert(i, c.getInstructionList());
     }
@@ -546,6 +577,7 @@ public class InstructionList implements Serializable {
      * @param c The composite instruction (containing an InstructionList)
      * @return instruction handle of the first inserted instruction
      */
+    @Impure
     public InstructionHandle insert( CompoundInstruction c ) {
         return insert(c.getInstructionList());
     }
@@ -558,6 +590,7 @@ public class InstructionList implements Serializable {
      * @param i Instruction to insert
      * @return instruction handle of the first inserted instruction
      */
+    @Impure
     public InstructionHandle insert( InstructionHandle ih, Instruction i ) {
         return insert(ih, new InstructionList(i));
     }
@@ -570,6 +603,7 @@ public class InstructionList implements Serializable {
      * @param c The composite instruction (containing an InstructionList)
      * @return instruction handle of the first inserted instruction
      */
+    @Impure
     public InstructionHandle insert( InstructionHandle ih, CompoundInstruction c ) {
         return insert(ih, c.getInstructionList());
     }
@@ -582,6 +616,7 @@ public class InstructionList implements Serializable {
      * @param i Instruction to insert
      * @return instruction handle of the first inserted instruction
      */
+    @Impure
     public BranchHandle insert( InstructionHandle ih, BranchInstruction i ) {
         BranchHandle bh = BranchHandle.getBranchHandle(i);
         InstructionList il = new InstructionList();
@@ -602,6 +637,7 @@ public class InstructionList implements Serializable {
      * @param end    of moved block
      * @param target of moved block
      */
+    @Impure
     public void move( InstructionHandle start, InstructionHandle end, InstructionHandle target ) {
         // Step 1: Check constraints
         if ((start == null) || (end == null)) {
@@ -659,6 +695,7 @@ public class InstructionList implements Serializable {
      * @param ih     moved instruction
      * @param target new location of moved instruction
      */
+    @Impure
     public void move( InstructionHandle ih, InstructionHandle target ) {
         move(ih, ih, target);
     }
@@ -672,6 +709,7 @@ public class InstructionList implements Serializable {
      * @param prev where to start deleting (predecessor, exclusive)
      * @param next where to end deleting (successor, exclusive)
      */
+    @Impure
     private void remove( InstructionHandle prev, InstructionHandle next )
             throws TargetLostException {
         InstructionHandle first, last; // First and last deleted instruction
@@ -727,6 +765,7 @@ public class InstructionList implements Serializable {
      *
      * @param ih instruction (handle) to remove 
      */
+    @Impure
     public void delete( InstructionHandle ih ) throws TargetLostException {
         remove(ih.prev, ih.next);
     }
@@ -738,6 +777,7 @@ public class InstructionList implements Serializable {
      *
      * @param i instruction to remove
      */
+    @Impure
     public void delete( Instruction i ) throws TargetLostException {
         InstructionHandle ih;
         if ((ih = findInstruction1(i)) == null) {
@@ -755,6 +795,7 @@ public class InstructionList implements Serializable {
      * @param from where to start deleting (inclusive)
      * @param to   where to end deleting (inclusive)
      */
+    @Impure
     public void delete( InstructionHandle from, InstructionHandle to ) throws TargetLostException {
         remove(from.prev, to.next);
     }
@@ -768,6 +809,7 @@ public class InstructionList implements Serializable {
      * @param from where to start deleting (inclusive)
      * @param to   where to end deleting (inclusive)
      */
+    @Impure
     public void delete( Instruction from, Instruction to ) throws TargetLostException {
         InstructionHandle from_ih, to_ih;
         if ((from_ih = findInstruction1(from)) == null) {
@@ -786,6 +828,7 @@ public class InstructionList implements Serializable {
      * @param i instruction to search for
      * @return instruction found on success, null otherwise
      */
+    @Pure
     private InstructionHandle findInstruction1( Instruction i ) {
         for (InstructionHandle ih = start; ih != null; ih = ih.next) {
             if (ih.instruction == i) {
@@ -802,6 +845,7 @@ public class InstructionList implements Serializable {
      * @param i instruction to search for
      * @return instruction found on success, null otherwise
      */
+    @Pure
     private InstructionHandle findInstruction2( Instruction i ) {
         for (InstructionHandle ih = end; ih != null; ih = ih.prev) {
             if (ih.instruction == i) {
@@ -812,6 +856,7 @@ public class InstructionList implements Serializable {
     }
 
 
+    @Pure
     public boolean contains( InstructionHandle i ) {
         if (i == null) {
             return false;
@@ -825,11 +870,14 @@ public class InstructionList implements Serializable {
     }
 
 
+    @Pure
+    @Impure
     public boolean contains( Instruction i ) {
         return findInstruction1(i) != null;
     }
 
 
+    @Impure
     public void setPositions() {
         setPositions(false);
     }
@@ -842,6 +890,7 @@ public class InstructionList implements Serializable {
      * @param check Perform sanity checks, e.g. if all targeted instructions really belong
      * to this list
      */
+    @Impure
     public void setPositions( boolean check ) {
         int max_additional_bytes = 0, additional_bytes = 0;
         int index = 0, count = 0;
@@ -929,6 +978,7 @@ public class InstructionList implements Serializable {
      *
      * @return the byte code ready to be dumped
      */
+    @Impure
     public byte[] getByteCode() {
         // Update position indices of instructions
         setPositions();
@@ -950,6 +1000,7 @@ public class InstructionList implements Serializable {
     /**
      * @return an array of instructions without target information for branch instructions.
      */
+    @Impure
     public Instruction[] getInstructions() {
         ByteSequence bytes = new ByteSequence(getByteCode());
         List instructions = new ArrayList();
@@ -964,6 +1015,7 @@ public class InstructionList implements Serializable {
     }
 
 
+    @Impure
     public String toString() {
         return toString(true);
     }
@@ -973,6 +1025,7 @@ public class InstructionList implements Serializable {
      * @param verbose toggle output format
      * @return String containing all instructions in this list.
      */
+    @Impure
     public String toString( boolean verbose ) {
         StringBuffer buf = new StringBuffer();
         for (InstructionHandle ih = start; ih != null; ih = ih.next) {
@@ -985,12 +1038,14 @@ public class InstructionList implements Serializable {
     /**
      * @return Enumeration that lists all instructions (handles)
      */
+    @Impure
     public Iterator iterator() {
         return new Iterator() {
 
             private InstructionHandle ih = start;
 
 
+            @Impure
             public Object next() {
                 InstructionHandle i = ih;
                 ih = ih.next;
@@ -998,11 +1053,13 @@ public class InstructionList implements Serializable {
             }
 
 
+            @SideEffectFree
             public void remove() {
                 throw new UnsupportedOperationException();
             }
 
 
+            @Pure
             public boolean hasNext() {
                 return ih != null;
             }
@@ -1013,6 +1070,7 @@ public class InstructionList implements Serializable {
     /**
      * @return array containing all instructions (handles)
      */
+    @Impure
     public InstructionHandle[] getInstructionHandles() {
         InstructionHandle[] ihs = new InstructionHandle[length];
         InstructionHandle ih = start;
@@ -1031,6 +1089,7 @@ public class InstructionList implements Serializable {
      *
      * @return array containing all instruction's offset in byte code
      */
+    @Pure
     public int[] getInstructionPositions() {
         return byte_positions;
     }
@@ -1039,6 +1098,7 @@ public class InstructionList implements Serializable {
     /**
      * @return complete, i.e., deep copy of this list
      */
+    @Impure
     public InstructionList copy() {
         Map map = new HashMap();
         InstructionList il = new InstructionList();
@@ -1086,6 +1146,7 @@ public class InstructionList implements Serializable {
     /** Replace all references to the old constant pool with references to the new
      *  constant pool
      */
+    @Impure
     public void replaceConstantPool( ConstantPoolGen old_cp, ConstantPoolGen new_cp ) {
         for (InstructionHandle ih = start; ih != null; ih = ih.next) {
             Instruction i = ih.instruction;
@@ -1098,6 +1159,7 @@ public class InstructionList implements Serializable {
     }
 
 
+    @Impure
     private void clear() {
         start = end = null;
         length = 0;
@@ -1110,6 +1172,7 @@ public class InstructionList implements Serializable {
      * method is typically called right after
      * <href="MethodGen.html#getMethod()">MethodGen.getMethod()</a>.
      */
+    @Impure
     public void dispose() {
         // Traverse in reverse order, because ih.next is overwritten
         for (InstructionHandle ih = end; ih != null; ih = ih.prev) {
@@ -1125,6 +1188,7 @@ public class InstructionList implements Serializable {
     /**
      * @return start of list
      */
+    @Pure
     public InstructionHandle getStart() {
         return start;
     }
@@ -1133,6 +1197,7 @@ public class InstructionList implements Serializable {
     /**
      * @return end of list
      */
+    @Pure
     public InstructionHandle getEnd() {
         return end;
     }
@@ -1141,6 +1206,7 @@ public class InstructionList implements Serializable {
     /**
      * @return length of list (Number of instructions, not bytes)
      */
+    @Pure
     public int getLength() {
         return length;
     }
@@ -1149,6 +1215,7 @@ public class InstructionList implements Serializable {
     /**
      * @return length of list (Number of instructions, not bytes)
      */
+    @Pure
     public int size() {
         return length;
     }
@@ -1161,6 +1228,7 @@ public class InstructionList implements Serializable {
      * @param old_target the old target instruction handle
      * @param new_target the new target instruction handle
      */
+    @Impure
     public void redirectBranches( InstructionHandle old_target, InstructionHandle new_target ) {
         for (InstructionHandle ih = start; ih != null; ih = ih.next) {
             Instruction i = ih.getInstruction();
@@ -1191,6 +1259,7 @@ public class InstructionList implements Serializable {
      * @param new_target the new target instruction handle
      * @see MethodGen
      */
+    @Impure
     public void redirectLocalVariables( LocalVariableGen[] lg, InstructionHandle old_target,
             InstructionHandle new_target ) {
         for (int i = 0; i < lg.length; i++) {
@@ -1214,6 +1283,7 @@ public class InstructionList implements Serializable {
      * @param new_target the new target instruction handle
      * @see MethodGen
      */
+    @Impure
     public void redirectExceptionHandlers( CodeExceptionGen[] exceptions,
             InstructionHandle old_target, InstructionHandle new_target ) {
         for (int i = 0; i < exceptions.length; i++) {
@@ -1234,6 +1304,7 @@ public class InstructionList implements Serializable {
 
     /** Add observer for this object.
      */
+    @Impure
     public void addObserver( InstructionListObserver o ) {
         if (observers == null) {
             observers = new ArrayList();
@@ -1244,6 +1315,7 @@ public class InstructionList implements Serializable {
 
     /** Remove observer for this object.
      */
+    @Impure
     public void removeObserver( InstructionListObserver o ) {
         if (observers != null) {
             observers.remove(o);
@@ -1255,6 +1327,7 @@ public class InstructionList implements Serializable {
      * automatically whenever the state has changed, but has to be
      * called by the user after he has finished editing the object.
      */
+    @Impure
     public void update() {
         if (observers != null) {
             for (Iterator e = observers.iterator(); e.hasNext();) {

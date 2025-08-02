@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * IFGT - Branch if int comparison with zero succeeds
@@ -30,10 +32,13 @@ public class IFGT extends IfInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     IFGT() {
     }
 
 
+    @Impure
     public IFGT(InstructionHandle target) {
         super(org.apache.bcel.Constants.IFGT, target);
     }
@@ -42,6 +47,7 @@ public class IFGT extends IfInstruction {
     /**
      * @return negation of instruction
      */
+    @Impure
     public IfInstruction negate() {
         return new IFLE(target);
     }
@@ -55,6 +61,7 @@ public class IFGT extends IfInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackConsumer(this);
         v.visitBranchInstruction(this);

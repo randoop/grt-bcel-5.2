@@ -15,6 +15,9 @@
  *
  */ 
 package org.apache.bcel.verifier.structurals;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 
@@ -49,6 +52,7 @@ public class Frame{
 	/**
 	 *
 	 */
+	@Impure
 	public Frame(int maxLocals, int maxStack){
 		locals = new LocalVariables(maxLocals);
 		stack = new OperandStack(maxStack);
@@ -57,6 +61,7 @@ public class Frame{
 	/**
 	 *
 	 */
+	@SideEffectFree
 	public Frame(LocalVariables locals, OperandStack stack){
 		this.locals = locals;
 		this.stack = stack;
@@ -65,6 +70,8 @@ public class Frame{
 	/**
 	 *
 	 */
+	@SideEffectFree
+	@Impure
 	protected Object clone(){
 		Frame f = new Frame(locals.getClone(), stack.getClone());
 		return f;
@@ -73,6 +80,7 @@ public class Frame{
 	/**
 	 *
 	 */
+	@SideEffectFree
 	public Frame getClone(){
 		return (Frame) clone();
 	}
@@ -80,6 +88,7 @@ public class Frame{
 	/**
 	 *
 	 */
+	@Pure
 	public LocalVariables getLocals(){
 		return locals;
 	}
@@ -87,17 +96,20 @@ public class Frame{
 	/**
 	 *
 	 */
+	@Pure
 	public OperandStack getStack(){
 		return stack;
 	}
 
 	/** @return a hash code value for the object.
      */
+	@Pure
 	public int hashCode() { return stack.hashCode() ^ locals.hashCode(); }
 
 	/**
 	 *
 	 */
+	@Pure
 	public boolean equals(Object o){
 		if (!(o instanceof Frame)) {
             return false; // implies "null" is non-equal.
@@ -109,6 +121,7 @@ public class Frame{
 	/**
 	 * Returns a String representation of the Frame instance.
 	 */
+	@Pure
 	public String toString(){
 		String s="Local Variables:\n";
 		s += locals;

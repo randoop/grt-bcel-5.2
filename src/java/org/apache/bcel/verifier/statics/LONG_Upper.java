@@ -17,6 +17,9 @@
 package org.apache.bcel.verifier.statics;
 
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.Constants;
 import org.apache.bcel.generic.Type;
 
@@ -31,11 +34,14 @@ public final class LONG_Upper extends Type{
 	private static LONG_Upper singleInstance = new LONG_Upper();
 
 	/** The constructor; this class must not be instantiated from the outside. */
+	@SideEffectFree
+	@Impure
 	private LONG_Upper(){
 		super(Constants.T_UNKNOWN, "Long_Upper");
 	}
 
 	/** Use this method to get the single instance of this class. */
+	@Pure
 	public static LONG_Upper theInstance(){
 		return singleInstance;
 	}

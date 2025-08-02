@@ -15,6 +15,9 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /** 
  * LCONST - Push 0 or 1, other values cause an exception
@@ -33,10 +36,13 @@ public class LCONST extends Instruction implements ConstantPushInstruction, Type
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     LCONST() {
     }
 
 
+    @Impure
     public LCONST(long l) {
         super(org.apache.bcel.Constants.LCONST_0, (short) 1);
         if (l == 0) {
@@ -50,6 +56,7 @@ public class LCONST extends Instruction implements ConstantPushInstruction, Type
     }
 
 
+    @SideEffectFree
     public Number getValue() {
         return new Long(value);
     }
@@ -57,6 +64,7 @@ public class LCONST extends Instruction implements ConstantPushInstruction, Type
 
     /** @return Type.LONG
      */
+    @Pure
     public Type getType( ConstantPoolGen cp ) {
         return Type.LONG;
     }
@@ -70,6 +78,7 @@ public class LCONST extends Instruction implements ConstantPushInstruction, Type
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitPushInstruction(this);
         v.visitStackProducer(this);

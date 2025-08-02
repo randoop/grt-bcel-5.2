@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import org.apache.bcel.util.ByteSequence;
@@ -33,6 +35,8 @@ public class TABLESWITCH extends Select {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     TABLESWITCH() {
     }
 
@@ -43,6 +47,7 @@ public class TABLESWITCH extends Select {
      * @param targets where to branch for matched values
      * @param defaultTarget default branch
      */
+    @Impure
     public TABLESWITCH(int[] match, InstructionHandle[] targets, InstructionHandle defaultTarget) {
         super(org.apache.bcel.Constants.TABLESWITCH, match, targets, defaultTarget);
         length = (short) (13 + match_length * 4); /* Alignment remainder assumed
@@ -55,6 +60,7 @@ public class TABLESWITCH extends Select {
      * Dump instruction as byte code to stream out.
      * @param out Output stream
      */
+    @Impure
     public void dump( DataOutputStream out ) throws IOException {
         super.dump(out);
         int low = (match_length > 0) ? match[0] : 0;
@@ -70,6 +76,7 @@ public class TABLESWITCH extends Select {
     /**
      * Read needed data (e.g. index) from file.
      */
+    @Impure
     protected void initFromFile( ByteSequence bytes, boolean wide ) throws IOException {
         super.initFromFile(bytes, wide);
         int low = bytes.readInt();
@@ -97,6 +104,7 @@ public class TABLESWITCH extends Select {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitVariableLengthInstruction(this);
         v.visitStackProducer(this);

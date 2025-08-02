@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.IOException;
 import org.apache.bcel.Constants;
@@ -33,6 +36,9 @@ public final class Field extends FieldOrMethod {
 
     private static BCELComparator _cmp = new BCELComparator() {
 
+        @Pure
+        @Deterministic
+        @Impure
         public boolean equals( Object o1, Object o2 ) {
             Field THIS = (Field) o1;
             Field THAT = (Field) o2;
@@ -41,6 +47,9 @@ public final class Field extends FieldOrMethod {
         }
 
 
+        @Pure
+        @Deterministic
+        @Impure
         public int hashCode( Object o ) {
             Field THIS = (Field) o;
             return THIS.getSignature().hashCode() ^ THIS.getName().hashCode();
@@ -52,6 +61,7 @@ public final class Field extends FieldOrMethod {
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use clone() for a physical copy.
      */
+    @Impure
     public Field(Field c) {
         super(c);
     }
@@ -61,6 +71,7 @@ public final class Field extends FieldOrMethod {
      * Construct object from file stream.
      * @param file Input stream
      */
+    @Impure
     Field(DataInputStream file, ConstantPool constant_pool) throws IOException,
             ClassFormatException {
         super(file, constant_pool);
@@ -74,6 +85,7 @@ public final class Field extends FieldOrMethod {
      * @param attributes Collection of attributes
      * @param constant_pool Array of constants
      */
+    @Impure
     public Field(int access_flags, int name_index, int signature_index, Attribute[] attributes,
             ConstantPool constant_pool) {
         super(access_flags, name_index, signature_index, attributes, constant_pool);
@@ -87,6 +99,7 @@ public final class Field extends FieldOrMethod {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitField(this);
     }
@@ -95,6 +108,8 @@ public final class Field extends FieldOrMethod {
     /**
      * @return constant value associated with this field (may be null)
      */
+    @Pure
+    @Impure
     public final ConstantValue getConstantValue() {
         for (int i = 0; i < attributes_count; i++) {
             if (attributes[i].getTag() == Constants.ATTR_CONSTANT_VALUE) {
@@ -111,6 +126,7 @@ public final class Field extends FieldOrMethod {
      *
      * @return String representation of field, including the signature.
      */
+    @Impure
     public final String toString() {
         String name, signature, access; // Short cuts to constant pool
         // Get names from constant pool
@@ -137,6 +153,7 @@ public final class Field extends FieldOrMethod {
     /**
      * @return deep copy of this field
      */
+    @Impure
     public final Field copy( ConstantPool _constant_pool ) {
         return (Field) copy_(_constant_pool);
     }
@@ -145,6 +162,7 @@ public final class Field extends FieldOrMethod {
     /**
      * @return type of field
      */
+    @Impure
     public Type getType() {
         return Type.getReturnType(getSignature());
     }
@@ -153,6 +171,7 @@ public final class Field extends FieldOrMethod {
     /**
      * @return Comparison strategy object
      */
+    @Pure
     public static BCELComparator getComparator() {
         return _cmp;
     }
@@ -161,6 +180,7 @@ public final class Field extends FieldOrMethod {
     /**
      * @param comparator Comparison strategy object
      */
+    @Impure
     public static void setComparator( BCELComparator comparator ) {
         _cmp = comparator;
     }
@@ -173,6 +193,7 @@ public final class Field extends FieldOrMethod {
      * 
      * @see java.lang.Object#equals(java.lang.Object)
      */
+    @Impure
     public boolean equals( Object obj ) {
         return _cmp.equals(this, obj);
     }
@@ -184,6 +205,7 @@ public final class Field extends FieldOrMethod {
      * 
      * @see java.lang.Object#hashCode()
      */
+    @Impure
     public int hashCode() {
         return _cmp.hashCode(this);
     }

@@ -17,6 +17,8 @@
 package org.apache.bcel.verifier.structurals;
 
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.ArrayList;
@@ -75,26 +77,33 @@ public final class Pass3bVerifier extends PassVerifier{
 	private static final class InstructionContextQueue{
 		private List ics = new Vector(); // Type: InstructionContext
 		private List ecs = new Vector(); // Type: ArrayList (of InstructionContext)
+		@Impure
 		public void add(InstructionContext ic, ArrayList executionChain){
 			ics.add(ic);
 			ecs.add(executionChain);
 		}
+		@Pure
 		public boolean isEmpty(){
 			return ics.isEmpty();
 		}
+		@Impure
 		public void remove(){
 			this.remove(0);
 		}
+		@Impure
 		public void remove(int i){
 			ics.remove(i);
 			ecs.remove(i);
 		}
+		@Pure
 		public InstructionContext getIC(int i){
 			return (InstructionContext) ics.get(i);
 		}
+		@Pure
 		public ArrayList getEC(int i){
 			return (ArrayList) ecs.get(i);
 		}
+		@Pure
 		public int size(){
 			return ics.size();
 		}
@@ -114,6 +123,7 @@ public final class Pass3bVerifier extends PassVerifier{
 	 *
 	 * @see org.apache.bcel.verifier.Verifier
 	 */
+	@Impure
 	public Pass3bVerifier(Verifier owner, int method_no){
 		myOwner = owner;
 		this.method_no = method_no;
@@ -126,6 +136,7 @@ public final class Pass3bVerifier extends PassVerifier{
    * The proof of termination is about the existence of a
    * fix point of frame merging.
 	 */
+	@Impure
 	private void circulationPump(ControlFlowGraph cfg, InstructionContext start, Frame vanillaFrame, InstConstraintVisitor icv, ExecutionVisitor ev){
 		final Random random = new Random();
 		InstructionContextQueue icq = new InstructionContextQueue();
@@ -261,6 +272,7 @@ public final class Pass3bVerifier extends PassVerifier{
  	 * @see org.apache.bcel.verifier.statics.LocalVariablesInfo
  	 * @see org.apache.bcel.verifier.statics.Pass2Verifier#getLocalVariablesInfo(int)
  	 */
+	@Impure
 	public VerificationResult do_verify(){
 		if (! myOwner.doPass3a(method_no).equals(VerificationResult.VR_OK)){
 			return VerificationResult.VR_NOTYET;
@@ -341,6 +353,7 @@ public final class Pass3bVerifier extends PassVerifier{
 	}
 
 	/** Returns the method number as supplied when instantiating. */
+	@Pure
 	public int getMethodNo(){
 		return method_no;
 	}

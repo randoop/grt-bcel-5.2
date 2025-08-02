@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * DRETURN -  Return double from method
@@ -27,6 +29,8 @@ public class DRETURN extends ReturnInstruction {
 
     /** Return double from method
      */
+    @SideEffectFree
+    @Impure
     public DRETURN() {
         super(org.apache.bcel.Constants.DRETURN);
     }
@@ -40,6 +44,7 @@ public class DRETURN extends ReturnInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitExceptionThrower(this);
         v.visitTypedInstruction(this);

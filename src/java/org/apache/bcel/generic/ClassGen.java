@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -52,6 +55,8 @@ public class ClassGen extends AccessFlags implements Cloneable {
     private List interface_vec = new ArrayList();
     private static BCELComparator _cmp = new BCELComparator() {
 
+        @Pure
+        @Impure
         public boolean equals( Object o1, Object o2 ) {
             ClassGen THIS = (ClassGen) o1;
             ClassGen THAT = (ClassGen) o2;
@@ -59,6 +64,8 @@ public class ClassGen extends AccessFlags implements Cloneable {
         }
 
 
+        @Pure
+        @Impure
         public int hashCode( Object o ) {
             ClassGen THIS = (ClassGen) o;
             return THIS.getClassName().hashCode();
@@ -75,6 +82,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
      * @param interfaces implemented interfaces
      * @param cp constant pool to use
      */
+    @Impure
     public ClassGen(String class_name, String super_class_name, String file_name, int access_flags,
             String[] interfaces, ConstantPoolGen cp) {
         this.class_name = class_name;
@@ -105,6 +113,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
      * @param access_flags access qualifiers
      * @param interfaces implemented interfaces
      */
+    @Impure
     public ClassGen(String class_name, String super_class_name, String file_name, int access_flags,
             String[] interfaces) {
         this(class_name, super_class_name, file_name, access_flags, interfaces,
@@ -116,6 +125,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
      * Initialize with existing class.
      * @param clazz JavaClass object (e.g. read from file)
      */
+    @Impure
     public ClassGen(JavaClass clazz) {
         class_name_index = clazz.getClassNameIndex();
         superclass_name_index = clazz.getSuperclassNameIndex();
@@ -148,6 +158,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
     /**
      * @return the (finally) built up Java class object.
      */
+    @Impure
     public JavaClass getJavaClass() {
         int[] interfaces = getInterfaces();
         Field[] fields = getFields();
@@ -164,6 +175,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
      * Add an interface to this class, i.e., this class has to implement it.
      * @param name interface to implement (fully qualified class name)
      */
+    @Impure
     public void addInterface( String name ) {
         interface_vec.add(name);
     }
@@ -173,6 +185,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
      * Remove an interface from this class.
      * @param name interface to remove (fully qualified name)
      */
+    @Impure
     public void removeInterface( String name ) {
         interface_vec.remove(name);
     }
@@ -181,6 +194,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
     /**
      * @return major version number of class file
      */
+    @Pure
     public int getMajor() {
         return major;
     }
@@ -189,6 +203,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
     /** Set major version number of class file, default value is 45 (JDK 1.1)
      * @param major major version number
      */
+    @Impure
     public void setMajor( int major ) {
         this.major = major;
     }
@@ -197,6 +212,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
     /** Set minor version number of class file, default value is 3 (JDK 1.1)
      * @param minor minor version number
      */
+    @Impure
     public void setMinor( int minor ) {
         this.minor = minor;
     }
@@ -205,6 +221,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
     /**
      * @return minor version number of class file
      */
+    @Pure
     public int getMinor() {
         return minor;
     }
@@ -214,6 +231,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
      * Add an attribute to this class.
      * @param a attribute to add
      */
+    @Impure
     public void addAttribute( Attribute a ) {
         attribute_vec.add(a);
     }
@@ -223,6 +241,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
      * Add a method to this class.
      * @param m method to add
      */
+    @Impure
     public void addMethod( Method m ) {
         method_vec.add(m);
     }
@@ -234,6 +253,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
      * Add an empty constructor to this class that does nothing but calling super().
      * @param access_flags rights for constructor
      */
+    @Impure
     public void addEmptyConstructor( int access_flags ) {
         InstructionList il = new InstructionList();
         il.append(InstructionConstants.THIS); // Push `this'
@@ -250,11 +270,13 @@ public class ClassGen extends AccessFlags implements Cloneable {
      * Add a field to this class.
      * @param f field to add
      */
+    @Impure
     public void addField( Field f ) {
         field_vec.add(f);
     }
 
 
+    @Pure
     public boolean containsField( Field f ) {
         return field_vec.contains(f);
     }
@@ -262,6 +284,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
 
     /** @return field object with given name, or null
      */
+    @Impure
     public Field containsField( String name ) {
         for (Iterator e = field_vec.iterator(); e.hasNext();) {
             Field f = (Field) e.next();
@@ -275,6 +298,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
 
     /** @return method object with given name and signature, or null
      */
+    @Impure
     public Method containsMethod( String name, String signature ) {
         for (Iterator e = method_vec.iterator(); e.hasNext();) {
             Method m = (Method) e.next();
@@ -290,6 +314,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
      * Remove an attribute from this class.
      * @param a attribute to remove
      */
+    @Impure
     public void removeAttribute( Attribute a ) {
         attribute_vec.remove(a);
     }
@@ -299,6 +324,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
      * Remove a method from this class.
      * @param m method to remove
      */
+    @Impure
     public void removeMethod( Method m ) {
         method_vec.remove(m);
     }
@@ -307,6 +333,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
     /** Replace given method with new one. If the old one does not exist
      * add the new_ method to the class anyway.
      */
+    @Impure
     public void replaceMethod( Method old, Method new_ ) {
         if (new_ == null) {
             throw new ClassGenException("Replacement method must not be null");
@@ -323,6 +350,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
     /** Replace given field with new one. If the old one does not exist
      * add the new_ field to the class anyway.
      */
+    @Impure
     public void replaceField( Field old, Field new_ ) {
         if (new_ == null) {
             throw new ClassGenException("Replacement method must not be null");
@@ -340,43 +368,51 @@ public class ClassGen extends AccessFlags implements Cloneable {
      * Remove a field to this class.
      * @param f field to remove
      */
+    @Impure
     public void removeField( Field f ) {
         field_vec.remove(f);
     }
 
 
+    @Pure
     public String getClassName() {
         return class_name;
     }
 
 
+    @Pure
     public String getSuperclassName() {
         return super_class_name;
     }
 
 
+    @Pure
     public String getFileName() {
         return file_name;
     }
 
 
+    @Impure
     public void setClassName( String name ) {
         class_name = name.replace('/', '.');
         class_name_index = cp.addClass(name);
     }
 
 
+    @Impure
     public void setSuperclassName( String name ) {
         super_class_name = name.replace('/', '.');
         superclass_name_index = cp.addClass(name);
     }
 
 
+    @SideEffectFree
     public Method[] getMethods() {
         return (Method[]) method_vec.toArray(new Method[method_vec.size()]);
     }
 
 
+    @Impure
     public void setMethods( Method[] methods ) {
         method_vec.clear();
         for (int m = 0; m < methods.length; m++) {
@@ -385,16 +421,19 @@ public class ClassGen extends AccessFlags implements Cloneable {
     }
 
 
+    @Impure
     public void setMethodAt( Method method, int pos ) {
         method_vec.set(pos, method);
     }
 
 
+    @Pure
     public Method getMethodAt( int pos ) {
         return (Method) method_vec.get(pos);
     }
 
 
+    @SideEffectFree
     public String[] getInterfaceNames() {
         int size = interface_vec.size();
         String[] interfaces = new String[size];
@@ -403,6 +442,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
     }
 
 
+    @Impure
     public int[] getInterfaces() {
         int size = interface_vec.size();
         int[] interfaces = new int[size];
@@ -413,26 +453,31 @@ public class ClassGen extends AccessFlags implements Cloneable {
     }
 
 
+    @SideEffectFree
     public Field[] getFields() {
         return (Field[]) field_vec.toArray(new Field[field_vec.size()]);
     }
 
 
+    @SideEffectFree
     public Attribute[] getAttributes() {
         return (Attribute[]) attribute_vec.toArray(new Attribute[attribute_vec.size()]);
     }
 
 
+    @Pure
     public ConstantPoolGen getConstantPool() {
         return cp;
     }
 
 
+    @Impure
     public void setConstantPool( ConstantPoolGen constant_pool ) {
         cp = constant_pool;
     }
 
 
+    @Impure
     public void setClassNameIndex( int class_name_index ) {
         this.class_name_index = class_name_index;
         class_name = cp.getConstantPool().getConstantString(class_name_index,
@@ -440,6 +485,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
     }
 
 
+    @Impure
     public void setSuperclassNameIndex( int superclass_name_index ) {
         this.superclass_name_index = superclass_name_index;
         super_class_name = cp.getConstantPool().getConstantString(superclass_name_index,
@@ -447,11 +493,13 @@ public class ClassGen extends AccessFlags implements Cloneable {
     }
 
 
+    @Pure
     public int getSuperclassNameIndex() {
         return superclass_name_index;
     }
 
 
+    @Pure
     public int getClassNameIndex() {
         return class_name_index;
     }
@@ -461,6 +509,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
 
     /** Add observer for this object.
      */
+    @Impure
     public void addObserver( ClassObserver o ) {
         if (observers == null) {
             observers = new ArrayList();
@@ -471,6 +520,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
 
     /** Remove observer for this object.
      */
+    @Impure
     public void removeObserver( ClassObserver o ) {
         if (observers != null) {
             observers.remove(o);
@@ -482,6 +532,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
      * automatically whenever the state has changed, but has to be
      * called by the user after he has finished editing the object.
      */
+    @Impure
     public void update() {
         if (observers != null) {
             for (Iterator e = observers.iterator(); e.hasNext();) {
@@ -491,6 +542,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
     }
 
 
+    @Impure
     public Object clone() {
         try {
             return super.clone();
@@ -504,6 +556,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
     /**
      * @return Comparison strategy object
      */
+    @Pure
     public static BCELComparator getComparator() {
         return _cmp;
     }
@@ -512,6 +565,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
     /**
      * @param comparator Comparison strategy object
      */
+    @Impure
     public static void setComparator( BCELComparator comparator ) {
         _cmp = comparator;
     }
@@ -524,6 +578,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
      * 
      * @see java.lang.Object#equals(java.lang.Object)
      */
+    @Impure
     public boolean equals( Object obj ) {
         return _cmp.equals(this, obj);
     }
@@ -535,6 +590,7 @@ public class ClassGen extends AccessFlags implements Cloneable {
      * 
      * @see java.lang.Object#hashCode()
      */
+    @Impure
     public int hashCode() {
         return _cmp.hashCode(this);
     }

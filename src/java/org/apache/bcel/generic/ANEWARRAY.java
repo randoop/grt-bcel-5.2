@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.ExceptionConstants;
 
 /** 
@@ -32,15 +34,19 @@ public class ANEWARRAY extends CPInstruction implements LoadClass, AllocationIns
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     ANEWARRAY() {
     }
 
 
+    @Impure
     public ANEWARRAY(int index) {
         super(org.apache.bcel.Constants.ANEWARRAY, index);
     }
 
 
+    @Impure
     public Class[] getExceptions() {
         Class[] cs = new Class[1 + ExceptionConstants.EXCS_CLASS_AND_INTERFACE_RESOLUTION.length];
         System.arraycopy(ExceptionConstants.EXCS_CLASS_AND_INTERFACE_RESOLUTION, 0, cs, 0,
@@ -58,6 +64,7 @@ public class ANEWARRAY extends CPInstruction implements LoadClass, AllocationIns
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitLoadClass(this);
         v.visitAllocationInstruction(this);
@@ -69,6 +76,7 @@ public class ANEWARRAY extends CPInstruction implements LoadClass, AllocationIns
     }
 
 
+    @Impure
     public ObjectType getLoadClassType( ConstantPoolGen cpg ) {
         Type t = getType(cpg);
         if (t instanceof ArrayType) {

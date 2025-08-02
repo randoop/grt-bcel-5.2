@@ -15,6 +15,8 @@
  *
  */ 
 package org.apache.bcel.verifier.exc;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /**
@@ -31,6 +33,8 @@ public class LocalVariableInfoInconsistentException extends ClassConstraintExcep
 	/**
 	 * Constructs a new LocalVariableInfoInconsistentException with null as its error message string.
 	 */
+	@SideEffectFree
+	@Impure
 	public LocalVariableInfoInconsistentException(){
 		super();
 	}
@@ -38,6 +42,8 @@ public class LocalVariableInfoInconsistentException extends ClassConstraintExcep
 	/**
 	 * Constructs a new LocalVariableInfoInconsistentException with the specified error message.
 	 */
+	@SideEffectFree
+	@Impure
 	public LocalVariableInfoInconsistentException(String message){
 		super (message);
 	}

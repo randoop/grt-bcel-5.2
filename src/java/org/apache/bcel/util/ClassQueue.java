@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.LinkedList;
 import org.apache.bcel.classfile.JavaClass;
 
@@ -31,21 +34,25 @@ public class ClassQueue implements java.io.Serializable {
     protected LinkedList vec = new LinkedList();
 
 
+    @Impure
     public void enqueue( JavaClass clazz ) {
         vec.addLast(clazz);
     }
 
 
+    @Impure
     public JavaClass dequeue() {
         return (JavaClass) vec.removeFirst();
     }
 
 
+    @Pure
     public boolean empty() {
         return vec.isEmpty();
     }
 
 
+    @SideEffectFree
     public String toString() {
         return vec.toString();
     }

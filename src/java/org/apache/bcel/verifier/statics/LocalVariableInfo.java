@@ -17,6 +17,8 @@
 package org.apache.bcel.verifier.statics;
 
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Hashtable;
 import org.apache.bcel.generic.Type;
 import org.apache.bcel.verifier.exc.LocalVariableInfoInconsistentException;
@@ -41,6 +43,7 @@ public class LocalVariableInfo{
 	 * Adds a name of a local variable and a certain slot to our 'names'
 	 * (Hashtable) database.
 	 */
+	@Impure
 	private void setName(int offset, String name){
 		names.put( ((Integer.toString(offset))), name);
 	}
@@ -48,6 +51,7 @@ public class LocalVariableInfo{
 	 * Adds a type of a local variable and a certain slot to our 'types'
 	 * (Hashtable) database.
 	 */
+	@Impure
 	private void setType(int offset, Type t){
 		types.put( ((Integer.toString(offset))), t);
 	}
@@ -60,6 +64,7 @@ public class LocalVariableInfo{
 	 * May return 'null' if nothing is known about the type of this local
 	 * variable slot at the given bytecode offset.
 	 */
+	@SideEffectFree
 	public Type getType(int offset){
 		return (Type) types.get(Integer.toString(offset));
 	}
@@ -71,6 +76,7 @@ public class LocalVariableInfo{
 	 * May return 'null' if nothing is known about the type of this local
 	 * variable slot at the given bytecode offset.
 	 */
+	@SideEffectFree
 	public String getName(int offset){
 		return (String) (names.get(Integer.toString(offset)));
 	}
@@ -79,6 +85,7 @@ public class LocalVariableInfo{
 	 * @throws LocalVariableInfoInconsistentException if the new information conflicts
 	 *         with already gathered information.
 	 */
+	@Impure
 	public void add(String name, int startpc, int length, Type t) throws LocalVariableInfoInconsistentException{
 		for (int i=startpc; i<=startpc+length; i++){ // incl/incl-notation!
 			add(i,name,t);
@@ -90,6 +97,7 @@ public class LocalVariableInfo{
 	 * @throws LocalVariableInfoInconsistentException if the new information conflicts
 	 *         with already gathered information.
 	 */
+	@Impure
 	private void add(int offset, String name, Type t) throws LocalVariableInfoInconsistentException{
 		if (getName(offset) != null){
 			if (! getName(offset).equals(name)){

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import org.apache.bcel.Constants;
@@ -39,10 +42,13 @@ public final class INVOKEINTERFACE extends InvokeInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     INVOKEINTERFACE() {
     }
 
 
+    @Impure
     public INVOKEINTERFACE(int index, int nargs) {
         super(Constants.INVOKEINTERFACE, index);
         length = 5;
@@ -57,6 +63,7 @@ public final class INVOKEINTERFACE extends InvokeInstruction {
      * Dump instruction as byte code to stream out.
      * @param out Output stream
      */
+    @Impure
     public void dump( DataOutputStream out ) throws IOException {
         out.writeByte(opcode);
         out.writeShort(index);
@@ -69,6 +76,7 @@ public final class INVOKEINTERFACE extends InvokeInstruction {
      * The <B>count</B> argument according to the Java Language Specification,
      * Second Edition.
      */
+    @Pure
     public int getCount() {
         return nargs;
     }
@@ -77,6 +85,7 @@ public final class INVOKEINTERFACE extends InvokeInstruction {
     /**
      * Read needed data (i.e., index) from file.
      */
+    @Impure
     protected void initFromFile( ByteSequence bytes, boolean wide ) throws IOException {
         super.initFromFile(bytes, wide);
         length = 5;
@@ -88,16 +97,19 @@ public final class INVOKEINTERFACE extends InvokeInstruction {
     /**
      * @return mnemonic for instruction with symbolic references resolved
      */
+    @Impure
     public String toString( ConstantPool cp ) {
         return super.toString(cp) + " " + nargs;
     }
 
 
+    @Pure
     public int consumeStack( ConstantPoolGen cpg ) { // nargs is given in byte-code
         return nargs; // nargs includes this reference
     }
 
 
+    @Impure
     public Class[] getExceptions() {
         Class[] cs = new Class[4 + ExceptionConstants.EXCS_INTERFACE_METHOD_RESOLUTION.length];
         System.arraycopy(ExceptionConstants.EXCS_INTERFACE_METHOD_RESOLUTION, 0, cs, 0,
@@ -118,6 +130,7 @@ public final class INVOKEINTERFACE extends InvokeInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitExceptionThrower(this);
         v.visitTypedInstruction(this);

@@ -17,6 +17,7 @@
 package org.apache.bcel.verifier.statics;
 
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.Repository;
 import org.apache.bcel.classfile.ClassFormatException;
 import org.apache.bcel.classfile.JavaClass;
@@ -49,6 +50,7 @@ public final class Pass1Verifier extends PassVerifier{
 	private Verifier myOwner;
 
 	/** Used to load in and return the myOwner-matching JavaClass object when needed. Avoids loading in a class file when it's not really needed! */
+	@Impure
 	private JavaClass getJavaClass(){
 		if (jc == null){
 			try {
@@ -68,6 +70,7 @@ public final class Pass1Verifier extends PassVerifier{
 	 *
 	 * @see org.apache.bcel.verifier.Verifier
 	 */
+	@Impure
 	public Pass1Verifier(Verifier owner){
 		myOwner = owner;
 	}
@@ -130,6 +133,7 @@ public final class Pass1Verifier extends PassVerifier{
 	 *
 	 * @see org.apache.bcel.Repository
 	 */
+	@Impure
 	public VerificationResult do_verify(){
 		JavaClass jc;
 		try{
@@ -177,6 +181,7 @@ public final class Pass1Verifier extends PassVerifier{
 	 * method is currently useless and therefore marked as
 	 * <B>TODO</B>.
 	 */
+	@Impure
 	public String[] getMessages(){
 		// This method is only here to override the javadoc-comment.
 		return super.getMessages();

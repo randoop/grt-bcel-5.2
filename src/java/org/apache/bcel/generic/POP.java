@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * POP - Pop top operand stack word
@@ -26,6 +28,8 @@ package org.apache.bcel.generic;
  */
 public class POP extends StackInstruction implements PopInstruction {
 
+    @SideEffectFree
+    @Impure
     public POP() {
         super(org.apache.bcel.Constants.POP);
     }
@@ -39,6 +43,7 @@ public class POP extends StackInstruction implements PopInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackConsumer(this);
         v.visitPopInstruction(this);

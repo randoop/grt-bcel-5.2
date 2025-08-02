@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * FMUL - Multiply floats
@@ -27,6 +29,8 @@ public class FMUL extends ArithmeticInstruction {
 
     /** Multiply floats
      */
+    @SideEffectFree
+    @Impure
     public FMUL() {
         super(org.apache.bcel.Constants.FMUL);
     }
@@ -40,6 +44,7 @@ public class FMUL extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

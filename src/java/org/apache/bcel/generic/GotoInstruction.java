@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * Super class for GOTO
@@ -24,6 +26,7 @@ package org.apache.bcel.generic;
  */
 public abstract class GotoInstruction extends BranchInstruction implements UnconditionalBranch {
 
+    @Impure
     GotoInstruction(short opcode, InstructionHandle target) {
         super(opcode, target);
     }
@@ -33,6 +36,8 @@ public abstract class GotoInstruction extends BranchInstruction implements Uncon
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     GotoInstruction() {
     }
 }

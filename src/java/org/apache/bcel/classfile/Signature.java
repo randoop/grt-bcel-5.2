@@ -16,6 +16,10 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
@@ -39,6 +43,8 @@ public final class Signature extends Attribute {
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use clone() for a physical copy.
      */
+    @SideEffectFree
+    @Impure
     public Signature(Signature c) {
         this(c.getNameIndex(), c.getLength(), c.getSignatureIndex(), c.getConstantPool());
     }
@@ -52,6 +58,7 @@ public final class Signature extends Attribute {
      * @param constant_pool Array of constants
      * @throws IOException
      */
+    @Impure
     Signature(int name_index, int length, DataInputStream file, ConstantPool constant_pool)
             throws IOException {
         this(name_index, length, file.readUnsignedShort(), constant_pool);
@@ -64,6 +71,8 @@ public final class Signature extends Attribute {
      * @param signature_index Index in constant pool to CONSTANT_Utf8
      * @param constant_pool Array of constants
      */
+    @SideEffectFree
+    @Impure
     public Signature(int name_index, int length, int signature_index, ConstantPool constant_pool) {
         super(Constants.ATTR_SIGNATURE, name_index, length, constant_pool);
         this.signature_index = signature_index;
@@ -77,6 +86,7 @@ public final class Signature extends Attribute {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         //System.err.println("Visiting non-standard Signature object");
         v.visitSignature(this);
@@ -89,6 +99,7 @@ public final class Signature extends Attribute {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         super.dump(file);
         file.writeShort(signature_index);
@@ -98,6 +109,7 @@ public final class Signature extends Attribute {
     /**
      * @return Index in constant pool of source file name.
      */
+    @Pure
     public final int getSignatureIndex() {
         return signature_index;
     }
@@ -106,6 +118,7 @@ public final class Signature extends Attribute {
     /**
      * @param signature_index the index info the constant pool of this signature
      */
+    @Impure
     public final void setSignatureIndex( int signature_index ) {
         this.signature_index = signature_index;
     }
@@ -114,6 +127,9 @@ public final class Signature extends Attribute {
     /**
      * @return GJ signature.
      */
+    @Pure
+    @Deterministic
+    @Impure
     public final String getSignature() {
         ConstantUtf8 c = (ConstantUtf8) constant_pool.getConstant(signature_index,
                 Constants.CONSTANT_Utf8);
@@ -125,26 +141,31 @@ public final class Signature extends Attribute {
      */
     private static final class MyByteArrayInputStream extends ByteArrayInputStream {
 
+        @Impure
         MyByteArrayInputStream(String data) {
             super(data.getBytes());
         }
 
 
+        @Pure
         final int mark() {
             return pos;
         }
 
 
+        @SideEffectFree
         final String getData() {
             return new String(buf);
         }
 
 
+        @Impure
         final void reset( int p ) {
             pos = p;
         }
 
 
+        @Impure
         final void unread() {
             if (pos > 0) {
                 pos--;
@@ -153,11 +174,13 @@ public final class Signature extends Attribute {
     }
 
 
+    @Pure
     private static boolean identStart( int ch ) {
         return ch == 'T' || ch == 'L';
     }
 
 
+    @Impure
     private static final void matchIdent( MyByteArrayInputStream in, StringBuffer buf ) {
         int ch;
         if ((ch = in.read()) == -1) {
@@ -201,6 +224,7 @@ public final class Signature extends Attribute {
     }
 
 
+    @Impure
     private static final void matchGJIdent( MyByteArrayInputStream in, StringBuffer buf ) {
         int ch;
         matchIdent(in, buf);
@@ -237,6 +261,7 @@ public final class Signature extends Attribute {
     }
 
 
+    @Impure
     public static String translate( String s ) {
         //System.out.println("Sig:" + s);
         StringBuffer buf = new StringBuffer();
@@ -245,11 +270,13 @@ public final class Signature extends Attribute {
     }
 
 
+    @Pure
     public static final boolean isFormalParameterList( String s ) {
         return s.startsWith("<") && (s.indexOf(':') > 0);
     }
 
 
+    @Pure
     public static final boolean isActualParameterList( String s ) {
         return s.startsWith("L") && s.endsWith(">;");
     }
@@ -258,6 +285,9 @@ public final class Signature extends Attribute {
     /**
      * @return String representation
      */
+    @Pure
+    @Deterministic
+    @Impure
     public final String toString() {
         String s = getSignature();
         return "Signature(" + s + ")";
@@ -267,6 +297,7 @@ public final class Signature extends Attribute {
     /**
      * @return deep copy of this attribute
      */
+    @SideEffectFree
     public Attribute copy( ConstantPool _constant_pool ) {
         return (Signature) clone();
     }

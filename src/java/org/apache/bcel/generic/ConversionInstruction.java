@@ -16,6 +16,10 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.Constants;
 
 /**
@@ -31,6 +35,8 @@ public abstract class ConversionInstruction extends Instruction implements Typed
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     ConversionInstruction() {
     }
 
@@ -38,6 +44,8 @@ public abstract class ConversionInstruction extends Instruction implements Typed
     /**
      * @param opcode opcode of instruction
      */
+    @SideEffectFree
+    @Impure
     protected ConversionInstruction(short opcode) {
         super(opcode, (short) 1);
     }
@@ -45,6 +53,8 @@ public abstract class ConversionInstruction extends Instruction implements Typed
 
     /** @return type associated with the instruction
      */
+    @Pure
+    @Deterministic
     public Type getType( ConstantPoolGen cp ) {
         switch (opcode) {
             case Constants.D2I:

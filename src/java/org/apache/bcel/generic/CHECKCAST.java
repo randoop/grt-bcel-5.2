@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.ExceptionConstants;
 
 /** 
@@ -32,6 +34,8 @@ public class CHECKCAST extends CPInstruction implements LoadClass, ExceptionThro
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     CHECKCAST() {
     }
 
@@ -39,6 +43,7 @@ public class CHECKCAST extends CPInstruction implements LoadClass, ExceptionThro
     /** Check whether object is of given type
      * @param index index to class in constant pool
      */
+    @Impure
     public CHECKCAST(int index) {
         super(org.apache.bcel.Constants.CHECKCAST, index);
     }
@@ -46,6 +51,7 @@ public class CHECKCAST extends CPInstruction implements LoadClass, ExceptionThro
 
     /** @return exceptions this instruction may cause
      */
+    @Impure
     public Class[] getExceptions() {
         Class[] cs = new Class[1 + ExceptionConstants.EXCS_CLASS_AND_INTERFACE_RESOLUTION.length];
         System.arraycopy(ExceptionConstants.EXCS_CLASS_AND_INTERFACE_RESOLUTION, 0, cs, 0,
@@ -55,6 +61,7 @@ public class CHECKCAST extends CPInstruction implements LoadClass, ExceptionThro
     }
 
 
+    @Impure
     public ObjectType getLoadClassType( ConstantPoolGen cpg ) {
         Type t = getType(cpg);
         if (t instanceof ArrayType) {
@@ -72,6 +79,7 @@ public class CHECKCAST extends CPInstruction implements LoadClass, ExceptionThro
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitLoadClass(this);
         v.visitExceptionThrower(this);

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import org.apache.bcel.util.ByteSequence;
@@ -38,10 +41,13 @@ public class RET extends Instruction implements IndexedInstruction, TypedInstruc
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     RET() {
     }
 
 
+    @Impure
     public RET(int index) {
         super(org.apache.bcel.Constants.RET, (short) 2);
         setIndex(index); // May set wide as side effect
@@ -52,6 +58,7 @@ public class RET extends Instruction implements IndexedInstruction, TypedInstruc
      * Dump instruction as byte code to stream out.
      * @param out Output stream
      */
+    @Impure
     public void dump( DataOutputStream out ) throws IOException {
         if (wide) {
             out.writeByte(org.apache.bcel.Constants.WIDE);
@@ -65,6 +72,7 @@ public class RET extends Instruction implements IndexedInstruction, TypedInstruc
     }
 
 
+    @Impure
     private final void setWide() {
         wide = index > org.apache.bcel.Constants.MAX_BYTE;
         if (wide) {
@@ -78,6 +86,7 @@ public class RET extends Instruction implements IndexedInstruction, TypedInstruc
     /**
      * Read needed data (e.g. index) from file.
      */
+    @Impure
     protected void initFromFile( ByteSequence bytes, boolean wide ) throws IOException {
         this.wide = wide;
         if (wide) {
@@ -93,6 +102,7 @@ public class RET extends Instruction implements IndexedInstruction, TypedInstruc
     /**
      * @return index of local variable containg the return address
      */
+    @Pure
     public final int getIndex() {
         return index;
     }
@@ -101,6 +111,7 @@ public class RET extends Instruction implements IndexedInstruction, TypedInstruc
     /**
      * Set index of local variable containg the return address
      */
+    @Impure
     public final void setIndex( int n ) {
         if (n < 0) {
             throw new ClassGenException("Negative index value: " + n);
@@ -113,6 +124,7 @@ public class RET extends Instruction implements IndexedInstruction, TypedInstruc
     /**
      * @return mnemonic for instruction
      */
+    @Impure
     public String toString( boolean verbose ) {
         return super.toString(verbose) + " " + index;
     }
@@ -120,6 +132,7 @@ public class RET extends Instruction implements IndexedInstruction, TypedInstruc
 
     /** @return return address type
      */
+    @Pure
     public Type getType( ConstantPoolGen cp ) {
         return ReturnaddressType.NO_TARGET;
     }
@@ -133,6 +146,7 @@ public class RET extends Instruction implements IndexedInstruction, TypedInstruc
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitRET(this);
     }

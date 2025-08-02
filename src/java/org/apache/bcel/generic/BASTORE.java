@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * BASTORE -  Store into byte or boolean array
@@ -27,6 +29,8 @@ public class BASTORE extends ArrayInstruction implements StackConsumer {
 
     /** Store byte or boolean into array
      */
+    @SideEffectFree
+    @Impure
     public BASTORE() {
         super(org.apache.bcel.Constants.BASTORE);
     }
@@ -40,6 +44,7 @@ public class BASTORE extends ArrayInstruction implements StackConsumer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackConsumer(this);
         v.visitExceptionThrower(this);

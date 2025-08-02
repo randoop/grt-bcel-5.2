@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * AASTORE -  Store into reference array
@@ -27,6 +29,8 @@ public class AASTORE extends ArrayInstruction implements StackConsumer {
 
     /** Store into reference array
      */
+    @SideEffectFree
+    @Impure
     public AASTORE() {
         super(org.apache.bcel.Constants.AASTORE);
     }
@@ -40,6 +44,7 @@ public class AASTORE extends ArrayInstruction implements StackConsumer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackConsumer(this);
         v.visitExceptionThrower(this);

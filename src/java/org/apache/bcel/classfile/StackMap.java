@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -28,7 +30,7 @@ import org.apache.bcel.Constants;
  * (J2ME). This attribute is used by the <a
  * href="http://java.sun.com/products/cldc/">KVM</a> and contained
  * within the Code attribute of a method. See CLDC specification
- * �5.3.1.2
+ * ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ§5.3.1.2
  *
  * @version $Id$
  * @author  <A HREF="mailto:m.dahm@gmx.de">M. Dahm</A>
@@ -48,6 +50,7 @@ public final class StackMap extends Attribute implements Node {
      * @param map Table of stack map entries
      * @param constant_pool Array of constants
      */
+    @Impure
     public StackMap(int name_index, int length, StackMapEntry[] map, ConstantPool constant_pool) {
         super(Constants.ATTR_STACK_MAP, name_index, length, constant_pool);
         setStackMap(map);
@@ -62,6 +65,7 @@ public final class StackMap extends Attribute implements Node {
      * @param constant_pool Array of constants
      * @throws IOException
      */
+    @Impure
     StackMap(int name_index, int length, DataInputStream file, ConstantPool constant_pool)
             throws IOException {
         this(name_index, length, (StackMapEntry[]) null, constant_pool);
@@ -79,6 +83,7 @@ public final class StackMap extends Attribute implements Node {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         super.dump(file);
         file.writeShort(map_length);
@@ -91,6 +96,7 @@ public final class StackMap extends Attribute implements Node {
     /**
      * @return Array of stack map entries
      */
+    @Pure
     public final StackMapEntry[] getStackMap() {
         return map;
     }
@@ -99,6 +105,7 @@ public final class StackMap extends Attribute implements Node {
     /**
      * @param map Array of stack map entries
      */
+    @Impure
     public final void setStackMap( StackMapEntry[] map ) {
         this.map = map;
         map_length = (map == null) ? 0 : map.length;
@@ -108,6 +115,7 @@ public final class StackMap extends Attribute implements Node {
     /**
      * @return String representation.
      */
+    @Impure
     public final String toString() {
         StringBuffer buf = new StringBuffer("StackMap(");
         for (int i = 0; i < map_length; i++) {
@@ -124,6 +132,7 @@ public final class StackMap extends Attribute implements Node {
     /**
      * @return deep copy of this attribute
      */
+    @Impure
     public Attribute copy( ConstantPool _constant_pool ) {
         StackMap c = (StackMap) clone();
         c.map = new StackMapEntry[map_length];
@@ -142,11 +151,13 @@ public final class StackMap extends Attribute implements Node {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackMap(this);
     }
 
 
+    @Pure
     public final int getMapLength() {
         return map_length;
     }

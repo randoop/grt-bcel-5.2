@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * SALOAD - Load short from array
@@ -25,6 +27,8 @@ package org.apache.bcel.generic;
  */
 public class SALOAD extends ArrayInstruction implements StackProducer {
 
+    @SideEffectFree
+    @Impure
     public SALOAD() {
         super(org.apache.bcel.Constants.SALOAD);
     }
@@ -38,6 +42,7 @@ public class SALOAD extends ArrayInstruction implements StackProducer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackProducer(this);
         v.visitExceptionThrower(this);

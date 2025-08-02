@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -48,6 +51,7 @@ final class ConstantHTML implements org.apache.bcel.Constants {
     private Method[] methods;
 
 
+    @Impure
     ConstantHTML(String dir, String class_name, String class_package, Method[] methods,
             ConstantPool constant_pool) throws IOException {
         this.class_name = class_name;
@@ -76,11 +80,13 @@ final class ConstantHTML implements org.apache.bcel.Constants {
     }
 
 
+    @Pure
     String referenceConstant( int index ) {
         return constant_ref[index];
     }
 
 
+    @Impure
     private void writeConstant( int index ) {
         byte tag = constants[index].getTag();
         int class_index, name_index;
@@ -222,6 +228,9 @@ final class ConstantHTML implements org.apache.bcel.Constants {
     }
 
 
+    @Pure
+    @Deterministic
+    @Impure
     private final int getMethodNumber( String str ) {
         for (int i = 0; i < methods.length; i++) {
             String cmp = methods[i].getName() + methods[i].getSignature();

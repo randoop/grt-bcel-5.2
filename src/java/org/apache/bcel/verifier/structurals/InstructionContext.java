@@ -17,6 +17,9 @@
 package org.apache.bcel.verifier.structurals;
 
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import org.apache.bcel.generic.InstructionHandle;
 
@@ -38,6 +41,7 @@ public interface InstructionContext{
 	 * 
 	 * @see #setTag(int tag)
 	 */
+	@Pure
 	public int getTag();
 
 	/**
@@ -48,6 +52,7 @@ public interface InstructionContext{
 	 * 
 	 * @see #getTag()
 	 */
+	@Impure
 	public void setTag(int tag);
 
 	/**
@@ -71,8 +76,11 @@ public interface InstructionContext{
 	 * @return true -  if and only if the "outgoing" frame situation
 	 * changed from the one before execute()ing.
 	 */
+	@Impure
 	boolean execute(Frame inFrame, ArrayList executionPredecessors, InstConstraintVisitor icv, ExecutionVisitor ev);
 
+	@SideEffectFree
+	@Impure
 	Frame getInFrame();
 
 	/**
@@ -82,6 +90,7 @@ public interface InstructionContext{
 	 *
 	 * @see #execute(Frame, ArrayList, InstConstraintVisitor, ExecutionVisitor)
 	 */
+	@Impure
 	Frame getOutFrame(ArrayList executionPredecessors);
 	
 	/**
@@ -89,17 +98,21 @@ public interface InstructionContext{
 	 *
 	 * @return The InstructionHandle this InstructionContext is wrapped around.
 	 */
+	@Pure
 	InstructionHandle getInstruction();
 
 	/**
 	 * Returns the usual control flow successors.
 	 * @see #getExceptionHandlers()
 	 */
+	@Impure
 	InstructionContext[] getSuccessors();
 
 	/**
 	 * Returns the exception handlers that protect this instruction.
 	 * They are special control flow successors.
 	 */
+	@SideEffectFree
+	@Impure
 	ExceptionHandler[] getExceptionHandlers();
 }

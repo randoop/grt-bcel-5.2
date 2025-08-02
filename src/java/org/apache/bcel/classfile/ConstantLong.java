@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -38,6 +41,8 @@ public final class ConstantLong extends Constant implements ConstantObject {
     /** 
      * @param bytes Data
      */
+    @SideEffectFree
+    @Impure
     public ConstantLong(long bytes) {
         super(Constants.CONSTANT_Long);
         this.bytes = bytes;
@@ -47,6 +52,8 @@ public final class ConstantLong extends Constant implements ConstantObject {
     /**
      * Initialize from another object.
      */
+    @SideEffectFree
+    @Impure
     public ConstantLong(ConstantLong c) {
         this(c.getBytes());
     }
@@ -58,6 +65,7 @@ public final class ConstantLong extends Constant implements ConstantObject {
      * @param file Input stream
      * @throws IOException
      */
+    @Impure
     ConstantLong(DataInputStream file) throws IOException {
         this(file.readLong());
     }
@@ -70,6 +78,7 @@ public final class ConstantLong extends Constant implements ConstantObject {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitConstantLong(this);
     }
@@ -81,6 +90,7 @@ public final class ConstantLong extends Constant implements ConstantObject {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         file.writeByte(tag);
         file.writeLong(bytes);
@@ -90,6 +100,7 @@ public final class ConstantLong extends Constant implements ConstantObject {
     /**
      * @return data, i.e., 8 bytes.
      */
+    @Pure
     public final long getBytes() {
         return bytes;
     }
@@ -98,6 +109,7 @@ public final class ConstantLong extends Constant implements ConstantObject {
     /**
      * @param bytes thr raw bytes that represent this long
      */
+    @Impure
     public final void setBytes( long bytes ) {
         this.bytes = bytes;
     }
@@ -106,6 +118,7 @@ public final class ConstantLong extends Constant implements ConstantObject {
     /**
      * @return String representation.
      */
+    @SideEffectFree
     public final String toString() {
         return super.toString() + "(bytes = " + bytes + ")";
     }
@@ -113,6 +126,7 @@ public final class ConstantLong extends Constant implements ConstantObject {
 
     /** @return Long object
      */
+    @SideEffectFree
     public Object getConstantValue( ConstantPool cp ) {
         return new Long(bytes);
     }

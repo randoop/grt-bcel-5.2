@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -50,16 +53,19 @@ public class InstructionHandle implements java.io.Serializable {
     private Map attributes;
 
 
+    @Pure
     public final InstructionHandle getNext() {
         return next;
     }
 
 
+    @Pure
     public final InstructionHandle getPrev() {
         return prev;
     }
 
 
+    @Pure
     public final Instruction getInstruction() {
         return instruction;
     }
@@ -69,6 +75,7 @@ public class InstructionHandle implements java.io.Serializable {
      * Replace current instruction contained in this handle.
      * Old instruction is disposed using Instruction.dispose().
      */
+    @Impure
     public void setInstruction( Instruction i ) { // Overridden in BranchHandle
         if (i == null) {
             throw new ClassGenException("Assigning null to handle");
@@ -88,6 +95,7 @@ public class InstructionHandle implements java.io.Serializable {
      * anything. Meant to be used by a debugger, implementing
      * breakpoints. Current instruction is returned.
      */
+    @Impure
     public Instruction swapInstruction( Instruction i ) {
         Instruction oldInstruction = instruction;
         instruction = i;
@@ -95,7 +103,7 @@ public class InstructionHandle implements java.io.Serializable {
     }
 
 
-    /*private*/protected InstructionHandle(Instruction i) {
+    /*private*/ @Impure protected InstructionHandle(Instruction i) {
         setInstruction(i);
     }
 
@@ -104,6 +112,7 @@ public class InstructionHandle implements java.io.Serializable {
 
     /** Factory method.
      */
+    @Impure
     static final InstructionHandle getInstructionHandle( Instruction i ) {
         if (ih_list == null) {
             return new InstructionHandle(i);
@@ -126,6 +135,7 @@ public class InstructionHandle implements java.io.Serializable {
      * @param max_offset the maximum offset that may be caused by these instructions
      * @return additional offset caused by possible change of this instruction's length
      */
+    @Impure
     protected int updatePosition( int offset, int max_offset ) {
         i_position += offset;
         return 0;
@@ -136,6 +146,7 @@ public class InstructionHandle implements java.io.Serializable {
      * instruction. This is accurate only after
      * InstructionList.setPositions() has been called.
      */
+    @Pure
     public int getPosition() {
         return i_position;
     }
@@ -144,6 +155,7 @@ public class InstructionHandle implements java.io.Serializable {
     /** Set the position, i.e., the byte code offset of the contained
      * instruction.
      */
+    @Impure
     void setPosition( int pos ) {
         i_position = pos;
     }
@@ -151,6 +163,7 @@ public class InstructionHandle implements java.io.Serializable {
 
     /** Overridden in BranchHandle
      */
+    @Impure
     protected void addHandle() {
         next = ih_list;
         ih_list = this;
@@ -160,6 +173,7 @@ public class InstructionHandle implements java.io.Serializable {
     /**
      * Delete contents, i.e., remove user access and make handle reusable.
      */
+    @Impure
     void dispose() {
         next = prev = null;
         instruction.dispose();
@@ -173,6 +187,7 @@ public class InstructionHandle implements java.io.Serializable {
 
     /** Remove all targeters, if any.
      */
+    @Impure
     public void removeAllTargeters() {
         if (targeters != null) {
             targeters.clear();
@@ -183,6 +198,7 @@ public class InstructionHandle implements java.io.Serializable {
     /**
      * Denote this handle isn't referenced anymore by t.
      */
+    @Impure
     public void removeTargeter( InstructionTargeter t ) {
         if (targeters != null) {
             targeters.remove(t);
@@ -193,6 +209,7 @@ public class InstructionHandle implements java.io.Serializable {
     /**
      * Denote this handle is being referenced by t.
      */
+    @Impure
     public void addTargeter( InstructionTargeter t ) {
         if (targeters == null) {
             targeters = new HashSet();
@@ -202,6 +219,7 @@ public class InstructionHandle implements java.io.Serializable {
     }
 
 
+    @Pure
     public boolean hasTargeters() {
         return (targeters != null) && (targeters.size() > 0);
     }
@@ -210,6 +228,8 @@ public class InstructionHandle implements java.io.Serializable {
     /**
      * @return null, if there are no targeters
      */
+    @SideEffectFree
+    @Impure
     public InstructionTargeter[] getTargeters() {
         if (!hasTargeters()) {
             return null;
@@ -222,6 +242,7 @@ public class InstructionHandle implements java.io.Serializable {
 
     /** @return a (verbose) string representation of the contained instruction. 
      */
+    @Impure
     public String toString( boolean verbose ) {
         return Utility.format(i_position, 4, false, ' ') + ": " + instruction.toString(verbose);
     }
@@ -229,6 +250,7 @@ public class InstructionHandle implements java.io.Serializable {
 
     /** @return a string representation of the contained instruction. 
      */
+    @Impure
     public String toString() {
         return toString(true);
     }
@@ -239,6 +261,7 @@ public class InstructionHandle implements java.io.Serializable {
      * @param key the key object to store/retrieve the attribute
      * @param attr the attribute to associate with this handle
      */
+    @Impure
     public void addAttribute( Object key, Object attr ) {
         if (attributes == null) {
             attributes = new HashMap(3);
@@ -251,6 +274,7 @@ public class InstructionHandle implements java.io.Serializable {
      *
      * @param key the key object to retrieve the attribute
      */
+    @Impure
     public void removeAttribute( Object key ) {
         if (attributes != null) {
             attributes.remove(key);
@@ -262,6 +286,7 @@ public class InstructionHandle implements java.io.Serializable {
      *
      * @param key the key object to store/retrieve the attribute
      */
+    @Pure
     public Object getAttribute( Object key ) {
         if (attributes != null) {
             return attributes.get(key);
@@ -272,6 +297,7 @@ public class InstructionHandle implements java.io.Serializable {
 
     /** @return all attributes associated with this handle
      */
+    @Impure
     public Collection getAttributes() {
         if (attributes == null) {
             attributes = new HashMap(3);
@@ -284,6 +310,7 @@ public class InstructionHandle implements java.io.Serializable {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         instruction.accept(v);
     }

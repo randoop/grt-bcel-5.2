@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * I2B - Convert int to byte
@@ -27,6 +29,8 @@ public class I2B extends ConversionInstruction {
 
     /** Convert int to byte
      */
+    @SideEffectFree
+    @Impure
     public I2B() {
         super(org.apache.bcel.Constants.I2B);
     }
@@ -40,6 +44,7 @@ public class I2B extends ConversionInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -35,6 +38,7 @@ public abstract class Constant implements Cloneable, Node, Serializable {
 
     private static BCELComparator _cmp = new BCELComparator() {
 
+        @SideEffectFree
         public boolean equals( Object o1, Object o2 ) {
             Constant THIS = (Constant) o1;
             Constant THAT = (Constant) o2;
@@ -42,6 +46,7 @@ public abstract class Constant implements Cloneable, Node, Serializable {
         }
 
 
+        @SideEffectFree
         public int hashCode( Object o ) {
             Constant THIS = (Constant) o;
             return THIS.toString().hashCode();
@@ -58,6 +63,7 @@ public abstract class Constant implements Cloneable, Node, Serializable {
     protected byte tag;
 
 
+    @SideEffectFree
     Constant(byte tag) {
         this.tag = tag;
     }
@@ -70,9 +76,11 @@ public abstract class Constant implements Cloneable, Node, Serializable {
      *
      * @param v Visitor object
      */
+    @Impure
     public abstract void accept( Visitor v );
 
 
+    @Impure
     public abstract void dump( DataOutputStream file ) throws IOException;
 
 
@@ -80,6 +88,7 @@ public abstract class Constant implements Cloneable, Node, Serializable {
      * @return Tag of constant, i.e., its type. No setTag() method to avoid
      * confusion.
      */
+    @Pure
     public final byte getTag() {
         return tag;
     }
@@ -88,6 +97,7 @@ public abstract class Constant implements Cloneable, Node, Serializable {
     /**
      * @return String representation.
      */
+    @Impure
     public String toString() {
         return Constants.CONSTANT_NAMES[tag] + "[" + tag + "]";
     }
@@ -96,6 +106,7 @@ public abstract class Constant implements Cloneable, Node, Serializable {
     /**
      * @return deep copy of this constant
      */
+    @SideEffectFree
     public Constant copy() {
         try {
             return (Constant) super.clone();
@@ -105,6 +116,7 @@ public abstract class Constant implements Cloneable, Node, Serializable {
     }
 
 
+    @SideEffectFree
     public Object clone() throws CloneNotSupportedException {
         return super.clone();
     }
@@ -116,6 +128,7 @@ public abstract class Constant implements Cloneable, Node, Serializable {
      * @param file Input stream
      * @return Constant object
      */
+    @Impure
     static final Constant readConstant( DataInputStream file ) throws IOException,
             ClassFormatException {
         byte b = file.readByte(); // Read tag byte
@@ -151,6 +164,7 @@ public abstract class Constant implements Cloneable, Node, Serializable {
     /**
      * @return Comparison strategy object
      */
+    @Pure
     public static BCELComparator getComparator() {
         return _cmp;
     }
@@ -159,6 +173,7 @@ public abstract class Constant implements Cloneable, Node, Serializable {
     /**
      * @param comparator Comparison strategy object
      */
+    @Impure
     public static void setComparator( BCELComparator comparator ) {
         _cmp = comparator;
     }
@@ -171,6 +186,7 @@ public abstract class Constant implements Cloneable, Node, Serializable {
      * 
      * @see java.lang.Object#equals(java.lang.Object)
      */
+    @Impure
     public boolean equals( Object obj ) {
         return _cmp.equals(this, obj);
     }
@@ -182,6 +198,7 @@ public abstract class Constant implements Cloneable, Node, Serializable {
      * 
      * @see java.lang.Object#hashCode()
      */
+    @Impure
     public int hashCode() {
         return _cmp.hashCode(this);
     }

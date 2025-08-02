@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.bcel.classfile.CodeException;
 
 /** 
@@ -50,6 +52,7 @@ public final class CodeExceptionGen implements InstructionTargeter, Cloneable, j
      * @param handler_pc Where handling is done
      * @param catch_type which exception is handled, null for ANY
      */
+    @Impure
     public CodeExceptionGen(InstructionHandle start_pc, InstructionHandle end_pc,
             InstructionHandle handler_pc, ObjectType catch_type) {
         setStartPC(start_pc);
@@ -68,6 +71,7 @@ public final class CodeExceptionGen implements InstructionTargeter, Cloneable, j
      *
      * @param cp constant pool
      */
+    @Impure
     public CodeException getCodeException( ConstantPoolGen cp ) {
         return new CodeException(start_pc.getPosition(), end_pc.getPosition()
                 + end_pc.getInstruction().getLength(), handler_pc.getPosition(),
@@ -78,6 +82,7 @@ public final class CodeExceptionGen implements InstructionTargeter, Cloneable, j
     /* Set start of handler 
      * @param start_pc Start of handled region (inclusive)
      */
+    @Impure
     public void setStartPC( InstructionHandle start_pc ) {
         BranchInstruction.notifyTarget(this.start_pc, start_pc, this);
         this.start_pc = start_pc;
@@ -87,6 +92,7 @@ public final class CodeExceptionGen implements InstructionTargeter, Cloneable, j
     /* Set end of handler 
      * @param end_pc End of handled region (inclusive)
      */
+    @Impure
     public void setEndPC( InstructionHandle end_pc ) {
         BranchInstruction.notifyTarget(this.end_pc, end_pc, this);
         this.end_pc = end_pc;
@@ -96,6 +102,7 @@ public final class CodeExceptionGen implements InstructionTargeter, Cloneable, j
     /* Set handler code
      * @param handler_pc Start of handler
      */
+    @Impure
     public void setHandlerPC( InstructionHandle handler_pc ) {
         BranchInstruction.notifyTarget(this.handler_pc, handler_pc, this);
         this.handler_pc = handler_pc;
@@ -106,6 +113,7 @@ public final class CodeExceptionGen implements InstructionTargeter, Cloneable, j
      * @param old_ih old target, either start or end
      * @param new_ih new target
      */
+    @Impure
     public void updateTarget( InstructionHandle old_ih, InstructionHandle new_ih ) {
         boolean targeted = false;
         if (start_pc == old_ih) {
@@ -130,18 +138,21 @@ public final class CodeExceptionGen implements InstructionTargeter, Cloneable, j
     /**
      * @return true, if ih is target of this handler
      */
+    @Pure
     public boolean containsTarget( InstructionHandle ih ) {
         return (start_pc == ih) || (end_pc == ih) || (handler_pc == ih);
     }
 
 
     /** Sets the type of the Exception to catch. Set 'null' for ANY. */
+    @Impure
     public void setCatchType( ObjectType catch_type ) {
         this.catch_type = catch_type;
     }
 
 
     /** Gets the type of the Exception to catch, 'null' for ANY. */
+    @Pure
     public ObjectType getCatchType() {
         return catch_type;
     }
@@ -149,6 +160,7 @@ public final class CodeExceptionGen implements InstructionTargeter, Cloneable, j
 
     /** @return start of handled region (inclusive)
      */
+    @Pure
     public InstructionHandle getStartPC() {
         return start_pc;
     }
@@ -156,6 +168,7 @@ public final class CodeExceptionGen implements InstructionTargeter, Cloneable, j
 
     /** @return end of handled region (inclusive)
      */
+    @Pure
     public InstructionHandle getEndPC() {
         return end_pc;
     }
@@ -163,16 +176,19 @@ public final class CodeExceptionGen implements InstructionTargeter, Cloneable, j
 
     /** @return start of handler
      */
+    @Pure
     public InstructionHandle getHandlerPC() {
         return handler_pc;
     }
 
 
+    @Pure
     public String toString() {
         return "CodeExceptionGen(" + start_pc + ", " + end_pc + ", " + handler_pc + ")";
     }
 
 
+    @Impure
     public Object clone() {
         try {
             return super.clone();

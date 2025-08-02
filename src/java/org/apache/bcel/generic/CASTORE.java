@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * CASTORE -  Store into char array
@@ -27,6 +29,8 @@ public class CASTORE extends ArrayInstruction implements StackConsumer {
 
     /** Store char into array
      */
+    @SideEffectFree
+    @Impure
     public CASTORE() {
         super(org.apache.bcel.Constants.CASTORE);
     }
@@ -40,6 +44,7 @@ public class CASTORE extends ArrayInstruction implements StackConsumer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackConsumer(this);
         v.visitExceptionThrower(this);

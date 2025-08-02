@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -39,6 +42,8 @@ public final class Deprecated extends Attribute {
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use clone() for a physical copy.
      */
+    @SideEffectFree
+    @Impure
     public Deprecated(Deprecated c) {
         this(c.getNameIndex(), c.getLength(), c.getBytes(), c.getConstantPool());
     }
@@ -50,6 +55,8 @@ public final class Deprecated extends Attribute {
      * @param bytes Attribute contents
      * @param constant_pool Array of constants
      */
+    @SideEffectFree
+    @Impure
     public Deprecated(int name_index, int length, byte[] bytes, ConstantPool constant_pool) {
         super(Constants.ATTR_DEPRECATED, name_index, length, constant_pool);
         this.bytes = bytes;
@@ -64,6 +71,7 @@ public final class Deprecated extends Attribute {
      * @param constant_pool Array of constants
      * @throws IOException
      */
+    @Impure
     Deprecated(int name_index, int length, DataInputStream file, ConstantPool constant_pool)
             throws IOException {
         this(name_index, length, (byte[]) null, constant_pool);
@@ -82,6 +90,7 @@ public final class Deprecated extends Attribute {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitDeprecated(this);
     }
@@ -93,6 +102,7 @@ public final class Deprecated extends Attribute {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         super.dump(file);
         if (length > 0) {
@@ -104,6 +114,7 @@ public final class Deprecated extends Attribute {
     /**
      * @return data bytes.
      */
+    @Pure
     public final byte[] getBytes() {
         return bytes;
     }
@@ -112,6 +123,7 @@ public final class Deprecated extends Attribute {
     /**
      * @param bytes the raw bytes that represents this byte array
      */
+    @Impure
     public final void setBytes( byte[] bytes ) {
         this.bytes = bytes;
     }
@@ -120,6 +132,7 @@ public final class Deprecated extends Attribute {
     /**
      * @return attribute name
      */
+    @Pure
     public final String toString() {
         return Constants.ATTRIBUTE_NAMES[Constants.ATTR_DEPRECATED];
     }
@@ -128,6 +141,7 @@ public final class Deprecated extends Attribute {
     /**
      * @return deep copy of this attribute
      */
+    @Impure
     public Attribute copy( ConstantPool _constant_pool ) {
         Deprecated c = (Deprecated) clone();
         if (bytes != null) {

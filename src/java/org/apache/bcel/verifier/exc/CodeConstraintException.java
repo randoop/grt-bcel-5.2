@@ -15,6 +15,8 @@
  *
  */ 
 package org.apache.bcel.verifier.exc;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Instances of this class are thrown by BCEL's class file verifier "JustIce" when
@@ -28,12 +30,16 @@ public abstract class CodeConstraintException extends VerificationException{
 	/**
 	 * Constructs a new CodeConstraintException with null as its error message string.
 	 */
+	@SideEffectFree
+	@Impure
 	CodeConstraintException(){
 		super();
 	}
 	/**
 	 * Constructs a new CodeConstraintException with the specified error message.
 	 */
+	@SideEffectFree
+	@Impure
 	CodeConstraintException(String message){
 		super(message);
 	}	

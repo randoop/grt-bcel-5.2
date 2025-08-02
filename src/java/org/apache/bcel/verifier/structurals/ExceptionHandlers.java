@@ -17,6 +17,8 @@
 package org.apache.bcel.verifier.structurals;
 
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.HashSet;
 import java.util.Hashtable;
 import java.util.Set;
@@ -40,6 +42,7 @@ public class ExceptionHandlers{
 	/**
 	 * Constructor. Creates a new ExceptionHandlers instance.
 	 */
+	@Impure
 	public ExceptionHandlers(MethodGen mg){
 		exceptionhandlers = new Hashtable();
 		CodeExceptionGen[] cegs = mg.getExceptionHandlers();
@@ -61,6 +64,7 @@ public class ExceptionHandlers{
 	 * Returns all the ExceptionHandler instances representing exception
 	 * handlers that protect the instruction ih.
 	 */
+	@SideEffectFree
 	public ExceptionHandler[] getExceptionHandlers(InstructionHandle ih){
 		Set hs = (Set) exceptionhandlers.get(ih);
 		if (hs == null) {

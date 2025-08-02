@@ -15,6 +15,9 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * LCMP - Compare longs:
@@ -26,6 +29,8 @@ package org.apache.bcel.generic;
  */
 public class LCMP extends Instruction implements TypedInstruction, StackProducer, StackConsumer {
 
+    @SideEffectFree
+    @Impure
     public LCMP() {
         super(org.apache.bcel.Constants.LCMP, (short) 1);
     }
@@ -33,6 +38,7 @@ public class LCMP extends Instruction implements TypedInstruction, StackProducer
 
     /** @return Type.LONG
      */
+    @Pure
     public Type getType( ConstantPoolGen cp ) {
         return Type.LONG;
     }
@@ -46,6 +52,7 @@ public class LCMP extends Instruction implements TypedInstruction, StackProducer
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

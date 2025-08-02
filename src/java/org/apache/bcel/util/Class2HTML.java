@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -65,6 +67,7 @@ public class Class2HTML implements Constants {
      * @param java_class The class to write
      * @param dir The directory to put the files in
      */
+    @Impure
     public Class2HTML(JavaClass java_class, String dir) throws IOException {
         Method[] methods = java_class.getMethods();
         this.java_class = java_class;
@@ -94,6 +97,7 @@ public class Class2HTML implements Constants {
     }
 
 
+    @Impure
     public static void main( String argv[] ) {
         String[] file_name = new String[argv.length];
         int files = 0;
@@ -107,7 +111,7 @@ public class Class2HTML implements Constants {
              */
             for (int i = 0; i < argv.length; i++) {
                 if (argv[i].charAt(0) == '-') { // command line switch
-                    if (argv[i].equals("-d")) { // Specify target directory, default `.�
+                    if (argv[i].equals("-d")) { // Specify target directory, default `.ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ´
                         dir = argv[++i];
                         if (!dir.endsWith("" + sep)) {
                             dir = dir + sep;
@@ -148,6 +152,8 @@ public class Class2HTML implements Constants {
      * Utility method that converts a class reference in the constant pool,
      * i.e., an index to a string.
      */
+    @SideEffectFree
+    @Impure
     static String referenceClass( int index ) {
         String str = constant_pool.getConstantString(index, CONSTANT_Class);
         str = Utility.compactClassName(str);
@@ -157,6 +163,8 @@ public class Class2HTML implements Constants {
     }
 
 
+    @SideEffectFree
+    @Impure
     static final String referenceType( String type ) {
         String short_type = Utility.compactClassName(type);
         short_type = Utility.compactClassName(short_type, class_package + ".", true);
@@ -177,6 +185,7 @@ public class Class2HTML implements Constants {
     }
 
 
+    @Impure
     static String toHTML( String str ) {
         StringBuffer buf = new StringBuffer();
         try { // Filter any characters HTML doesn't like such as < and > in particular
@@ -205,6 +214,7 @@ public class Class2HTML implements Constants {
     }
 
 
+    @Impure
     private void writeMainHTML( AttributeHTML attribute_html ) throws IOException {
         PrintWriter file = new PrintWriter(new FileOutputStream(dir + class_name + ".html"));
         Attribute[] attributes = java_class.getAttributes();

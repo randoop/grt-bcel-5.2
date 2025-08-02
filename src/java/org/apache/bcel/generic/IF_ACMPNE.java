@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * IF_ACMPNE - Branch if reference comparison doesn't succeed
@@ -30,10 +32,13 @@ public class IF_ACMPNE extends IfInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     IF_ACMPNE() {
     }
 
 
+    @Impure
     public IF_ACMPNE(InstructionHandle target) {
         super(org.apache.bcel.Constants.IF_ACMPNE, target);
     }
@@ -42,6 +47,7 @@ public class IF_ACMPNE extends IfInstruction {
     /**
      * @return negation of instruction
      */
+    @Impure
     public IfInstruction negate() {
         return new IF_ACMPEQ(target);
     }
@@ -55,6 +61,7 @@ public class IF_ACMPNE extends IfInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackConsumer(this);
         v.visitBranchInstruction(this);

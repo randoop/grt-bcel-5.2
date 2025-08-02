@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * LSTORE - Store long into local variable
@@ -29,11 +31,14 @@ public class LSTORE extends StoreInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     LSTORE() {
         super(org.apache.bcel.Constants.LSTORE, org.apache.bcel.Constants.LSTORE_0);
     }
 
 
+    @Impure
     public LSTORE(int n) {
         super(org.apache.bcel.Constants.LSTORE, org.apache.bcel.Constants.LSTORE_0, n);
     }
@@ -47,6 +52,7 @@ public class LSTORE extends StoreInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         super.accept(v);
         v.visitLSTORE(this);

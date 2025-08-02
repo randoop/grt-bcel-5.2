@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -40,6 +42,7 @@ public class LocalVariableTable extends Attribute {
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use copy() for a physical copy.
      */
+    @Impure
     public LocalVariableTable(LocalVariableTable c) {
         this(c.getNameIndex(), c.getLength(), c.getLocalVariableTable(), c.getConstantPool());
     }
@@ -51,6 +54,7 @@ public class LocalVariableTable extends Attribute {
      * @param local_variable_table Table of local variables
      * @param constant_pool Array of constants
      */
+    @Impure
     public LocalVariableTable(int name_index, int length, LocalVariable[] local_variable_table,
             ConstantPool constant_pool) {
         super(Constants.ATTR_LOCAL_VARIABLE_TABLE, name_index, length, constant_pool);
@@ -66,6 +70,7 @@ public class LocalVariableTable extends Attribute {
      * @param constant_pool Array of constants
      * @throws IOException
      */
+    @Impure
     LocalVariableTable(int name_index, int length, DataInputStream file, ConstantPool constant_pool)
             throws IOException {
         this(name_index, length, (LocalVariable[]) null, constant_pool);
@@ -84,6 +89,7 @@ public class LocalVariableTable extends Attribute {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitLocalVariableTable(this);
     }
@@ -95,6 +101,7 @@ public class LocalVariableTable extends Attribute {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         super.dump(file);
         file.writeShort(local_variable_table_length);
@@ -107,6 +114,7 @@ public class LocalVariableTable extends Attribute {
     /**
      * @return Array of local variables of method.
      */
+    @Pure
     public final LocalVariable[] getLocalVariableTable() {
         return local_variable_table;
     }
@@ -122,6 +130,8 @@ public class LocalVariableTable extends Attribute {
      * @deprecated since 5.2 because multiple variables can share the
      *             same slot, use getLocalVariable(int index, int pc) instead.
      */
+    @Pure
+    @Impure
     public final LocalVariable getLocalVariable( int index ) {
         for (int i = 0; i < local_variable_table_length; i++) {
             if (local_variable_table[i].getIndex() == index) {
@@ -140,6 +150,8 @@ public class LocalVariableTable extends Attribute {
      * 
      * @return the LocalVariable that matches or null if not found
      */
+    @Pure
+    @Impure
     public final LocalVariable getLocalVariable( int index, int pc ) {
         for (int i = 0; i < local_variable_table_length; i++) {
             if (local_variable_table[i].getIndex() == index) {
@@ -154,6 +166,7 @@ public class LocalVariableTable extends Attribute {
     }
 
 
+    @Impure
     public final void setLocalVariableTable( LocalVariable[] local_variable_table ) {
         this.local_variable_table = local_variable_table;
         local_variable_table_length = (local_variable_table == null)
@@ -165,6 +178,7 @@ public class LocalVariableTable extends Attribute {
     /**
      * @return String representation.
      */
+    @Impure
     public final String toString() {
         StringBuffer buf = new StringBuffer("");
         for (int i = 0; i < local_variable_table_length; i++) {
@@ -180,6 +194,7 @@ public class LocalVariableTable extends Attribute {
     /**
      * @return deep copy of this attribute
      */
+    @Impure
     public Attribute copy( ConstantPool _constant_pool ) {
         LocalVariableTable c = (LocalVariableTable) clone();
         c.local_variable_table = new LocalVariable[local_variable_table_length];
@@ -191,6 +206,7 @@ public class LocalVariableTable extends Attribute {
     }
 
 
+    @Pure
     public final int getTableLength() {
         return local_variable_table_length;
     }

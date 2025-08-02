@@ -16,6 +16,7 @@
  */
 package org.apache.bcel.verifier;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -66,6 +67,7 @@ public abstract class PassVerifier {
      * @see #getMessages()
      * @see #addMessage(String)
      */
+    @Impure
     public VerificationResult verify() {
         if (verificationResult == null) {
             verificationResult = do_verify();
@@ -75,6 +77,7 @@ public abstract class PassVerifier {
 
 
     /** Does the real verification work, uncached. */
+    @Impure
     public abstract VerificationResult do_verify();
 
 
@@ -86,6 +89,7 @@ public abstract class PassVerifier {
      *
      * @see #getMessages()
      */
+    @Impure
     public void addMessage( String message ) {
         messages.add(message);
     }
@@ -98,6 +102,7 @@ public abstract class PassVerifier {
      * @see #addMessage(String)
      * @see #do_verify()
      */
+    @Impure
     public String[] getMessages() {
         verify(); // create messages if not already done (cached!)
         return (String[]) messages.toArray(new String[messages.size()]);

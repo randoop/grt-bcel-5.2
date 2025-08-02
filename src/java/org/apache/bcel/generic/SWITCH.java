@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * SWITCH - Branch depending on int value, generates either LOOKUPSWITCH or
@@ -47,6 +49,7 @@ public final class SWITCH implements CompoundInstruction {
      * @param target the default target
      * @param max_gap maximum gap that may between case branches
      */
+    @Impure
     public SWITCH(int[] match, InstructionHandle[] targets, InstructionHandle target, int max_gap) {
         this.match = (int[]) match.clone();
         this.targets = (InstructionHandle[]) targets.clone();
@@ -64,11 +67,13 @@ public final class SWITCH implements CompoundInstruction {
     }
 
 
+    @Impure
     public SWITCH(int[] match, InstructionHandle[] targets, InstructionHandle target) {
         this(match, targets, target, 1);
     }
 
 
+    @Impure
     private final void fillup( int max_gap, InstructionHandle target ) {
         int max_size = match_length + match_length * max_gap;
         int[] m_vec = new int[max_size];
@@ -98,6 +103,7 @@ public final class SWITCH implements CompoundInstruction {
     /**
      * Sort match and targets array with QuickSort.
      */
+    @Impure
     private final void sort( int l, int r ) {
         int i = l, j = r;
         int h, m = match[(l + r) / 2];
@@ -132,6 +138,7 @@ public final class SWITCH implements CompoundInstruction {
     /**
      * @return match is sorted in ascending order with no gap bigger than max_gap?
      */
+    @Pure
     private final boolean matchIsOrdered( int max_gap ) {
         for (int i = 1; i < match_length; i++) {
             if (match[i] - match[i - 1] > max_gap) {
@@ -142,11 +149,13 @@ public final class SWITCH implements CompoundInstruction {
     }
 
 
+    @Impure
     public final InstructionList getInstructionList() {
         return new InstructionList(instruction);
     }
 
 
+    @Pure
     public final Instruction getInstruction() {
         return instruction;
     }

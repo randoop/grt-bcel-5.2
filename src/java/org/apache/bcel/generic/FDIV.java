@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * FDIV - Divide floats
@@ -27,6 +29,8 @@ public class FDIV extends ArithmeticInstruction {
 
     /** Divide floats
      */
+    @SideEffectFree
+    @Impure
     public FDIV() {
         super(org.apache.bcel.Constants.FDIV);
     }
@@ -40,6 +44,7 @@ public class FDIV extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

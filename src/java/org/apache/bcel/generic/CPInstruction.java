@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import org.apache.bcel.classfile.Constant;
@@ -44,6 +47,8 @@ public abstract class CPInstruction extends Instruction implements TypedInstruct
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     CPInstruction() {
     }
 
@@ -51,6 +56,7 @@ public abstract class CPInstruction extends Instruction implements TypedInstruct
     /**
      * @param index to constant pool
      */
+    @Impure
     protected CPInstruction(short opcode, int index) {
         super(opcode, (short) 3);
         setIndex(index);
@@ -61,6 +67,7 @@ public abstract class CPInstruction extends Instruction implements TypedInstruct
      * Dump instruction as byte code to stream out.
      * @param out Output stream
      */
+    @Impure
     public void dump( DataOutputStream out ) throws IOException {
         out.writeByte(opcode);
         out.writeShort(index);
@@ -76,6 +83,7 @@ public abstract class CPInstruction extends Instruction implements TypedInstruct
      * @param verbose long/short format switch
      * @return mnemonic for instruction
      */
+    @Impure
     public String toString( boolean verbose ) {
         return super.toString(verbose) + " " + index;
     }
@@ -84,6 +92,7 @@ public abstract class CPInstruction extends Instruction implements TypedInstruct
     /**
      * @return mnemonic for instruction with symbolic references resolved
      */
+    @Impure
     public String toString( ConstantPool cp ) {
         Constant c = cp.getConstant(index);
         String str = cp.constantToString(c);
@@ -99,6 +108,7 @@ public abstract class CPInstruction extends Instruction implements TypedInstruct
      * @param bytes input stream
      * @param wide wide prefix?
      */
+    @Impure
     protected void initFromFile( ByteSequence bytes, boolean wide ) throws IOException {
         setIndex(bytes.readUnsignedShort());
         length = 3;
@@ -108,6 +118,7 @@ public abstract class CPInstruction extends Instruction implements TypedInstruct
     /**
      * @return index in constant pool referred by this instruction.
      */
+    @Pure
     public final int getIndex() {
         return index;
     }
@@ -117,6 +128,7 @@ public abstract class CPInstruction extends Instruction implements TypedInstruct
      * Set the index to constant pool.
      * @param index in  constant pool.
      */
+    @Impure
     public void setIndex( int index ) {
         if (index < 0) {
             throw new ClassGenException("Negative index value: " + index);
@@ -127,6 +139,7 @@ public abstract class CPInstruction extends Instruction implements TypedInstruct
 
     /** @return type related with this instruction.
      */
+    @Impure
     public Type getType( ConstantPoolGen cpg ) {
         ConstantPool cp = cpg.getConstantPool();
         String name = cp.getConstantString(index, org.apache.bcel.Constants.CONSTANT_Class);

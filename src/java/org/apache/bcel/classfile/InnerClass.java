@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -42,6 +45,8 @@ public final class InnerClass implements Cloneable, Node, Serializable {
     /**
      * Initialize from another object.
      */
+    @SideEffectFree
+    @Impure
     public InnerClass(InnerClass c) {
         this(c.getInnerClassIndex(), c.getOuterClassIndex(), c.getInnerNameIndex(), c
                 .getInnerAccessFlags());
@@ -53,6 +58,7 @@ public final class InnerClass implements Cloneable, Node, Serializable {
      * @param file Input stream
      * @throws IOException
      */
+    @Impure
     InnerClass(DataInputStream file) throws IOException {
         this(file.readUnsignedShort(), file.readUnsignedShort(), file.readUnsignedShort(), file
                 .readUnsignedShort());
@@ -65,6 +71,7 @@ public final class InnerClass implements Cloneable, Node, Serializable {
      * @param inner_name_index  Name index in constant pool of inner class
      * @param inner_access_flags Access flags of inner class
      */
+    @SideEffectFree
     public InnerClass(int inner_class_index, int outer_class_index, int inner_name_index,
             int inner_access_flags) {
         this.inner_class_index = inner_class_index;
@@ -81,6 +88,7 @@ public final class InnerClass implements Cloneable, Node, Serializable {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitInnerClass(this);
     }
@@ -92,6 +100,7 @@ public final class InnerClass implements Cloneable, Node, Serializable {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         file.writeShort(inner_class_index);
         file.writeShort(outer_class_index);
@@ -103,6 +112,7 @@ public final class InnerClass implements Cloneable, Node, Serializable {
     /**
      * @return access flags of inner class.
      */
+    @Pure
     public final int getInnerAccessFlags() {
         return inner_access_flags;
     }
@@ -111,6 +121,7 @@ public final class InnerClass implements Cloneable, Node, Serializable {
     /**
      * @return class index of inner class.
      */
+    @Pure
     public final int getInnerClassIndex() {
         return inner_class_index;
     }
@@ -119,6 +130,7 @@ public final class InnerClass implements Cloneable, Node, Serializable {
     /**
      * @return name index of inner class.
      */
+    @Pure
     public final int getInnerNameIndex() {
         return inner_name_index;
     }
@@ -127,6 +139,7 @@ public final class InnerClass implements Cloneable, Node, Serializable {
     /**
      * @return class index of outer class.
      */
+    @Pure
     public final int getOuterClassIndex() {
         return outer_class_index;
     }
@@ -135,6 +148,7 @@ public final class InnerClass implements Cloneable, Node, Serializable {
     /**
      * @param inner_access_flags access flags for this inner class
      */
+    @Impure
     public final void setInnerAccessFlags( int inner_access_flags ) {
         this.inner_access_flags = inner_access_flags;
     }
@@ -143,6 +157,7 @@ public final class InnerClass implements Cloneable, Node, Serializable {
     /**
      * @param inner_class_index index into the constant pool for this class
      */
+    @Impure
     public final void setInnerClassIndex( int inner_class_index ) {
         this.inner_class_index = inner_class_index;
     }
@@ -151,6 +166,7 @@ public final class InnerClass implements Cloneable, Node, Serializable {
     /**
      * @param inner_name_index index into the constant pool for this class's name
      */
+    @Impure
     public final void setInnerNameIndex( int inner_name_index ) {
         this.inner_name_index = inner_name_index;
     }
@@ -159,6 +175,7 @@ public final class InnerClass implements Cloneable, Node, Serializable {
     /**
      * @param outer_class_index index into the constant pool for the owning class
      */
+    @Impure
     public final void setOuterClassIndex( int outer_class_index ) {
         this.outer_class_index = outer_class_index;
     }
@@ -167,6 +184,7 @@ public final class InnerClass implements Cloneable, Node, Serializable {
     /**
      * @return String representation.
      */
+    @Pure
     public final String toString() {
         return "InnerClass(" + inner_class_index + ", " + outer_class_index + ", "
                 + inner_name_index + ", " + inner_access_flags + ")";
@@ -176,6 +194,7 @@ public final class InnerClass implements Cloneable, Node, Serializable {
     /**
      * @return Resolved string representation
      */
+    @Impure
     public final String toString( ConstantPool constant_pool ) {
         String inner_class_name, outer_class_name, inner_name, access;
         inner_class_name = constant_pool.getConstantString(inner_class_index,
@@ -204,6 +223,7 @@ public final class InnerClass implements Cloneable, Node, Serializable {
     /**
      * @return deep copy of this object
      */
+    @SideEffectFree
     public InnerClass copy() {
         try {
             return (InnerClass) clone();

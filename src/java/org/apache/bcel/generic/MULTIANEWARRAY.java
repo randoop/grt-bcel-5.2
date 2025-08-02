@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import org.apache.bcel.ExceptionConstants;
@@ -39,10 +42,13 @@ public class MULTIANEWARRAY extends CPInstruction implements LoadClass, Allocati
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     MULTIANEWARRAY() {
     }
 
 
+    @Impure
     public MULTIANEWARRAY(int index, short dimensions) {
         super(org.apache.bcel.Constants.MULTIANEWARRAY, index);
         if (dimensions < 1) {
@@ -57,6 +63,7 @@ public class MULTIANEWARRAY extends CPInstruction implements LoadClass, Allocati
      * Dump instruction as byte code to stream out.
      * @param out Output stream
      */
+    @Impure
     public void dump( DataOutputStream out ) throws IOException {
         out.writeByte(opcode);
         out.writeShort(index);
@@ -67,6 +74,7 @@ public class MULTIANEWARRAY extends CPInstruction implements LoadClass, Allocati
     /**
      * Read needed data (i.e., no. dimension) from file.
      */
+    @Impure
     protected void initFromFile( ByteSequence bytes, boolean wide ) throws IOException {
         super.initFromFile(bytes, wide);
         dimensions = bytes.readByte();
@@ -77,6 +85,7 @@ public class MULTIANEWARRAY extends CPInstruction implements LoadClass, Allocati
     /**
      * @return number of dimensions to be created
      */
+    @Pure
     public final short getDimensions() {
         return dimensions;
     }
@@ -85,6 +94,7 @@ public class MULTIANEWARRAY extends CPInstruction implements LoadClass, Allocati
     /**
      * @return mnemonic for instruction
      */
+    @Impure
     public String toString( boolean verbose ) {
         return super.toString(verbose) + " " + index + " " + dimensions;
     }
@@ -93,6 +103,7 @@ public class MULTIANEWARRAY extends CPInstruction implements LoadClass, Allocati
     /**
      * @return mnemonic for instruction with symbolic references resolved
      */
+    @Impure
     public String toString( ConstantPool cp ) {
         return super.toString(cp) + " " + dimensions;
     }
@@ -103,11 +114,13 @@ public class MULTIANEWARRAY extends CPInstruction implements LoadClass, Allocati
      * constant pool entry they reference.
      * @return Number of words consumed from stack by this instruction
      */
+    @Pure
     public int consumeStack( ConstantPoolGen cpg ) {
         return dimensions;
     }
 
 
+    @Impure
     public Class[] getExceptions() {
         Class[] cs = new Class[2 + ExceptionConstants.EXCS_CLASS_AND_INTERFACE_RESOLUTION.length];
         System.arraycopy(ExceptionConstants.EXCS_CLASS_AND_INTERFACE_RESOLUTION, 0, cs, 0,
@@ -118,6 +131,7 @@ public class MULTIANEWARRAY extends CPInstruction implements LoadClass, Allocati
     }
 
 
+    @Impure
     public ObjectType getLoadClassType( ConstantPoolGen cpg ) {
         Type t = getType(cpg);
         if (t instanceof ArrayType) {
@@ -135,6 +149,7 @@ public class MULTIANEWARRAY extends CPInstruction implements LoadClass, Allocati
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitLoadClass(this);
         v.visitAllocationInstruction(this);

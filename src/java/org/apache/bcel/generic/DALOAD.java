@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * DALOAD - Load double from array
@@ -27,6 +29,8 @@ public class DALOAD extends ArrayInstruction implements StackProducer {
 
     /** Load double from array
      */
+    @SideEffectFree
+    @Impure
     public DALOAD() {
         super(org.apache.bcel.Constants.DALOAD);
     }
@@ -40,6 +44,7 @@ public class DALOAD extends ArrayInstruction implements StackProducer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackProducer(this);
         v.visitExceptionThrower(this);

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Deterministic;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -44,6 +47,7 @@ public class ConstantPool implements Cloneable, Node, Serializable {
     /**
      * @param constant_pool Array of constants
      */
+    @Impure
     public ConstantPool(Constant[] constant_pool) {
         setConstantPool(constant_pool);
     }
@@ -56,6 +60,7 @@ public class ConstantPool implements Cloneable, Node, Serializable {
      * @throws IOException
      * @throws ClassFormatException
      */
+    @Impure
     ConstantPool(DataInputStream file) throws IOException, ClassFormatException {
         byte tag;
         constant_pool_count = file.readUnsignedShort();
@@ -87,6 +92,7 @@ public class ConstantPool implements Cloneable, Node, Serializable {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitConstantPool(this);
     }
@@ -98,6 +104,7 @@ public class ConstantPool implements Cloneable, Node, Serializable {
      * @param  c Constant to be printed
      * @return String representation
      */
+    @Impure
     public String constantToString( Constant c ) throws ClassFormatException {
         String str;
         int i;
@@ -148,6 +155,7 @@ public class ConstantPool implements Cloneable, Node, Serializable {
     }
 
 
+    @Impure
     private static final String escape( String str ) {
         int len = str.length();
         StringBuffer buf = new StringBuffer(len + 5);
@@ -185,6 +193,7 @@ public class ConstantPool implements Cloneable, Node, Serializable {
      * @param  tag expected type
      * @return String representation
      */
+    @Impure
     public String constantToString( int index, byte tag ) throws ClassFormatException {
         Constant c = getConstant(index, tag);
         return constantToString(c);
@@ -197,6 +206,7 @@ public class ConstantPool implements Cloneable, Node, Serializable {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public void dump( DataOutputStream file ) throws IOException {
         file.writeShort(constant_pool_count);
         for (int i = 1; i < constant_pool_count; i++) {
@@ -214,6 +224,8 @@ public class ConstantPool implements Cloneable, Node, Serializable {
      * @return Constant value
      * @see    Constant
      */
+    @Pure
+    @Deterministic
     public Constant getConstant( int index ) {
         if (index >= constant_pool.length || index < 0) {
             throw new ClassFormatException("Invalid constant pool reference: " + index
@@ -233,6 +245,9 @@ public class ConstantPool implements Cloneable, Node, Serializable {
      * @see    Constant
      * @throws  ClassFormatException
      */
+    @Pure
+    @Deterministic
+    @Impure
     public Constant getConstant( int index, byte tag ) throws ClassFormatException {
         Constant c;
         c = getConstant(index);
@@ -251,6 +266,7 @@ public class ConstantPool implements Cloneable, Node, Serializable {
      * @return Array of constants.
      * @see    Constant
      */
+    @Pure
     public Constant[] getConstantPool() {
         return constant_pool;
     }
@@ -269,6 +285,9 @@ public class ConstantPool implements Cloneable, Node, Serializable {
      * @see    ConstantString
      * @throws  ClassFormatException
      */
+    @Pure
+    @Deterministic
+    @Impure
     public String getConstantString( int index, byte tag ) throws ClassFormatException {
         Constant c;
         int i;
@@ -299,6 +318,7 @@ public class ConstantPool implements Cloneable, Node, Serializable {
     /**
      * @return Length of constant pool.
      */
+    @Pure
     public int getLength() {
         return constant_pool_count;
     }
@@ -307,6 +327,7 @@ public class ConstantPool implements Cloneable, Node, Serializable {
     /**
      * @param constant Constant to set
      */
+    @Impure
     public void setConstant( int index, Constant constant ) {
         constant_pool[index] = constant;
     }
@@ -315,6 +336,7 @@ public class ConstantPool implements Cloneable, Node, Serializable {
     /**
      * @param constant_pool
      */
+    @Impure
     public void setConstantPool( Constant[] constant_pool ) {
         this.constant_pool = constant_pool;
         constant_pool_count = (constant_pool == null) ? 0 : constant_pool.length;
@@ -324,6 +346,7 @@ public class ConstantPool implements Cloneable, Node, Serializable {
     /**
      * @return String representation.
      */
+    @Impure
     public String toString() {
         StringBuffer buf = new StringBuffer();
         for (int i = 1; i < constant_pool_count; i++) {
@@ -336,6 +359,7 @@ public class ConstantPool implements Cloneable, Node, Serializable {
     /**
      * @return deep copy of this constant pool
      */
+    @Impure
     public ConstantPool copy() {
         ConstantPool c = null;
         try {

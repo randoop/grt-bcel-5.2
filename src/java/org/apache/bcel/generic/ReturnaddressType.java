@@ -16,12 +16,15 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.Constants;
 
 /** 
  * Returnaddress, the type JSR or JSR_W instructions push upon the stack.
  *
- * see vmspec2 �3.3.3
+ * see vmspec2 ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ§3.3.3
  * @version $Id$
  * @author Enver Haase
  */
@@ -34,6 +37,8 @@ public class ReturnaddressType extends Type {
     /**
      * A Returnaddress [that doesn't know where to return to].
      */
+    @SideEffectFree
+    @Impure
     private ReturnaddressType() {
         super(Constants.T_ADDRESS, "<return address>");
     }
@@ -42,6 +47,8 @@ public class ReturnaddressType extends Type {
     /**
      * Creates a ReturnaddressType object with a target.
      */
+    @SideEffectFree
+    @Impure
     public ReturnaddressType(InstructionHandle returnTarget) {
         super(Constants.T_ADDRESS, "<return address targeting " + returnTarget + ">");
         this.returnTarget = returnTarget;
@@ -50,6 +57,7 @@ public class ReturnaddressType extends Type {
 
     /** @return a hash code value for the object.
      */
+    @Pure
     public int hashCode() {
         if (returnTarget == null) {
             return 0;
@@ -61,6 +69,7 @@ public class ReturnaddressType extends Type {
     /**
      * Returns if the two Returnaddresses refer to the same target.
      */
+    @Pure
     public boolean equals( Object rat ) {
         if (!(rat instanceof ReturnaddressType)) {
             return false;
@@ -76,6 +85,7 @@ public class ReturnaddressType extends Type {
     /**
      * @return the target of this ReturnaddressType
      */
+    @Pure
     public InstructionHandle getTarget() {
         return returnTarget;
     }

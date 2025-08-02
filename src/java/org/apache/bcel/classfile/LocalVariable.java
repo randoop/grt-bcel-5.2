@@ -16,6 +16,10 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -46,6 +50,8 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use copy() for a physical copy.
      */
+    @SideEffectFree
+    @Impure
     public LocalVariable(LocalVariable c) {
         this(c.getStartPC(), c.getLength(), c.getNameIndex(), c.getSignatureIndex(), c.getIndex(),
                 c.getConstantPool());
@@ -57,6 +63,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
      * @param file Input stream
      * @throws IOException
      */
+    @Impure
     LocalVariable(DataInputStream file, ConstantPool constant_pool) throws IOException {
         this(file.readUnsignedShort(), file.readUnsignedShort(), file.readUnsignedShort(), file
                 .readUnsignedShort(), file.readUnsignedShort(), constant_pool);
@@ -71,6 +78,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
      * @param index Variable is `index'th local variable on the method's frame
      * @param constant_pool Array of constants
      */
+    @SideEffectFree
     public LocalVariable(int start_pc, int length, int name_index, int signature_index, int index,
             ConstantPool constant_pool) {
         this.start_pc = start_pc;
@@ -89,6 +97,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitLocalVariable(this);
     }
@@ -100,6 +109,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         file.writeShort(start_pc);
         file.writeShort(length);
@@ -112,6 +122,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @return Constant pool used by this object.
      */
+    @Pure
     public final ConstantPool getConstantPool() {
         return constant_pool;
     }
@@ -120,6 +131,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @return Variable is valid within getStartPC() .. getStartPC()+getLength()
      */
+    @Pure
     public final int getLength() {
         return length;
     }
@@ -128,6 +140,9 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @return Variable name.
      */
+    @Pure
+    @Deterministic
+    @Impure
     public final String getName() {
         ConstantUtf8 c;
         c = (ConstantUtf8) constant_pool.getConstant(name_index, CONSTANT_Utf8);
@@ -138,6 +153,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @return Index in constant pool of variable name.
      */
+    @Pure
     public final int getNameIndex() {
         return name_index;
     }
@@ -146,6 +162,9 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @return Signature.
      */
+    @Pure
+    @Deterministic
+    @Impure
     public final String getSignature() {
         ConstantUtf8 c;
         c = (ConstantUtf8) constant_pool.getConstant(signature_index, CONSTANT_Utf8);
@@ -156,6 +175,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @return Index in constant pool of variable signature.
      */
+    @Pure
     public final int getSignatureIndex() {
         return signature_index;
     }
@@ -164,6 +184,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @return index of register where variable is stored
      */
+    @Pure
     public final int getIndex() {
         return index;
     }
@@ -172,6 +193,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @return Start of range where he variable is valid
      */
+    @Pure
     public final int getStartPC() {
         return start_pc;
     }
@@ -180,6 +202,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @param constant_pool Constant pool to be used for this object.
      */
+    @Impure
     public final void setConstantPool( ConstantPool constant_pool ) {
         this.constant_pool = constant_pool;
     }
@@ -188,6 +211,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @param length the length of this local variable
      */
+    @Impure
     public final void setLength( int length ) {
         this.length = length;
     }
@@ -196,6 +220,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @param name_index the index into the constant pool for the name of this variable
      */
+    @Impure
     public final void setNameIndex( int name_index ) {
         this.name_index = name_index;
     }
@@ -204,6 +229,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @param signature_index the index into the constant pool for the signature of this variable
      */
+    @Impure
     public final void setSignatureIndex( int signature_index ) {
         this.signature_index = signature_index;
     }
@@ -212,6 +238,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @param index the index in the local variable table of this variable
      */
+    @Impure
     public final void setIndex( int index ) {
         this.index = index;
     }
@@ -220,6 +247,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @param start_pc Specify range where the local variable is valid.
      */
+    @Impure
     public final void setStartPC( int start_pc ) {
         this.start_pc = start_pc;
     }
@@ -228,6 +256,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @return string representation.
      */
+    @Impure
     public final String toString() {
         String name = getName(), signature = Utility.signatureToString(getSignature());
         return "LocalVariable(start_pc = " + start_pc + ", length = " + length + ", index = "
@@ -238,6 +267,7 @@ public final class LocalVariable implements Constants, Cloneable, Node, Serializ
     /**
      * @return deep copy of this object
      */
+    @SideEffectFree
     public LocalVariable copy() {
         try {
             return (LocalVariable) clone();

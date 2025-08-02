@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.bcel.classfile.JavaClass;
 
 /**
@@ -33,12 +36,14 @@ public interface Repository extends java.io.Serializable {
     /**
      * Store the provided class under "clazz.getClassName()" 
      */
+    @Impure
     public void storeClass( JavaClass clazz );
 
 
     /**
      * Remove class from repository
      */
+    @Impure
     public void removeClass( JavaClass clazz );
 
 
@@ -46,6 +51,7 @@ public interface Repository extends java.io.Serializable {
      * Find the class with the name provided, if the class
      * isn't there, return NULL.
      */
+    @SideEffectFree
     public JavaClass findClass( String className );
 
 
@@ -53,21 +59,25 @@ public interface Repository extends java.io.Serializable {
      * Find the class with the name provided, if the class
      * isn't there, make an attempt to load it.
      */
+    @Impure
     public JavaClass loadClass( String className ) throws java.lang.ClassNotFoundException;
 
 
     /**
      * Find the JavaClass instance for the given run-time class object
      */
+    @Impure
     public JavaClass loadClass( Class clazz ) throws java.lang.ClassNotFoundException;
 
 
     /** Clear all entries from cache.
      */
+    @Impure
     public void clear();
 
 
     /** Get the ClassPath associated with this Repository
      */
+    @Pure
     public ClassPath getClassPath();
 }

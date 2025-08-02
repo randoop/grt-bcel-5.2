@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * D2I - Convert double to int
@@ -27,6 +29,8 @@ public class D2I extends ConversionInstruction {
 
     /** Convert double to int
      */
+    @SideEffectFree
+    @Impure
     public D2I() {
         super(org.apache.bcel.Constants.D2I);
     }
@@ -40,6 +44,7 @@ public class D2I extends ConversionInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

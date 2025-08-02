@@ -15,6 +15,9 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Super class for stack operations like DUP and POP.
@@ -28,6 +31,8 @@ public abstract class StackInstruction extends Instruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     StackInstruction() {
     }
 
@@ -35,6 +40,8 @@ public abstract class StackInstruction extends Instruction {
     /**
      * @param opcode instruction opcode
      */
+    @SideEffectFree
+    @Impure
     protected StackInstruction(short opcode) {
         super(opcode, (short) 1);
     }
@@ -42,6 +49,7 @@ public abstract class StackInstruction extends Instruction {
 
     /** @return Type.UNKNOWN
      */
+    @Pure
     public Type getType( ConstantPoolGen cp ) {
         return Type.UNKNOWN;
     }

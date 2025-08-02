@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * NOP - Do nothing
@@ -24,6 +26,8 @@ package org.apache.bcel.generic;
  */
 public class NOP extends Instruction {
 
+    @SideEffectFree
+    @Impure
     public NOP() {
         super(org.apache.bcel.Constants.NOP, (short) 1);
     }
@@ -37,6 +41,8 @@ public class NOP extends Instruction {
      *
      * @param v Visitor object
      */
+    @SideEffectFree
+    @Impure
     public void accept( Visitor v ) {
         v.visitNOP(this);
     }

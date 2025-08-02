@@ -17,6 +17,8 @@
 package org.apache.bcel.verifier.statics;
 
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,14 +32,17 @@ public class IntList{
 	/** The int are stored as Integer objects here. */
 	private List theList;
 	/** This constructor creates an empty list. */
+	@SideEffectFree
 	IntList(){
 		theList = new ArrayList();
 	}
 	/** Adds an element to the list. */
+	@Impure
 	void add(int i){
 		theList.add(new Integer(i));
 	}
 	/** Checks if the specified int is already in the list. */
+	@SideEffectFree
 	boolean contains(int i){
 		Integer[] ints = new Integer[theList.size()];
 		theList.toArray(ints);

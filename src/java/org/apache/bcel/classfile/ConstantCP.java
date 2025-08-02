@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -40,6 +43,8 @@ public abstract class ConstantCP extends Constant {
     /**
      * Initialize from another object.
      */
+    @SideEffectFree
+    @Impure
     public ConstantCP(ConstantCP c) {
         this(c.getTag(), c.getClassIndex(), c.getNameAndTypeIndex());
     }
@@ -52,6 +57,7 @@ public abstract class ConstantCP extends Constant {
      * @param file Input stream
      * @throws IOException
      */
+    @Impure
     ConstantCP(byte tag, DataInputStream file) throws IOException {
         this(tag, file.readUnsignedShort(), file.readUnsignedShort());
     }
@@ -61,6 +67,8 @@ public abstract class ConstantCP extends Constant {
      * @param class_index Reference to the class containing the field
      * @param name_and_type_index and the field signature
      */
+    @SideEffectFree
+    @Impure
     protected ConstantCP(byte tag, int class_index, int name_and_type_index) {
         super(tag);
         this.class_index = class_index;
@@ -74,6 +82,7 @@ public abstract class ConstantCP extends Constant {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         file.writeByte(tag);
         file.writeShort(class_index);
@@ -84,6 +93,7 @@ public abstract class ConstantCP extends Constant {
     /**
      * @return Reference (index) to class this field or method belongs to.
      */
+    @Pure
     public final int getClassIndex() {
         return class_index;
     }
@@ -92,6 +102,7 @@ public abstract class ConstantCP extends Constant {
     /**
      * @return Reference (index) to signature of the field.
      */
+    @Pure
     public final int getNameAndTypeIndex() {
         return name_and_type_index;
     }
@@ -100,6 +111,7 @@ public abstract class ConstantCP extends Constant {
     /**
      * @param class_index points to Constant_class 
      */
+    @Impure
     public final void setClassIndex( int class_index ) {
         this.class_index = class_index;
     }
@@ -108,6 +120,7 @@ public abstract class ConstantCP extends Constant {
     /**
      * @return Class this field belongs to.
      */
+    @Impure
     public String getClass( ConstantPool cp ) {
         return cp.constantToString(class_index, Constants.CONSTANT_Class);
     }
@@ -116,6 +129,7 @@ public abstract class ConstantCP extends Constant {
     /**
      * @param name_and_type_index points to Constant_NameAndType
      */
+    @Impure
     public final void setNameAndTypeIndex( int name_and_type_index ) {
         this.name_and_type_index = name_and_type_index;
     }
@@ -124,6 +138,7 @@ public abstract class ConstantCP extends Constant {
     /**
      * @return String representation.
      */
+    @SideEffectFree
     public final String toString() {
         return super.toString() + "(class_index = " + class_index + ", name_and_type_index = "
                 + name_and_type_index + ")";

@@ -15,6 +15,9 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /** 
  * DCONST - Push 0.0 or 1.0, other values cause an exception
@@ -33,10 +36,13 @@ public class DCONST extends Instruction implements ConstantPushInstruction, Type
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     DCONST() {
     }
 
 
+    @Impure
     public DCONST(double f) {
         super(org.apache.bcel.Constants.DCONST_0, (short) 1);
         if (f == 0.0) {
@@ -50,6 +56,7 @@ public class DCONST extends Instruction implements ConstantPushInstruction, Type
     }
 
 
+    @Impure
     public Number getValue() {
         return new Double(value);
     }
@@ -57,6 +64,7 @@ public class DCONST extends Instruction implements ConstantPushInstruction, Type
 
     /** @return Type.DOUBLE
      */
+    @Pure
     public Type getType( ConstantPoolGen cp ) {
         return Type.DOUBLE;
     }
@@ -70,6 +78,7 @@ public class DCONST extends Instruction implements ConstantPushInstruction, Type
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitPushInstruction(this);
         v.visitStackProducer(this);

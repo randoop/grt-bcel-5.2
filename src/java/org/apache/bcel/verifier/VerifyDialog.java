@@ -16,6 +16,7 @@
  */
 package org.apache.bcel.verifier;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.awt.Color;
 import org.apache.bcel.Repository;
 import org.apache.bcel.classfile.JavaClass;
@@ -68,6 +69,7 @@ public class VerifyDialog extends javax.swing.JDialog {
     /** Machine-generated. */
     class IvjEventHandler implements java.awt.event.ActionListener {
 
+        @Impure
         public void actionPerformed( java.awt.event.ActionEvent e ) {
             if (e.getSource() == VerifyDialog.this.getPass1Button()) {
                 connEtoC1(e);
@@ -89,6 +91,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     public VerifyDialog() {
         super();
         initialize();
@@ -96,48 +99,56 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     public VerifyDialog(java.awt.Dialog owner) {
         super(owner);
     }
 
 
     /** Machine-generated. */
+    @Impure
     public VerifyDialog(java.awt.Dialog owner, String title) {
         super(owner, title);
     }
 
 
     /** Machine-generated. */
+    @Impure
     public VerifyDialog(java.awt.Dialog owner, String title, boolean modal) {
         super(owner, title, modal);
     }
 
 
     /** Machine-generated. */
+    @Impure
     public VerifyDialog(java.awt.Dialog owner, boolean modal) {
         super(owner, modal);
     }
 
 
     /** Machine-generated. */
+    @Impure
     public VerifyDialog(java.awt.Frame owner) {
         super(owner);
     }
 
 
     /** Machine-generated. */
+    @Impure
     public VerifyDialog(java.awt.Frame owner, String title) {
         super(owner, title);
     }
 
 
     /** Machine-generated. */
+    @Impure
     public VerifyDialog(java.awt.Frame owner, String title, boolean modal) {
         super(owner, title, modal);
     }
 
 
     /** Machine-generated. */
+    @Impure
     public VerifyDialog(java.awt.Frame owner, boolean modal) {
         super(owner, modal);
     }
@@ -148,6 +159,7 @@ public class VerifyDialog extends javax.swing.JDialog {
      * class files than java.lang.Object.
      * @param fully_qualified_class_name java.lang.String
      */
+    @Impure
     public VerifyDialog(String fully_qualified_class_name) {
         super();
         int dotclasspos = fully_qualified_class_name.lastIndexOf(".class");
@@ -161,6 +173,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     private void connEtoC1( java.awt.event.ActionEvent arg1 ) {
         try {
             // user code begin {1}
@@ -177,6 +190,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     private void connEtoC2( java.awt.event.ActionEvent arg1 ) {
         try {
             // user code begin {1}
@@ -193,6 +207,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     private void connEtoC3( java.awt.event.ActionEvent arg1 ) {
         try {
             // user code begin {1}
@@ -209,6 +224,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     private void connEtoC4( java.awt.event.ActionEvent arg1 ) {
         try {
             // user code begin {1}
@@ -225,6 +241,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     public void flushButton_ActionPerformed( java.awt.event.ActionEvent actionEvent ) {
         VerifierFactory.getVerifier(class_name).flush();
         Repository.removeClass(class_name); // Make sure it will be reloaded.
@@ -238,6 +255,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     private javax.swing.JButton getFlushButton() {
         if (ivjFlushButton == null) {
             try {
@@ -261,6 +279,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     private javax.swing.JPanel getJDialogContentPane() {
         if (ivjJDialogContentPane == null) {
             try {
@@ -287,6 +306,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     private javax.swing.JButton getPass1Button() {
         if (ivjPass1Button == null) {
             try {
@@ -309,6 +329,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     private javax.swing.JPanel getPass1Panel() {
         if (ivjPass1Panel == null) {
             try {
@@ -330,6 +351,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     private javax.swing.JButton getPass2Button() {
         if (ivjPass2Button == null) {
             try {
@@ -352,6 +374,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     private javax.swing.JPanel getPass2Panel() {
         if (ivjPass2Panel == null) {
             try {
@@ -373,6 +396,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     private javax.swing.JButton getPass3Button() {
         if (ivjPass3Button == null) {
             try {
@@ -395,6 +419,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     private javax.swing.JPanel getPass3Panel() {
         if (ivjPass3Panel == null) {
             try {
@@ -416,6 +441,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     private void handleException( java.lang.Throwable exception ) {
         /* Uncomment the following lines to print uncaught exceptions to stdout */
         System.out.println("--------- UNCAUGHT EXCEPTION ---------");
@@ -424,6 +450,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     private void initConnections() throws java.lang.Exception {
         // user code begin {1}
         // user code end
@@ -435,6 +462,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     private void initialize() {
         try {
             // user code begin {1}
@@ -462,6 +490,7 @@ public class VerifyDialog extends javax.swing.JDialog {
      * green means 'passed' while yellow means 'could not be verified yet'.
      * @param args java.lang.String[] fully qualified names of classes to verify.
      */
+    @Impure
     public static void main( java.lang.String[] args ) {
         classes_to_verify = args.length;
         for (int i = 0; i < args.length; i++) {
@@ -471,6 +500,7 @@ public class VerifyDialog extends javax.swing.JDialog {
                 aVerifyDialog.setModal(true);
                 aVerifyDialog.addWindowListener(new java.awt.event.WindowAdapter() {
 
+                    @Impure
                     public void windowClosing( java.awt.event.WindowEvent e ) {
                         classes_to_verify--;
                         if (classes_to_verify == 0) {
@@ -488,6 +518,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     public void pass1Button_ActionPerformed( java.awt.event.ActionEvent actionEvent ) {
         Verifier v = VerifierFactory.getVerifier(class_name);
         VerificationResult vr = v.doPass1();
@@ -503,6 +534,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     public void pass2Button_ActionPerformed( java.awt.event.ActionEvent actionEvent ) {
         pass1Button_ActionPerformed(actionEvent);
         Verifier v = VerifierFactory.getVerifier(class_name);
@@ -523,6 +555,7 @@ public class VerifyDialog extends javax.swing.JDialog {
 
 
     /** Machine-generated. */
+    @Impure
     public void pass4Button_ActionPerformed( java.awt.event.ActionEvent actionEvent ) {
         pass2Button_ActionPerformed(actionEvent);
         Color color = Color.green;

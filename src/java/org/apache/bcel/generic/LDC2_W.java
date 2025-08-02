@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * LDC2_W - Push long or double from constant pool
@@ -30,15 +32,19 @@ public class LDC2_W extends CPInstruction implements PushInstruction, TypedInstr
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     LDC2_W() {
     }
 
 
+    @Impure
     public LDC2_W(int index) {
         super(org.apache.bcel.Constants.LDC2_W, index);
     }
 
 
+    @Impure
     public Type getType( ConstantPoolGen cpg ) {
         switch (cpg.getConstantPool().getConstant(index).getTag()) {
             case org.apache.bcel.Constants.CONSTANT_Long:
@@ -51,6 +57,7 @@ public class LDC2_W extends CPInstruction implements PushInstruction, TypedInstr
     }
 
 
+    @Impure
     public Number getValue( ConstantPoolGen cpg ) {
         org.apache.bcel.classfile.Constant c = cpg.getConstantPool().getConstant(index);
         switch (c.getTag()) {
@@ -72,6 +79,7 @@ public class LDC2_W extends CPInstruction implements PushInstruction, TypedInstr
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackProducer(this);
         v.visitPushInstruction(this);

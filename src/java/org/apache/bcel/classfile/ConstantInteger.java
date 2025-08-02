@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -38,6 +41,8 @@ public final class ConstantInteger extends Constant implements ConstantObject {
     /** 
      * @param bytes Data
      */
+    @SideEffectFree
+    @Impure
     public ConstantInteger(int bytes) {
         super(Constants.CONSTANT_Integer);
         this.bytes = bytes;
@@ -47,6 +52,8 @@ public final class ConstantInteger extends Constant implements ConstantObject {
     /**
      * Initialize from another object.
      */
+    @SideEffectFree
+    @Impure
     public ConstantInteger(ConstantInteger c) {
         this(c.getBytes());
     }
@@ -58,6 +65,7 @@ public final class ConstantInteger extends Constant implements ConstantObject {
      * @param file Input stream
      * @throws IOException
      */
+    @Impure
     ConstantInteger(DataInputStream file) throws IOException {
         this(file.readInt());
     }
@@ -70,6 +78,7 @@ public final class ConstantInteger extends Constant implements ConstantObject {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitConstantInteger(this);
     }
@@ -81,6 +90,7 @@ public final class ConstantInteger extends Constant implements ConstantObject {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         file.writeByte(tag);
         file.writeInt(bytes);
@@ -90,6 +100,7 @@ public final class ConstantInteger extends Constant implements ConstantObject {
     /**
      * @return data, i.e., 4 bytes.
      */
+    @Pure
     public final int getBytes() {
         return bytes;
     }
@@ -98,6 +109,7 @@ public final class ConstantInteger extends Constant implements ConstantObject {
     /**
      * @param bytes the raw bytes that represent this integer
      */
+    @Impure
     public final void setBytes( int bytes ) {
         this.bytes = bytes;
     }
@@ -106,6 +118,7 @@ public final class ConstantInteger extends Constant implements ConstantObject {
     /**
      * @return String representation.
      */
+    @SideEffectFree
     public final String toString() {
         return super.toString() + "(bytes = " + bytes + ")";
     }
@@ -113,6 +126,7 @@ public final class ConstantInteger extends Constant implements ConstantObject {
 
     /** @return Integer object
      */
+    @SideEffectFree
     public Object getConstantValue( ConstantPool cp ) {
         return new Integer(bytes);
     }

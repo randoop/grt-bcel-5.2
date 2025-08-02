@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * IXOR - Bitwise XOR int
@@ -25,6 +27,8 @@ package org.apache.bcel.generic;
  */
 public class IXOR extends ArithmeticInstruction {
 
+    @SideEffectFree
+    @Impure
     public IXOR() {
         super(org.apache.bcel.Constants.IXOR);
     }
@@ -38,6 +42,7 @@ public class IXOR extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

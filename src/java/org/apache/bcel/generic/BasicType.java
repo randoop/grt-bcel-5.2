@@ -16,6 +16,10 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.Constants;
 
 /** 
@@ -32,6 +36,8 @@ public final class BasicType extends Type {
      * @param type one of T_INT, T_BOOLEAN, ..., T_VOID
      * @see org.apache.bcel.Constants
      */
+    @SideEffectFree
+    @Impure
     BasicType(byte type) {
         super(type, Constants.SHORT_TYPE_NAMES[type]);
         if ((type < Constants.T_BOOLEAN) || (type > Constants.T_VOID)) {
@@ -40,6 +46,8 @@ public final class BasicType extends Type {
     }
 
 
+    @Pure
+    @Deterministic
     public static final BasicType getType( byte type ) {
         switch (type) {
             case Constants.T_VOID:
@@ -68,6 +76,7 @@ public final class BasicType extends Type {
 
     /** @return a hash code value for the object.
      */
+    @Pure
     public int hashCode() {
         return type;
     }
@@ -75,6 +84,7 @@ public final class BasicType extends Type {
 
     /** @return true if both type objects refer to the same type
      */
+    @Pure
     public boolean equals( Object _type ) {
         return (_type instanceof BasicType) ? ((BasicType) _type).type == this.type : false;
     }

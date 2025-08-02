@@ -16,6 +16,10 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import org.apache.bcel.Constants;
@@ -35,6 +39,7 @@ public abstract class LocalVariableInstruction extends Instruction implements Ty
     private short canon_tag = -1; // canonical tag such as ILOAD
 
 
+    @Pure
     private final boolean wide() {
         return n > Constants.MAX_BYTE;
     }
@@ -45,6 +50,8 @@ public abstract class LocalVariableInstruction extends Instruction implements Ty
      * Instruction.readInstruction(). Not to be used otherwise.
      * tag and length are defined in readInstruction and initFromFile, respectively.
      */
+    @SideEffectFree
+    @Impure
     LocalVariableInstruction(short canon_tag, short c_tag) {
         super();
         this.canon_tag = canon_tag;
@@ -56,6 +63,8 @@ public abstract class LocalVariableInstruction extends Instruction implements Ty
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Also used by IINC()!
      */
+    @SideEffectFree
+    @Impure
     LocalVariableInstruction() {
     }
 
@@ -65,6 +74,7 @@ public abstract class LocalVariableInstruction extends Instruction implements Ty
      * @param c_tag Instruction number for compact version, ALOAD_0, e.g.
      * @param n local variable index (unsigned short)
      */
+    @Impure
     protected LocalVariableInstruction(short opcode, short c_tag, int n) {
         super(opcode, (short) 2);
         this.c_tag = c_tag;
@@ -77,6 +87,7 @@ public abstract class LocalVariableInstruction extends Instruction implements Ty
      * Dump instruction as byte code to stream out.
      * @param out Output stream
      */
+    @Impure
     public void dump( DataOutputStream out ) throws IOException {
         if (wide()) {
             out.writeByte(Constants.WIDE);
@@ -101,6 +112,7 @@ public abstract class LocalVariableInstruction extends Instruction implements Ty
      * @param verbose long/short format switch
      * @return mnemonic for instruction
      */
+    @Impure
     public String toString( boolean verbose ) {
         if (((opcode >= Constants.ILOAD_0) && (opcode <= Constants.ALOAD_3))
                 || ((opcode >= Constants.ISTORE_0) && (opcode <= Constants.ASTORE_3))) {
@@ -115,6 +127,7 @@ public abstract class LocalVariableInstruction extends Instruction implements Ty
      * Read needed data (e.g. index) from file.
      * PRE: (ILOAD <= tag <= ALOAD_3) || (ISTORE <= tag <= ASTORE_3)
      */
+    @Impure
     protected void initFromFile( ByteSequence bytes, boolean wide ) throws IOException {
         if (wide) {
             n = bytes.readUnsignedShort();
@@ -136,6 +149,7 @@ public abstract class LocalVariableInstruction extends Instruction implements Ty
     /**
      * @return local variable index  referred by this instruction.
      */
+    @Pure
     public final int getIndex() {
         return n;
     }
@@ -144,6 +158,7 @@ public abstract class LocalVariableInstruction extends Instruction implements Ty
     /**
      * Set the local variable index
      */
+    @Impure
     public void setIndex( int n ) {
         if ((n < 0) || (n > Constants.MAX_SHORT)) {
             throw new ClassGenException("Illegal value: " + n);
@@ -165,6 +180,7 @@ public abstract class LocalVariableInstruction extends Instruction implements Ty
 
     /** @return canonical tag for instruction, e.g., ALOAD for ALOAD_0
      */
+    @Pure
     public short getCanonicalTag() {
         return canon_tag;
     }
@@ -178,6 +194,8 @@ public abstract class LocalVariableInstruction extends Instruction implements Ty
      * ASTORE may even work on a ReturnaddressType .
      * @return type associated with the instruction
      */
+    @Pure
+    @Deterministic
     public Type getType( ConstantPoolGen cp ) {
         switch (canon_tag) {
             case Constants.ILOAD:

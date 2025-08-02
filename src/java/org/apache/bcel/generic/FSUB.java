@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * FSUB - Substract floats
@@ -27,6 +29,8 @@ public class FSUB extends ArithmeticInstruction {
 
     /** Substract floats
      */
+    @SideEffectFree
+    @Impure
     public FSUB() {
         super(org.apache.bcel.Constants.FSUB);
     }
@@ -40,6 +44,7 @@ public class FSUB extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

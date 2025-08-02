@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.classfile.ConstantCP;
 import org.apache.bcel.classfile.ConstantNameAndType;
 import org.apache.bcel.classfile.ConstantPool;
@@ -34,6 +36,8 @@ public abstract class FieldOrMethod extends CPInstruction implements LoadClass {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     FieldOrMethod() {
     }
 
@@ -41,6 +45,7 @@ public abstract class FieldOrMethod extends CPInstruction implements LoadClass {
     /**
      * @param index to constant pool
      */
+    @Impure
     protected FieldOrMethod(short opcode, int index) {
         super(opcode, index);
     }
@@ -48,6 +53,7 @@ public abstract class FieldOrMethod extends CPInstruction implements LoadClass {
 
     /** @return signature of referenced method/field.
      */
+    @Impure
     public String getSignature( ConstantPoolGen cpg ) {
         ConstantPool cp = cpg.getConstantPool();
         ConstantCP cmr = (ConstantCP) cp.getConstant(index);
@@ -58,6 +64,7 @@ public abstract class FieldOrMethod extends CPInstruction implements LoadClass {
 
     /** @return name of referenced method/field.
      */
+    @Impure
     public String getName( ConstantPoolGen cpg ) {
         ConstantPool cp = cpg.getConstantPool();
         ConstantCP cmr = (ConstantCP) cp.getConstant(index);
@@ -75,6 +82,7 @@ public abstract class FieldOrMethod extends CPInstruction implements LoadClass {
      *    the getReferenceType() method, which correctly distinguishes
      *    between class types and array types.
      */
+    @Impure
     public String getClassName( ConstantPoolGen cpg ) {
         ConstantPool cp = cpg.getConstantPool();
         ConstantCP cmr = (ConstantCP) cp.getConstant(index);
@@ -93,6 +101,7 @@ public abstract class FieldOrMethod extends CPInstruction implements LoadClass {
      *    the ObjectType returned will be invalid.  Use
      *    getReferenceType() instead.
      */
+    @Impure
     public ObjectType getClassType( ConstantPoolGen cpg ) {
         return new ObjectType(getClassName(cpg));
     }
@@ -106,6 +115,7 @@ public abstract class FieldOrMethod extends CPInstruction implements LoadClass {
      *   or interface), or an ArrayType (if the referenced class
      *   type is an array class)
      */
+    @Impure
     public ReferenceType getReferenceType( ConstantPoolGen cpg ) {
         ConstantPool cp = cpg.getConstantPool();
         ConstantCP cmr = (ConstantCP) cp.getConstant(index);
@@ -122,6 +132,7 @@ public abstract class FieldOrMethod extends CPInstruction implements LoadClass {
 
     /** @return type of the referenced class/interface
      */
+    @Impure
     public ObjectType getLoadClassType( ConstantPoolGen cpg ) {
         return getClassType(cpg);
     }

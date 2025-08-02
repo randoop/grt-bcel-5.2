@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.ByteArrayInputStream;
 import java.util.Hashtable;
 import org.apache.bcel.Constants;
@@ -63,6 +65,7 @@ public class ClassLoader extends java.lang.ClassLoader {
     /** Ignored packages are by default ( "java.", "sun.",
      * "javax."), i.e. loaded by system class loader
      */
+    @Impure
     public ClassLoader() {
         this(DEFAULT_IGNORED_PACKAGES);
     }
@@ -70,6 +73,7 @@ public class ClassLoader extends java.lang.ClassLoader {
 
     /** @param deferTo delegate class loader to use for ignored packages
      */
+    @Impure
     public ClassLoader(java.lang.ClassLoader deferTo) {
         super(deferTo);
         this.ignored_packages = DEFAULT_IGNORED_PACKAGES;
@@ -80,6 +84,7 @@ public class ClassLoader extends java.lang.ClassLoader {
     /** @param ignored_packages classes contained in these packages will be loaded
      * with the system class loader
      */
+    @Impure
     public ClassLoader(String[] ignored_packages) {
         this.ignored_packages = ignored_packages;
     }
@@ -89,12 +94,14 @@ public class ClassLoader extends java.lang.ClassLoader {
      * with the system class loader
      * @param deferTo delegate class loader to use for ignored packages
      */
+    @Impure
     public ClassLoader(java.lang.ClassLoader deferTo, String[] ignored_packages) {
         this(ignored_packages);
         this.repository = new ClassLoaderRepository(deferTo);
     }
 
 
+    @Impure
     protected Class loadClass( String class_name, boolean resolve ) throws ClassNotFoundException {
         Class cl = null;
         /* First try: lookup hash table.
@@ -141,6 +148,7 @@ public class ClassLoader extends java.lang.ClassLoader {
     /** Override this method if you want to alter a class before it gets actually
      * loaded. Does nothing by default.
      */
+    @Pure
     protected JavaClass modifyClass( JavaClass clazz ) {
         return clazz;
     }
@@ -160,6 +168,7 @@ public class ClassLoader extends java.lang.ClassLoader {
      *
      * @param class_name compressed byte code with "$$BCEL$$" in it
      */
+    @Impure
     protected JavaClass createClass( String class_name ) {
         int index = class_name.indexOf("$$BCEL$$");
         String real_name = class_name.substring(index + 8);

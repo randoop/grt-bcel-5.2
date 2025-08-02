@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * IFEQ - Branch if int comparison with zero succeeds
@@ -30,10 +32,13 @@ public class IFEQ extends IfInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     IFEQ() {
     }
 
 
+    @Impure
     public IFEQ(InstructionHandle target) {
         super(org.apache.bcel.Constants.IFEQ, target);
     }
@@ -42,6 +47,7 @@ public class IFEQ extends IfInstruction {
     /**
      * @return negation of instruction, e.g. IFEQ.negate() == IFNE
      */
+    @Impure
     public IfInstruction negate() {
         return new IFNE(target);
     }
@@ -55,6 +61,7 @@ public class IFEQ extends IfInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackConsumer(this);
         v.visitBranchInstruction(this);

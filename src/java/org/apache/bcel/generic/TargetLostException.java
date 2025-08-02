@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * Thrown by InstructionList.remove() when one or multiple disposed instruction
@@ -52,6 +54,7 @@ public final class TargetLostException extends Exception {
     private InstructionHandle[] targets;
 
 
+    @SideEffectFree
     TargetLostException(InstructionHandle[] t, String mesg) {
         super(mesg);
         targets = t;
@@ -61,6 +64,7 @@ public final class TargetLostException extends Exception {
     /**
      * @return list of instructions still being targeted.
      */
+    @Pure
     public InstructionHandle[] getTargets() {
         return targets;
     }

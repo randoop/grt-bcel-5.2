@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.verifier;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.bcel.Repository;
 import org.apache.bcel.classfile.JavaClass;
 
@@ -35,11 +37,13 @@ public class TransitiveHull implements VerifierFactoryObserver {
 
 
     /** Not publicly instantiable. */
+    @SideEffectFree
     private TransitiveHull() {
     }
 
 
     /* Implementing VerifierFactoryObserver. */
+    @Impure
     public void update( String classname ) {
         System.gc(); // avoid swapping if possible.
         for (int i = 0; i < indent; i++) {
@@ -86,6 +90,7 @@ public class TransitiveHull implements VerifierFactoryObserver {
      * all class files encountered; this may take up a lot of time and,
      * more notably, memory.
      */
+    @Impure
     public static void main( String[] args ) {
         if (args.length != 1) {
             System.out.println("Need exactly one argument: The root class to verify.");

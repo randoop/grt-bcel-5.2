@@ -17,6 +17,9 @@
 package org.apache.bcel.verifier.statics;
 
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Deterministic;
 import org.apache.bcel.generic.Type;
 import org.apache.bcel.verifier.exc.AssertionViolatedException;
 import org.apache.bcel.verifier.exc.LocalVariableInfoInconsistentException;
@@ -35,6 +38,7 @@ public class LocalVariablesInfo{
 	private LocalVariableInfo[] localVariableInfos;
 
 	/** The constructor. */
+	@Impure
 	LocalVariablesInfo(int max_locals){
 		localVariableInfos = new LocalVariableInfo[max_locals];
 		for (int i=0; i<max_locals; i++){
@@ -43,6 +47,8 @@ public class LocalVariablesInfo{
 	}
 
 	/** Returns the LocalVariableInfo for the given slot. */
+	@Pure
+	@Deterministic
 	public LocalVariableInfo getLocalVariableInfo(int slot){
 		if (slot < 0 || slot >= localVariableInfos.length){
 			throw new AssertionViolatedException("Slot number for local variable information out of range.");
@@ -56,6 +62,7 @@ public class LocalVariablesInfo{
 	 * @throws LocalVariableInfoInconsistentException if the new information conflicts
 	 *         with already gathered information.
 	 */
+	@Impure
 	public void add(int slot, String name, int startpc, int length, Type t) throws LocalVariableInfoInconsistentException{
 		// The add operation on LocalVariableInfo may throw the '...Inconsistent...' exception, we don't throw it explicitely here.
 		

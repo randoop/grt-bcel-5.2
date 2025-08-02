@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.ExceptionConstants;
 
 /** 
@@ -32,15 +34,19 @@ public class NEW extends CPInstruction implements LoadClass, AllocationInstructi
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     NEW() {
     }
 
 
+    @Impure
     public NEW(int index) {
         super(org.apache.bcel.Constants.NEW, index);
     }
 
 
+    @Impure
     public Class[] getExceptions() {
         Class[] cs = new Class[2 + ExceptionConstants.EXCS_CLASS_AND_INTERFACE_RESOLUTION.length];
         System.arraycopy(ExceptionConstants.EXCS_CLASS_AND_INTERFACE_RESOLUTION, 0, cs, 0,
@@ -51,6 +57,7 @@ public class NEW extends CPInstruction implements LoadClass, AllocationInstructi
     }
 
 
+    @Impure
     public ObjectType getLoadClassType( ConstantPoolGen cpg ) {
         return (ObjectType) getType(cpg);
     }
@@ -64,6 +71,7 @@ public class NEW extends CPInstruction implements LoadClass, AllocationInstructi
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitLoadClass(this);
         v.visitAllocationInstruction(this);

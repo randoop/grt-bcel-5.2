@@ -16,6 +16,7 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -70,6 +71,7 @@ class BCELFactory extends EmptyVisitor {
     private ConstantPoolGen _cp;
 
 
+    @Impure
     BCELFactory(MethodGen mg, PrintWriter out) {
         _mg = mg;
         _cp = mg.getConstantPool();
@@ -79,6 +81,7 @@ class BCELFactory extends EmptyVisitor {
     private Map branch_map = new HashMap(); // Map<Instruction, InstructionHandle>
 
 
+    @Impure
     public void start() {
         if (!_mg.isAbstract() && !_mg.isNative()) {
             for (InstructionHandle ih = _mg.getInstructionList().getStart(); ih != null; ih = ih
@@ -106,6 +109,7 @@ class BCELFactory extends EmptyVisitor {
     }
 
 
+    @Impure
     private boolean visitInstruction( Instruction i ) {
         short opcode = i.getOpcode();
         if ((InstructionConstants.INSTRUCTIONS[opcode] != null)
@@ -118,6 +122,7 @@ class BCELFactory extends EmptyVisitor {
     }
 
 
+    @Impure
     public void visitLocalVariableInstruction( LocalVariableInstruction i ) {
         short opcode = i.getOpcode();
         Type type = i.getType(_cp);
@@ -132,6 +137,7 @@ class BCELFactory extends EmptyVisitor {
     }
 
 
+    @Impure
     public void visitArrayInstruction( ArrayInstruction i ) {
         short opcode = i.getOpcode();
         Type type = i.getType(_cp);
@@ -141,6 +147,7 @@ class BCELFactory extends EmptyVisitor {
     }
 
 
+    @Impure
     public void visitFieldInstruction( FieldInstruction i ) {
         short opcode = i.getOpcode();
         String class_name = i.getClassName(_cp);
@@ -152,6 +159,7 @@ class BCELFactory extends EmptyVisitor {
     }
 
 
+    @Impure
     public void visitInvokeInstruction( InvokeInstruction i ) {
         short opcode = i.getOpcode();
         String class_name = i.getClassName(_cp);
@@ -165,6 +173,7 @@ class BCELFactory extends EmptyVisitor {
     }
 
 
+    @Impure
     public void visitAllocationInstruction( AllocationInstruction i ) {
         Type type;
         if (i instanceof CPInstruction) {
@@ -195,6 +204,7 @@ class BCELFactory extends EmptyVisitor {
     }
 
 
+    @Impure
     private void createConstant( Object value ) {
         String embed = value.toString();
         if (value instanceof String) {
@@ -206,33 +216,39 @@ class BCELFactory extends EmptyVisitor {
     }
 
 
+    @Impure
     public void visitLDC( LDC i ) {
         createConstant(i.getValue(_cp));
     }
 
 
+    @Impure
     public void visitLDC2_W( LDC2_W i ) {
         createConstant(i.getValue(_cp));
     }
 
 
+    @Impure
     public void visitConstantPushInstruction( ConstantPushInstruction i ) {
         createConstant(i.getValue());
     }
 
 
+    @Impure
     public void visitINSTANCEOF( INSTANCEOF i ) {
         Type type = i.getType(_cp);
         _out.println("il.append(new INSTANCEOF(_cp.addClass(" + BCELifier.printType(type) + ")));");
     }
 
 
+    @Impure
     public void visitCHECKCAST( CHECKCAST i ) {
         Type type = i.getType(_cp);
         _out.println("il.append(_factory.createCheckCast(" + BCELifier.printType(type) + "));");
     }
 
 
+    @Impure
     public void visitReturnInstruction( ReturnInstruction i ) {
         Type type = i.getType(_cp);
         _out.println("il.append(_factory.createReturn(" + BCELifier.printType(type) + "));");
@@ -242,6 +258,7 @@ class BCELFactory extends EmptyVisitor {
     private List branches = new ArrayList();
 
 
+    @Impure
     public void visitBranchInstruction( BranchInstruction bi ) {
         BranchHandle bh = (BranchHandle) branch_map.get(bi);
         int pos = bh.getPosition();
@@ -288,11 +305,13 @@ class BCELFactory extends EmptyVisitor {
     }
 
 
+    @Impure
     public void visitRET( RET i ) {
         _out.println("il.append(new RET(" + i.getIndex() + ")));");
     }
 
 
+    @Impure
     private void updateBranchTargets() {
         for (Iterator i = branches.iterator(); i.hasNext();) {
             BranchInstruction bi = (BranchInstruction) i.next();
@@ -312,6 +331,7 @@ class BCELFactory extends EmptyVisitor {
     }
 
 
+    @Impure
     private void updateExceptionHandlers() {
         CodeExceptionGen[] handlers = _mg.getExceptionHandlers();
         for (int i = 0; i < handlers.length; i++) {

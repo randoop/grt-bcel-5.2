@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -48,6 +51,7 @@ public class ClassPath implements Serializable {
     /**
      * Search for classes in given path.
      */
+    @Impure
     public ClassPath(String class_path) {
         this.class_path = class_path;
         List vec = new ArrayList();
@@ -78,6 +82,7 @@ public class ClassPath implements Serializable {
      * Search for classes in CLASSPATH.
      * @deprecated Use SYSTEM_CLASS_PATH constant
      */
+    @Impure
     public ClassPath() {
         this(getClassPath());
     }
@@ -85,16 +90,19 @@ public class ClassPath implements Serializable {
 
     /** @return used class path string
      */
+    @Pure
     public String toString() {
         return class_path;
     }
 
 
+    @Pure
     public int hashCode() {
         return class_path.hashCode();
     }
 
 
+    @Pure
     public boolean equals( Object o ) {
         if (o instanceof ClassPath) {
             return class_path.equals(((ClassPath) o).class_path);
@@ -103,6 +111,7 @@ public class ClassPath implements Serializable {
     }
 
 
+    @Impure
     private static final void getPathComponents( String path, List list ) {
         if (path != null) {
             StringTokenizer tok = new StringTokenizer(path, File.pathSeparator);
@@ -122,6 +131,7 @@ public class ClassPath implements Serializable {
      *
      * @return class path as used by default by BCEL
      */
+    @Impure
     public static final String getClassPath() {
         String class_path = System.getProperty("java.class.path");
         String boot_path = System.getProperty("sun.boot.class.path");
@@ -135,6 +145,7 @@ public class ClassPath implements Serializable {
             File ext_dir = new File((String) e.next());
             String[] extensions = ext_dir.list(new FilenameFilter() {
 
+                @SideEffectFree
                 public boolean accept( File dir, String name ) {
                     name = name.toLowerCase(Locale.ENGLISH);
                     return name.endsWith(".zip") || name.endsWith(".jar");
@@ -161,6 +172,7 @@ public class ClassPath implements Serializable {
      * @param name fully qualified class name, e.g. java.lang.String
      * @return input stream for class
      */
+    @Impure
     public InputStream getInputStream( String name ) throws IOException {
         return getInputStream(name.replace('.', '/'), ".class");
     }
@@ -173,6 +185,7 @@ public class ClassPath implements Serializable {
      * @param suffix file name ends with suff, e.g. .java
      * @return input stream for file on class path
      */
+    @Impure
     public InputStream getInputStream( String name, String suffix ) throws IOException {
         InputStream is = null;
         try {
@@ -191,6 +204,7 @@ public class ClassPath implements Serializable {
      * @param suffix file name ends with suff, e.g. .java
      * @return class file for the java class
      */
+    @Impure
     public ClassFile getClassFile( String name, String suffix ) throws IOException {
         for (int i = 0; i < paths.length; i++) {
             ClassFile cf;
@@ -206,6 +220,7 @@ public class ClassPath implements Serializable {
      * @param name fully qualified class name, e.g. java.lang.String
      * @return input stream for class
      */
+    @Impure
     public ClassFile getClassFile( String name ) throws IOException {
         return getClassFile(name, ".class");
     }
@@ -216,6 +231,7 @@ public class ClassPath implements Serializable {
      * @param suffix file name ends with suffix, e.g. .java
      * @return byte array for file on class path
      */
+    @Impure
     public byte[] getBytes( String name, String suffix ) throws IOException {
         DataInputStream dis = null;
         try {
@@ -238,6 +254,7 @@ public class ClassPath implements Serializable {
     /**
      * @return byte array for class
      */
+    @Impure
     public byte[] getBytes( String name ) throws IOException {
         return getBytes(name, ".class");
     }
@@ -247,6 +264,7 @@ public class ClassPath implements Serializable {
      * @param name name of file to search for, e.g. java/lang/String.java
      * @return full (canonical) path for file
      */
+    @Impure
     public String getPath( String name ) throws IOException {
         int index = name.lastIndexOf('.');
         String suffix = "";
@@ -263,12 +281,14 @@ public class ClassPath implements Serializable {
      * @param suffix file name suffix, e.g. .java
      * @return full (canonical) path for file, if it exists
      */
+    @Impure
     public String getPath( String name, String suffix ) throws IOException {
         return getClassFile(name, suffix).getPath();
     }
 
     private static abstract class PathEntry implements Serializable {
 
+        @Impure
         abstract ClassFile getClassFile( String name, String suffix ) throws IOException;
     }
 
@@ -278,27 +298,32 @@ public class ClassPath implements Serializable {
 
         /** @return input stream for class file.
          */
+        @Impure
         public abstract InputStream getInputStream() throws IOException;
 
 
         /** @return canonical path to class file.
          */
+        @SideEffectFree
         public abstract String getPath();
 
 
         /** @return base path of found class, i.e. class is contained relative
          * to that path, which may either denote a directory, or zip file
          */
+        @Impure
         public abstract String getBase();
 
 
         /** @return modification time of class file.
          */
+        @Impure
         public abstract long getTime();
 
 
         /** @return size of class file.
          */
+        @Impure
         public abstract long getSize();
     }
 
@@ -307,21 +332,25 @@ public class ClassPath implements Serializable {
         private String dir;
 
 
+        @Impure
         Dir(String d) {
             dir = d;
         }
 
 
+        @Impure
         ClassFile getClassFile( String name, String suffix ) throws IOException {
             final File file = new File(dir + File.separatorChar
                     + name.replace('.', File.separatorChar) + suffix);
             return file.exists() ? new ClassFile() {
 
+                @Impure
                 public InputStream getInputStream() throws IOException {
                     return new FileInputStream(file);
                 }
 
 
+                @SideEffectFree
                 public String getPath() {
                     try {
                         return file.getCanonicalPath();
@@ -331,16 +360,19 @@ public class ClassPath implements Serializable {
                 }
 
 
+                @SideEffectFree
                 public long getTime() {
                     return file.lastModified();
                 }
 
 
+                @SideEffectFree
                 public long getSize() {
                     return file.length();
                 }
 
 
+                @Pure
                 public String getBase() {
                     return dir;
                 }
@@ -348,6 +380,7 @@ public class ClassPath implements Serializable {
         }
 
 
+        @Pure
         public String toString() {
             return dir;
         }
@@ -358,35 +391,42 @@ public class ClassPath implements Serializable {
         private ZipFile zip;
 
 
+        @Impure
         Zip(ZipFile z) {
             zip = z;
         }
 
 
+        @Impure
         ClassFile getClassFile( String name, String suffix ) throws IOException {
             final ZipEntry entry = zip.getEntry(name.replace('.', '/') + suffix);
             return (entry != null) ? new ClassFile() {
 
+                @Impure
                 public InputStream getInputStream() throws IOException {
                     return zip.getInputStream(entry);
                 }
 
 
+                @SideEffectFree
                 public String getPath() {
                     return entry.toString();
                 }
 
 
+                @Impure
                 public long getTime() {
                     return entry.getTime();
                 }
 
 
+                @Impure
                 public long getSize() {
                     return entry.getSize();
                 }
 
 
+                @Impure
                 public String getBase() {
                     return zip.getName();
                 }

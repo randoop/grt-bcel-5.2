@@ -17,6 +17,8 @@
 package org.apache.bcel.verifier.structurals;
 
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.bcel.generic.InstructionHandle;
 import org.apache.bcel.generic.ObjectType;
 
@@ -36,6 +38,7 @@ public class ExceptionHandler{
 	private InstructionHandle handlerpc;
 
 	/** Leave instance creation to JustIce. */
+	@SideEffectFree
 	ExceptionHandler(ObjectType catch_type, InstructionHandle handler_pc){
 		catchtype = catch_type;
 		handlerpc = handler_pc;
@@ -44,6 +47,7 @@ public class ExceptionHandler{
 	/**
 	 * Returns the type of the exception that's handled. <B>'null' means 'ANY'.</B>
 	 */
+	@Pure
 	public ObjectType getExceptionType(){
 		return catchtype;
 	}
@@ -51,6 +55,7 @@ public class ExceptionHandler{
 	/**
 	 * Returns the InstructionHandle where the handler starts off.
 	 */
+	@Pure
 	public InstructionHandle getHandlerStart(){
 		return handlerpc;
 	}

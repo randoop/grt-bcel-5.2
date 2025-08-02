@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * BranchHandle is returned by specialized InstructionList.append() whenever a
@@ -33,6 +35,7 @@ public final class BranchHandle extends InstructionHandle {
     private BranchInstruction bi; // An alias in fact, but saves lots of casts
 
 
+    @Impure
     private BranchHandle(BranchInstruction i) {
         super(i);
         bi = i;
@@ -43,6 +46,7 @@ public final class BranchHandle extends InstructionHandle {
     private static BranchHandle bh_list = null; // List of reusable handles
 
 
+    @Impure
     static final BranchHandle getBranchHandle( BranchInstruction i ) {
         if (bh_list == null) {
             return new BranchHandle(i);
@@ -56,6 +60,7 @@ public final class BranchHandle extends InstructionHandle {
 
     /** Handle adds itself to the list of resuable handles.
      */
+    @Impure
     protected void addHandle() {
         next = bh_list;
         bh_list = this;
@@ -66,16 +71,19 @@ public final class BranchHandle extends InstructionHandle {
      * Through this overriding all access to the private i_position field should
      * be prevented.
      */
+    @Pure
     public int getPosition() {
         return bi.position;
     }
 
 
+    @Impure
     void setPosition( int pos ) {
         i_position = bi.position = pos;
     }
 
 
+    @Impure
     protected int updatePosition( int offset, int max_offset ) {
         int x = bi.updatePosition(offset, max_offset);
         i_position = bi.position;
@@ -86,6 +94,7 @@ public final class BranchHandle extends InstructionHandle {
     /**
      * Pass new target to instruction.
      */
+    @Impure
     public void setTarget( InstructionHandle ih ) {
         bi.setTarget(ih);
     }
@@ -94,6 +103,7 @@ public final class BranchHandle extends InstructionHandle {
     /**
      * Update target of instruction.
      */
+    @Impure
     public void updateTarget( InstructionHandle old_ih, InstructionHandle new_ih ) {
         bi.updateTarget(old_ih, new_ih);
     }
@@ -102,6 +112,8 @@ public final class BranchHandle extends InstructionHandle {
     /**
      * @return target of instruction.
      */
+    @Pure
+    @Impure
     public InstructionHandle getTarget() {
         return bi.getTarget();
     }
@@ -110,6 +122,7 @@ public final class BranchHandle extends InstructionHandle {
     /** 
      * Set new contents. Old instruction is disposed and may not be used anymore.
      */
+    @Impure
     public void setInstruction( Instruction i ) {
         super.setInstruction(i);
         if (!(i instanceof BranchInstruction)) {

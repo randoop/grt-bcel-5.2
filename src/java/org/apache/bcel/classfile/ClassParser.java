@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.BufferedInputStream;
 import java.io.DataInputStream;
 import java.io.FileInputStream;
@@ -64,6 +66,7 @@ public final class ClassParser {
      * @param file Input stream
      * @param file_name File name
      */
+    @Impure
     public ClassParser(InputStream file, String file_name) {
         this.file_name = file_name;
         fileOwned = false;
@@ -81,6 +84,7 @@ public final class ClassParser {
      *
      * @param file_name file name
      */
+    @SideEffectFree
     public ClassParser(String file_name) throws IOException {
         is_zip = false;
         this.file_name = file_name;
@@ -93,6 +97,7 @@ public final class ClassParser {
      * @param zip_file zip file name
      * @param file_name file name
      */
+    @SideEffectFree
     public ClassParser(String zip_file, String file_name) {
         is_zip = true;
         fileOwned = true;
@@ -112,6 +117,7 @@ public final class ClassParser {
      * @throws  IOException
      * @throws  ClassFormatException
      */
+    @Impure
     public JavaClass parse() throws IOException, ClassFormatException {
         ZipFile zip = null;
         try {
@@ -181,6 +187,7 @@ public final class ClassParser {
      * @throws  IOException
      * @throws  ClassFormatException
      */
+    @Impure
     private final void readAttributes() throws IOException, ClassFormatException {
         int attributes_count;
         attributes_count = file.readUnsignedShort();
@@ -196,6 +203,7 @@ public final class ClassParser {
      * @throws  IOException
      * @throws  ClassFormatException
      */
+    @Impure
     private final void readClassInfo() throws IOException, ClassFormatException {
         access_flags = file.readUnsignedShort();
         /* Interfaces are implicitely abstract, the flag should be set
@@ -218,6 +226,7 @@ public final class ClassParser {
      * @throws  IOException
      * @throws  ClassFormatException
      */
+    @Impure
     private final void readConstantPool() throws IOException, ClassFormatException {
         constant_pool = new ConstantPool(file);
     }
@@ -228,6 +237,7 @@ public final class ClassParser {
      * @throws  IOException
      * @throws  ClassFormatException
      */
+    @Impure
     private final void readFields() throws IOException, ClassFormatException {
         int fields_count;
         fields_count = file.readUnsignedShort();
@@ -245,6 +255,7 @@ public final class ClassParser {
      * @throws  IOException
      * @throws  ClassFormatException
      */
+    @Impure
     private final void readID() throws IOException, ClassFormatException {
         int magic = 0xCAFEBABE;
         if (file.readInt() != magic) {
@@ -258,6 +269,7 @@ public final class ClassParser {
      * @throws  IOException
      * @throws  ClassFormatException
      */
+    @Impure
     private final void readInterfaces() throws IOException, ClassFormatException {
         int interfaces_count;
         interfaces_count = file.readUnsignedShort();
@@ -273,6 +285,7 @@ public final class ClassParser {
      * @throws  IOException
      * @throws  ClassFormatException
      */
+    @Impure
     private final void readMethods() throws IOException, ClassFormatException {
         int methods_count;
         methods_count = file.readUnsignedShort();
@@ -288,6 +301,7 @@ public final class ClassParser {
      * @throws  IOException
      * @throws  ClassFormatException
      */
+    @Impure
     private final void readVersion() throws IOException, ClassFormatException {
         minor = file.readUnsignedShort();
         major = file.readUnsignedShort();

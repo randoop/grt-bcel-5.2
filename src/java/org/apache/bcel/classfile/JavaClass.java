@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
 import java.io.File;
@@ -69,6 +71,8 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     static char sep = '/'; // directory separator
     private static BCELComparator _cmp = new BCELComparator() {
 
+        @Pure
+        @Impure
         public boolean equals( Object o1, Object o2 ) {
             JavaClass THIS = (JavaClass) o1;
             JavaClass THAT = (JavaClass) o2;
@@ -76,6 +80,8 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
         }
 
 
+        @Pure
+        @Impure
         public int hashCode( Object o ) {
             JavaClass THIS = (JavaClass) o;
             return THIS.getClassName().hashCode();
@@ -108,6 +114,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * @param attributes Class attributes
      * @param source Read from file or generated in memory?
      */
+    @Impure
     public JavaClass(int class_name_index, int superclass_name_index, String file_name, int major,
             int minor, int access_flags, ConstantPool constant_pool, int[] interfaces,
             Field[] fields, Method[] methods, Attribute[] attributes, byte source) {
@@ -185,6 +192,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * @param methods Class methods
      * @param attributes Class attributes
      */
+    @Impure
     public JavaClass(int class_name_index, int superclass_name_index, String file_name, int major,
             int minor, int access_flags, ConstantPool constant_pool, int[] interfaces,
             Field[] fields, Method[] methods, Attribute[] attributes) {
@@ -200,6 +208,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitJavaClass(this);
     }
@@ -207,6 +216,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
 
     /* Print debug information depending on `JavaClass.debug'
      */
+    @Impure
     static final void Debug( String str ) {
         if (debug) {
             System.out.println(str);
@@ -220,6 +230,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * @param file Output file
      * @throws IOException
      */
+    @Impure
     public void dump( File file ) throws IOException {
         String parent = file.getParent();
         if (parent != null) {
@@ -244,6 +255,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * @param _file_name Output file name
      * @exception IOException
      */
+    @Impure
     public void dump( String _file_name ) throws IOException {
         dump(new File(_file_name));
     }
@@ -252,6 +264,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return class in binary format
      */
+    @Impure
     public byte[] getBytes() {
         ByteArrayOutputStream s = new ByteArrayOutputStream();
         DataOutputStream ds = new DataOutputStream(s);
@@ -276,6 +289,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * @param file Output stream
      * @exception IOException
      */
+    @Impure
     public void dump( OutputStream file ) throws IOException {
         dump(new DataOutputStream(file));
     }
@@ -287,6 +301,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * @param file Output stream
      * @exception IOException
      */
+    @Impure
     public void dump( DataOutputStream file ) throws IOException {
         file.writeInt(0xcafebabe);
         file.writeShort(minor);
@@ -322,6 +337,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return Attributes of the class.
      */
+    @Pure
     public Attribute[] getAttributes() {
         return attributes;
     }
@@ -330,6 +346,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return Class name.
      */
+    @Pure
     public String getClassName() {
         return class_name;
     }
@@ -338,6 +355,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return Package name.
      */
+    @Pure
     public String getPackageName() {
         return package_name;
     }
@@ -346,6 +364,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return Class name index.
      */
+    @Pure
     public int getClassNameIndex() {
         return class_name_index;
     }
@@ -354,6 +373,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return Constant pool.
      */
+    @Pure
     public ConstantPool getConstantPool() {
         return constant_pool;
     }
@@ -364,6 +384,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * mandates for the classfile format, these fields are those specific to
      * this class, and not those of the superclass or superinterfaces.
      */
+    @Pure
     public Field[] getFields() {
         return fields;
     }
@@ -372,6 +393,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return File name of class, aka SourceFile attribute value
      */
+    @Pure
     public String getFileName() {
         return file_name;
     }
@@ -380,6 +402,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return Names of implemented interfaces.
      */
+    @Pure
     public String[] getInterfaceNames() {
         return interface_names;
     }
@@ -388,6 +411,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return Indices in constant pool of implemented interfaces.
      */
+    @Pure
     public int[] getInterfaceIndices() {
         return interfaces;
     }
@@ -396,6 +420,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return Major number of class file version.
      */
+    @Pure
     public int getMajor() {
         return major;
     }
@@ -404,6 +429,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return Methods of the class.
      */
+    @Pure
     public Method[] getMethods() {
         return methods;
     }
@@ -413,6 +439,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * @return A org.apache.bcel.classfile.Method corresponding to
      * java.lang.reflect.Method if any
      */
+    @Impure
     public Method getMethod( java.lang.reflect.Method m ) {
         for (int i = 0; i < methods.length; i++) {
             Method method = methods[i];
@@ -428,6 +455,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return Minor number of class file version.
      */
+    @Pure
     public int getMinor() {
         return minor;
     }
@@ -436,6 +464,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return sbsolute path to file where this class was read from
      */
+    @Pure
     public String getSourceFileName() {
         return source_file_name;
     }
@@ -444,6 +473,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return Superclass name.
      */
+    @Pure
     public String getSuperclassName() {
         return superclass_name;
     }
@@ -452,6 +482,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return Class name index.
      */
+    @Pure
     public int getSuperclassNameIndex() {
         return superclass_name_index;
     }
@@ -473,6 +504,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @param attributes .
      */
+    @Impure
     public void setAttributes( Attribute[] attributes ) {
         this.attributes = attributes;
     }
@@ -481,6 +513,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @param class_name .
      */
+    @Impure
     public void setClassName( String class_name ) {
         this.class_name = class_name;
     }
@@ -489,6 +522,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @param class_name_index .
      */
+    @Impure
     public void setClassNameIndex( int class_name_index ) {
         this.class_name_index = class_name_index;
     }
@@ -497,6 +531,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @param constant_pool .
      */
+    @Impure
     public void setConstantPool( ConstantPool constant_pool ) {
         this.constant_pool = constant_pool;
     }
@@ -505,6 +540,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @param fields .
      */
+    @Impure
     public void setFields( Field[] fields ) {
         this.fields = fields;
     }
@@ -513,6 +549,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * Set File name of class, aka SourceFile attribute value
      */
+    @Impure
     public void setFileName( String file_name ) {
         this.file_name = file_name;
     }
@@ -521,6 +558,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @param interface_names .
      */
+    @Impure
     public void setInterfaceNames( String[] interface_names ) {
         this.interface_names = interface_names;
     }
@@ -529,6 +567,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @param interfaces .
      */
+    @Impure
     public void setInterfaces( int[] interfaces ) {
         this.interfaces = interfaces;
     }
@@ -537,6 +576,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @param major .
      */
+    @Impure
     public void setMajor( int major ) {
         this.major = major;
     }
@@ -545,6 +585,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @param methods .
      */
+    @Impure
     public void setMethods( Method[] methods ) {
         this.methods = methods;
     }
@@ -553,6 +594,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @param minor .
      */
+    @Impure
     public void setMinor( int minor ) {
         this.minor = minor;
     }
@@ -561,6 +603,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * Set absolute path to file this class was read from.
      */
+    @Impure
     public void setSourceFileName( String source_file_name ) {
         this.source_file_name = source_file_name;
     }
@@ -569,6 +612,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @param superclass_name .
      */
+    @Impure
     public void setSuperclassName( String superclass_name ) {
         this.superclass_name = superclass_name;
     }
@@ -577,6 +621,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @param superclass_name_index .
      */
+    @Impure
     public void setSuperclassNameIndex( int superclass_name_index ) {
         this.superclass_name_index = superclass_name_index;
     }
@@ -585,6 +630,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return String representing class contents.
      */
+    @Impure
     public String toString() {
         String access = Utility.accessToString(access_flags, true);
         access = access.equals("") ? "" : (access + " ");
@@ -631,6 +677,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     }
 
 
+    @Impure
     private static final String indent( Object obj ) {
         StringTokenizer tok = new StringTokenizer(obj.toString(), "\n");
         StringBuffer buf = new StringBuffer();
@@ -644,6 +691,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return deep copy of this class
      */
+    @Impure
     public JavaClass copy() {
         JavaClass c = null;
         try {
@@ -669,11 +717,13 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     }
 
 
+    @Pure
     public final boolean isSuper() {
         return (access_flags & Constants.ACC_SUPER) != 0;
     }
 
 
+    @Pure
     public final boolean isClass() {
         return (access_flags & Constants.ACC_INTERFACE) == 0;
     }
@@ -681,6 +731,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
 
     /** @return returns either HEAP (generated), FILE, or ZIP
      */
+    @Pure
     public final byte getSource() {
         return source;
     }
@@ -691,6 +742,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * Gets the ClassRepository which holds its definition. By default
      * this is the same as SyntheticRepository.getInstance();
      */
+    @Pure
     public org.apache.bcel.util.Repository getRepository() {
         return repository;
     }
@@ -700,6 +752,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * Sets the ClassRepository which loaded the JavaClass.
      * Should be called immediately after parsing is done.
      */
+    @Impure
     public void setRepository( org.apache.bcel.util.Repository repository ) {
         this.repository = repository;
     }
@@ -711,6 +764,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * @throws ClassNotFoundException if superclasses or superinterfaces
      *   of this object can't be found
      */
+    @Impure
     public final boolean instanceOf( JavaClass super_class ) throws ClassNotFoundException {
         if (this.equals(super_class)) {
             return true;
@@ -733,6 +787,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * @throws ClassNotFoundException if superclasses or superinterfaces
      *   of this class can't be found
      */
+    @Impure
     public boolean implementationOf( JavaClass inter ) throws ClassNotFoundException {
         if (!inter.isInterface()) {
             throw new IllegalArgumentException(inter.getClassName() + " is no interface");
@@ -755,6 +810,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * is java.lang.Object
      * @throws ClassNotFoundException if the superclass can't be found
      */
+    @Impure
     public JavaClass getSuperClass() throws ClassNotFoundException {
         if ("java.lang.Object".equals(getClassName())) {
             return null;
@@ -768,6 +824,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * java.lang.Object is always the last element
      * @throws ClassNotFoundException if any of the superclasses can't be found
      */
+    @Impure
     public JavaClass[] getSuperClasses() throws ClassNotFoundException {
         JavaClass clazz = this;
         List allSuperClasses = new ArrayList();
@@ -781,6 +838,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * Get interfaces directly implemented by this JavaClass.
      */
+    @Impure
     public JavaClass[] getInterfaces() throws ClassNotFoundException {
         String[] _interfaces = getInterfaceNames();
         JavaClass[] classes = new JavaClass[_interfaces.length];
@@ -794,6 +852,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * Get all interfaces implemented by this JavaClass (transitively).
      */
+    @Impure
     public JavaClass[] getAllInterfaces() throws ClassNotFoundException {
         ClassQueue queue = new ClassQueue();
         Set allInterfaces = new TreeSet();
@@ -820,6 +879,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @return Comparison strategy object
      */
+    @Pure
     public static BCELComparator getComparator() {
         return _cmp;
     }
@@ -828,6 +888,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
     /**
      * @param comparator Comparison strategy object
      */
+    @Impure
     public static void setComparator( BCELComparator comparator ) {
         _cmp = comparator;
     }
@@ -840,6 +901,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * 
      * @see java.lang.Object#equals(java.lang.Object)
      */
+    @Impure
     public boolean equals( Object obj ) {
         return _cmp.equals(this, obj);
     }
@@ -849,6 +911,8 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * Return the natural ordering of two JavaClasses.
      * This ordering is based on the class name
      */
+    @Pure
+    @Impure
     public int compareTo( Object obj ) {
         return getClassName().compareTo(((JavaClass) obj).getClassName());
     }
@@ -860,6 +924,7 @@ public class JavaClass extends AccessFlags implements Cloneable, Node, Comparabl
      * 
      * @see java.lang.Object#hashCode()
      */
+    @Impure
     public int hashCode() {
         return _cmp.hashCode(this);
     }

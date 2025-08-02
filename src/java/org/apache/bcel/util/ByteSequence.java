@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 
@@ -32,33 +34,40 @@ public final class ByteSequence extends DataInputStream {
     private ByteArrayStream byte_stream;
 
 
+    @Impure
     public ByteSequence(byte[] bytes) {
         super(new ByteArrayStream(bytes));
         byte_stream = (ByteArrayStream) in;
     }
 
 
+    @Pure
+    @Impure
     public final int getIndex() {
         return byte_stream.getPosition();
     }
 
 
+    @Impure
     final void unreadByte() {
         byte_stream.unreadByte();
     }
 
     private static final class ByteArrayStream extends ByteArrayInputStream {
 
+        @Impure
         ByteArrayStream(byte[] bytes) {
             super(bytes);
         }
 
 
+        @Pure
         final int getPosition() {
             return pos;
         } // is protected in ByteArrayInputStream
 
 
+        @Impure
         final void unreadByte() {
             if (pos > 0) {
                 pos--;

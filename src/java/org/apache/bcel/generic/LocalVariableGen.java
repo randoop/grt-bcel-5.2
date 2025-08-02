@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.bcel.Constants;
 import org.apache.bcel.classfile.LocalVariable;
 
@@ -49,6 +51,7 @@ public class LocalVariableGen implements InstructionTargeter, NamedAndTyped, Clo
      * @param start from where the instruction is valid (null means from the start)
      * @param end until where the instruction is valid (null means to the end)
      */
+    @Impure
     public LocalVariableGen(int index, String name, Type type, InstructionHandle start,
             InstructionHandle end) {
         if ((index < 0) || (index > Constants.MAX_SHORT)) {
@@ -76,6 +79,7 @@ public class LocalVariableGen implements InstructionTargeter, NamedAndTyped, Clo
      *
      * @param cp constant pool
      */
+    @Impure
     public LocalVariable getLocalVariable( ConstantPoolGen cp ) {
         int start_pc = start.getPosition();
         int length = end.getPosition() - start_pc;
@@ -89,52 +93,62 @@ public class LocalVariableGen implements InstructionTargeter, NamedAndTyped, Clo
     }
 
 
+    @Impure
     public void setIndex( int index ) {
         this.index = index;
     }
 
 
+    @Pure
     public int getIndex() {
         return index;
     }
 
 
+    @Impure
     public void setName( String name ) {
         this.name = name;
     }
 
 
+    @Pure
     public String getName() {
         return name;
     }
 
 
+    @Impure
     public void setType( Type type ) {
         this.type = type;
     }
 
 
+    @Pure
     public Type getType() {
         return type;
     }
 
 
+    @Pure
     public InstructionHandle getStart() {
         return start;
     }
 
 
+    @Pure
     public InstructionHandle getEnd() {
         return end;
     }
 
 
+    @Impure
     public void setStart( InstructionHandle start ) {
         BranchInstruction.notifyTarget(this.start, start, this);
         this.start = start;
     }
 
 
+    @Impure
     public void setEnd( InstructionHandle end ) {
         BranchInstruction.notifyTarget(this.end, end, this);
         this.end = end;
@@ -145,6 +159,7 @@ public class LocalVariableGen implements InstructionTargeter, NamedAndTyped, Clo
      * @param old_ih old target, either start or end
      * @param new_ih new target
      */
+    @Impure
     public void updateTarget( InstructionHandle old_ih, InstructionHandle new_ih ) {
         boolean targeted = false;
         if (start == old_ih) {
@@ -165,6 +180,7 @@ public class LocalVariableGen implements InstructionTargeter, NamedAndTyped, Clo
     /**
      * @return true, if ih is target of this variable
      */
+    @Pure
     public boolean containsTarget( InstructionHandle ih ) {
         return (start == ih) || (end == ih);
     }
@@ -172,6 +188,7 @@ public class LocalVariableGen implements InstructionTargeter, NamedAndTyped, Clo
 
     /** @return a hash code value for the object.
      */
+    @Pure
     public int hashCode() {
         //If the user changes the name or type, problems with the targeter hashmap will occur
         int hc = index ^ name.hashCode() ^ type.hashCode();
@@ -183,6 +200,7 @@ public class LocalVariableGen implements InstructionTargeter, NamedAndTyped, Clo
      * We consider to local variables to be equal, if the use the same index and
      * are valid in the same range.
      */
+    @Pure
     public boolean equals( Object o ) {
         if (!(o instanceof LocalVariableGen)) {
             return false;
@@ -192,11 +210,13 @@ public class LocalVariableGen implements InstructionTargeter, NamedAndTyped, Clo
     }
 
 
+    @Pure
     public String toString() {
         return "LocalVariableGen(" + name + ", " + type + ", " + start + ", " + end + ")";
     }
 
 
+    @Impure
     public Object clone() {
         try {
             return super.clone();

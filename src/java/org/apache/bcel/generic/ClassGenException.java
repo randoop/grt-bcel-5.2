@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /** 
  * Thrown on internal errors. Extends RuntimeException so it hasn't to be declared
@@ -25,11 +26,13 @@ package org.apache.bcel.generic;
  */
 public class ClassGenException extends RuntimeException {
 
+    @SideEffectFree
     public ClassGenException() {
         super();
     }
 
 
+    @SideEffectFree
     public ClassGenException(String s) {
         super(s);
     }

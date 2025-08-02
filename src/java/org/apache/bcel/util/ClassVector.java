@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.bcel.classfile.JavaClass;
@@ -34,21 +37,25 @@ public class ClassVector implements java.io.Serializable {
     protected List vec = new ArrayList();
 
 
+    @Impure
     public void addElement( JavaClass clazz ) {
         vec.add(clazz);
     }
 
 
+    @Pure
     public JavaClass elementAt( int index ) {
         return (JavaClass) vec.get(index);
     }
 
 
+    @Impure
     public void removeElementAt( int index ) {
         vec.remove(index);
     }
 
 
+    @SideEffectFree
     public JavaClass[] toArray() {
         JavaClass[] classes = new JavaClass[vec.size()];
         vec.toArray(classes);

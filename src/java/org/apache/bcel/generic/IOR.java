@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * IOR - Bitwise OR int
@@ -25,6 +27,8 @@ package org.apache.bcel.generic;
  */
 public class IOR extends ArithmeticInstruction {
 
+    @SideEffectFree
+    @Impure
     public IOR() {
         super(org.apache.bcel.Constants.IOR);
     }
@@ -38,6 +42,7 @@ public class IOR extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

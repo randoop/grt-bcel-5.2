@@ -16,6 +16,10 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -38,6 +42,8 @@ public final class PMGClass extends Attribute {
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use clone() for a physical copy.
      */
+    @SideEffectFree
+    @Impure
     public PMGClass(PMGClass c) {
         this(c.getNameIndex(), c.getLength(), c.getPMGIndex(), c.getPMGClassIndex(), c
                 .getConstantPool());
@@ -52,6 +58,7 @@ public final class PMGClass extends Attribute {
      * @param constant_pool Array of constants
      * @throws IOException
      */
+    @Impure
     PMGClass(int name_index, int length, DataInputStream file, ConstantPool constant_pool)
             throws IOException {
         this(name_index, length, file.readUnsignedShort(), file.readUnsignedShort(), constant_pool);
@@ -65,6 +72,8 @@ public final class PMGClass extends Attribute {
      * @param pmg_class_index Index in constant pool to CONSTANT_Utf8
      * @param constant_pool Array of constants
      */
+    @SideEffectFree
+    @Impure
     public PMGClass(int name_index, int length, int pmg_index, int pmg_class_index,
             ConstantPool constant_pool) {
         super(Constants.ATTR_PMG, name_index, length, constant_pool);
@@ -80,6 +89,7 @@ public final class PMGClass extends Attribute {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         System.err.println("Visiting non-standard PMGClass object");
     }
@@ -91,6 +101,7 @@ public final class PMGClass extends Attribute {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         super.dump(file);
         file.writeShort(pmg_index);
@@ -101,6 +112,7 @@ public final class PMGClass extends Attribute {
     /**
      * @return Index in constant pool of source file name.
      */
+    @Pure
     public final int getPMGClassIndex() {
         return pmg_class_index;
     }
@@ -109,6 +121,7 @@ public final class PMGClass extends Attribute {
     /**
      * @param pmg_class_index
      */
+    @Impure
     public final void setPMGClassIndex( int pmg_class_index ) {
         this.pmg_class_index = pmg_class_index;
     }
@@ -117,6 +130,7 @@ public final class PMGClass extends Attribute {
     /**
      * @return Index in constant pool of source file name.
      */
+    @Pure
     public final int getPMGIndex() {
         return pmg_index;
     }
@@ -125,6 +139,7 @@ public final class PMGClass extends Attribute {
     /**
      * @param pmg_index
      */
+    @Impure
     public final void setPMGIndex( int pmg_index ) {
         this.pmg_index = pmg_index;
     }
@@ -133,6 +148,9 @@ public final class PMGClass extends Attribute {
     /**
      * @return PMG name.
      */
+    @Pure
+    @Deterministic
+    @Impure
     public final String getPMGName() {
         ConstantUtf8 c = (ConstantUtf8) constant_pool.getConstant(pmg_index,
                 Constants.CONSTANT_Utf8);
@@ -143,6 +161,9 @@ public final class PMGClass extends Attribute {
     /**
      * @return PMG class name.
      */
+    @Pure
+    @Deterministic
+    @Impure
     public final String getPMGClassName() {
         ConstantUtf8 c = (ConstantUtf8) constant_pool.getConstant(pmg_class_index,
                 Constants.CONSTANT_Utf8);
@@ -153,6 +174,9 @@ public final class PMGClass extends Attribute {
     /**
      * @return String representation
      */
+    @Pure
+    @Deterministic
+    @Impure
     public final String toString() {
         return "PMGClass(" + getPMGName() + ", " + getPMGClassName() + ")";
     }
@@ -161,6 +185,7 @@ public final class PMGClass extends Attribute {
     /**
      * @return deep copy of this attribute
      */
+    @SideEffectFree
     public Attribute copy( ConstantPool _constant_pool ) {
         return (PMGClass) clone();
     }

@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * DASTORE -  Store into double array
@@ -27,6 +29,8 @@ public class DASTORE extends ArrayInstruction implements StackConsumer {
 
     /** Store double into array
      */
+    @SideEffectFree
+    @Impure
     public DASTORE() {
         super(org.apache.bcel.Constants.DASTORE);
     }
@@ -40,6 +44,7 @@ public class DASTORE extends ArrayInstruction implements StackConsumer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackConsumer(this);
         v.visitExceptionThrower(this);

@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * LAND - Bitwise AND longs
@@ -26,6 +28,8 @@ package org.apache.bcel.generic;
  */
 public class LAND extends ArithmeticInstruction {
 
+    @SideEffectFree
+    @Impure
     public LAND() {
         super(org.apache.bcel.Constants.LAND);
     }
@@ -39,6 +43,7 @@ public class LAND extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

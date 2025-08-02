@@ -16,6 +16,7 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.util.Locale;
@@ -55,6 +56,7 @@ public class BCELifier extends org.apache.bcel.classfile.EmptyVisitor {
     /** @param clazz Java class to "decompile"
      * @param out where to output Java program
      */
+    @Impure
     public BCELifier(JavaClass clazz, OutputStream out) {
         _clazz = clazz;
         _out = new PrintWriter(out);
@@ -64,12 +66,14 @@ public class BCELifier extends org.apache.bcel.classfile.EmptyVisitor {
 
     /** Start Java code generation
      */
+    @Impure
     public void start() {
         visitJavaClass(_clazz);
         _out.flush();
     }
 
 
+    @Impure
     public void visitJavaClass( JavaClass clazz ) {
         String class_name = clazz.getClassName();
         String super_name = clazz.getSuperclassName();
@@ -124,6 +128,7 @@ public class BCELifier extends org.apache.bcel.classfile.EmptyVisitor {
     }
 
 
+    @Impure
     private void printCreate() {
         _out.println("  public void create(OutputStream out) throws IOException {");
         Field[] fields = _clazz.getFields();
@@ -140,6 +145,7 @@ public class BCELifier extends org.apache.bcel.classfile.EmptyVisitor {
     }
 
 
+    @Impure
     private void printMain() {
         String class_name = _clazz.getClassName();
         _out.println("  public static void main(String[] args) throws Exception {");
@@ -149,6 +155,7 @@ public class BCELifier extends org.apache.bcel.classfile.EmptyVisitor {
     }
 
 
+    @Impure
     public void visitField( Field field ) {
         _out.println();
         _out.println("    field = new FieldGen(" + printFlags(field.getAccessFlags()) + ", "
@@ -162,6 +169,7 @@ public class BCELifier extends org.apache.bcel.classfile.EmptyVisitor {
     }
 
 
+    @Impure
     public void visitMethod( Method method ) {
         MethodGen mg = new MethodGen(method, _clazz.getClassName(), _cp);
         Type result_type = mg.getReturnType();
@@ -182,11 +190,13 @@ public class BCELifier extends org.apache.bcel.classfile.EmptyVisitor {
     }
 
 
+    @Impure
     static String printFlags( int flags ) {
         return printFlags(flags, FLAG_FOR_UNKNOWN);
     }
 
 
+    @Impure
     static String printFlags( int flags, int reason ) {
         if (flags == 0) {
             return "0";
@@ -213,6 +223,7 @@ public class BCELifier extends org.apache.bcel.classfile.EmptyVisitor {
     }
 
 
+    @Impure
     static String printArgumentTypes( Type[] arg_types ) {
         if (arg_types.length == 0) {
             return "Type.NO_ARGS";
@@ -228,11 +239,13 @@ public class BCELifier extends org.apache.bcel.classfile.EmptyVisitor {
     }
 
 
+    @Impure
     static String printType( Type type ) {
         return printType(type.getSignature());
     }
 
 
+    @Impure
     static String printType( String signature ) {
         Type type = Type.getType(signature);
         byte t = type.getType();
@@ -256,6 +269,7 @@ public class BCELifier extends org.apache.bcel.classfile.EmptyVisitor {
 
     /** Default main method
      */
+    @Impure
     public static void main( String[] argv ) throws Exception {
         JavaClass java_class;
         String name = argv[0];

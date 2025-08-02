@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.verifier;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -59,6 +61,7 @@ public class Verifier {
 
 
     /** Returns the VerificationResult for the given pass. */
+    @Impure
     public VerificationResult doPass1() {
         if (p1v == null) {
             p1v = new Pass1Verifier(this);
@@ -68,6 +71,7 @@ public class Verifier {
 
 
     /** Returns the VerificationResult for the given pass. */
+    @Impure
     public VerificationResult doPass2() {
         if (p2v == null) {
             p2v = new Pass2Verifier(this);
@@ -77,6 +81,7 @@ public class Verifier {
 
 
     /** Returns the VerificationResult for the given pass. */
+    @Impure
     public VerificationResult doPass3a( int method_no ) {
         String key = Integer.toString(method_no);
         Pass3aVerifier p3av;
@@ -90,6 +95,7 @@ public class Verifier {
 
 
     /** Returns the VerificationResult for the given pass. */
+    @Impure
     public VerificationResult doPass3b( int method_no ) {
         String key = Integer.toString(method_no);
         Pass3bVerifier p3bv;
@@ -107,6 +113,7 @@ public class Verifier {
      *
      * @see VerifierFactory
      */
+    @Impure
     Verifier(String fully_qualified_classname) {
         classname = fully_qualified_classname;
         flush();
@@ -120,6 +127,7 @@ public class Verifier {
      * Verifier by the getVerifiers() method of the VerifierFactory.
      * @see VerifierFactory
      */
+    @Pure
     public final String getClassName() {
         return classname;
     }
@@ -131,6 +139,7 @@ public class Verifier {
      * BCEL's repository.
      *
      */
+    @Impure
     public void flush() {
         p1v = null;
         p2v = null;
@@ -143,6 +152,7 @@ public class Verifier {
      * This returns all the (warning) messages collected during verification.
      * A prefix shows from which verifying pass a message originates.
      */
+    @Impure
     public String[] getMessages() throws ClassNotFoundException {
         ArrayList messages = new ArrayList();
         if (p1v != null) {
@@ -197,6 +207,7 @@ public class Verifier {
      * documentation for questions about this) or you must have put the classes
      * into the BCEL Repository yourself (via 'addClass(JavaClass)').
      */
+    @Impure
     public static void main( String[] args ) {
         System.out
                 .println("JustIce by Enver Haase, (C) 2001-2002.\n<http://bcel.sourceforge.net>\n<http://jakarta.apache.org/bcel>\n");

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.bcel.Constants;
 
 /** 
@@ -34,6 +37,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     protected ConstantPoolGen cp;
 
 
+    @SideEffectFree
     public InstructionFactory(ClassGen cg, ConstantPoolGen cp) {
         this.cg = cg;
         this.cp = cp;
@@ -42,6 +46,8 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
 
     /** Initialize with ClassGen object
      */
+    @SideEffectFree
+    @Impure
     public InstructionFactory(ClassGen cg) {
         this(cg, cg.getConstantPool());
     }
@@ -49,6 +55,8 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
 
     /** Initialize just with ConstantPoolGen object
      */
+    @SideEffectFree
+    @Impure
     public InstructionFactory(ConstantPoolGen cp) {
         this(null, cp);
     }
@@ -64,6 +72,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
      * or INVOKESPECIAL
      * @see Constants
      */
+    @Impure
     public InvokeInstruction createInvoke( String class_name, String name, Type ret_type,
             Type[] arg_types, short kind ) {
         int index;
@@ -96,6 +105,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
      *
      * @param s the string to print
      */
+    @Impure
     public InstructionList createPrintln( String s ) {
         InstructionList il = new InstructionList();
         int out = cp.addFieldref("java.lang.System", "out", "Ljava/io/PrintStream;");
@@ -110,6 +120,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     /** Uses PUSH to push a constant value onto the stack.
      * @param value must be of type Number, Boolean, Character or String
      */
+    @Impure
     public Instruction createConstant( Object value ) {
         PUSH push;
         if (value instanceof Number) {
@@ -135,6 +146,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
         int access;
 
 
+        @SideEffectFree
         MethodObject(String c, String n, Type r, Type[] a, int acc) {
             class_name = c;
             name = n;
@@ -145,6 +157,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     }
 
 
+    @Impure
     private InvokeInstruction createInvoke( MethodObject m, short kind ) {
         return createInvoke(m.class_name, m.name, m.result_type, m.arg_types, kind);
     }
@@ -187,12 +200,15 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     };
 
 
+    @Pure
+    @Impure
     private static final boolean isString( Type type ) {
         return ((type instanceof ObjectType) && ((ObjectType) type).getClassName().equals(
                 "java.lang.String"));
     }
 
 
+    @Impure
     public Instruction createAppend( Type type ) {
         byte t = type.getType();
         if (isString(type)) {
@@ -225,6 +241,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
      * @param kind how to access, i.e., GETFIELD, PUTFIELD, GETSTATIC, PUTSTATIC
      * @see Constants
      */
+    @Impure
     public FieldInstruction createFieldAccess( String class_name, String name, Type type, short kind ) {
         int index;
         String signature = type.getSignature();
@@ -246,6 +263,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
 
     /** Create reference to `this'
      */
+    @Impure
     public static Instruction createThis() {
         return new ALOAD(0);
     }
@@ -253,6 +271,8 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
 
     /** Create typed return
      */
+    @Pure
+    @Impure
     public static ReturnInstruction createReturn( Type type ) {
         switch (type.getType()) {
             case Constants.T_ARRAY:
@@ -278,6 +298,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     }
 
 
+    @Pure
     private static final ArithmeticInstruction createBinaryIntOp( char first, String op ) {
         switch (first) {
             case '-':
@@ -308,6 +329,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     }
 
 
+    @Pure
     private static final ArithmeticInstruction createBinaryLongOp( char first, String op ) {
         switch (first) {
             case '-':
@@ -338,6 +360,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     }
 
 
+    @Pure
     private static final ArithmeticInstruction createBinaryFloatOp( char op ) {
         switch (op) {
             case '-':
@@ -354,6 +377,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     }
 
 
+    @Pure
     private static final ArithmeticInstruction createBinaryDoubleOp( char op ) {
         switch (op) {
             case '-':
@@ -375,6 +399,8 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
      *
      * @param op operation, such as "+", "*", "<<", etc.
      */
+    @SideEffectFree
+    @Impure
     public static ArithmeticInstruction createBinaryOperation( String op, Type type ) {
         char first = op.toCharArray()[0];
         switch (type.getType()) {
@@ -398,6 +424,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     /**
      * @param size size of operand, either 1 (int, e.g.) or 2 (double)
      */
+    @Pure
     public static StackInstruction createPop( int size ) {
         return (size == 2) ? (StackInstruction) POP2 : (StackInstruction) POP;
     }
@@ -406,6 +433,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     /**
      * @param size size of operand, either 1 (int, e.g.) or 2 (double)
      */
+    @Pure
     public static StackInstruction createDup( int size ) {
         return (size == 2) ? (StackInstruction) DUP2 : (StackInstruction) DUP;
     }
@@ -414,6 +442,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     /**
      * @param size size of operand, either 1 (int, e.g.) or 2 (double)
      */
+    @Pure
     public static StackInstruction createDup_2( int size ) {
         return (size == 2) ? (StackInstruction) DUP2_X2 : (StackInstruction) DUP_X2;
     }
@@ -422,6 +451,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     /**
      * @param size size of operand, either 1 (int, e.g.) or 2 (double)
      */
+    @Pure
     public static StackInstruction createDup_1( int size ) {
         return (size == 2) ? (StackInstruction) DUP2_X1 : (StackInstruction) DUP_X1;
     }
@@ -430,6 +460,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     /**
      * @param index index of local variable
      */
+    @Impure
     public static LocalVariableInstruction createStore( Type type, int index ) {
         switch (type.getType()) {
             case Constants.T_BOOLEAN:
@@ -456,6 +487,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     /**
      * @param index index of local variable
      */
+    @Impure
     public static LocalVariableInstruction createLoad( Type type, int index ) {
         switch (type.getType()) {
             case Constants.T_BOOLEAN:
@@ -482,6 +514,8 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     /**
      * @param type type of elements of array, i.e., array.getElementType()
      */
+    @Pure
+    @Impure
     public static ArrayInstruction createArrayLoad( Type type ) {
         switch (type.getType()) {
             case Constants.T_BOOLEAN:
@@ -511,6 +545,8 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     /**
      * @param type type of elements of array, i.e., array.getElementType()
      */
+    @Pure
+    @Impure
     public static ArrayInstruction createArrayStore( Type type ) {
         switch (type.getType()) {
             case Constants.T_BOOLEAN:
@@ -540,6 +576,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     /** Create conversion operation for two stack operands, this may be an I2C, instruction, e.g.,
      * if the operands are basic types and CHECKCAST if they are reference types.
      */
+    @Impure
     public Instruction createCast( Type src_type, Type dest_type ) {
         if ((src_type instanceof BasicType) && (dest_type instanceof BasicType)) {
             byte dest = dest_type.getType();
@@ -572,26 +609,31 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     }
 
 
+    @Impure
     public GETFIELD createGetField( String class_name, String name, Type t ) {
         return new GETFIELD(cp.addFieldref(class_name, name, t.getSignature()));
     }
 
 
+    @Impure
     public GETSTATIC createGetStatic( String class_name, String name, Type t ) {
         return new GETSTATIC(cp.addFieldref(class_name, name, t.getSignature()));
     }
 
 
+    @Impure
     public PUTFIELD createPutField( String class_name, String name, Type t ) {
         return new PUTFIELD(cp.addFieldref(class_name, name, t.getSignature()));
     }
 
 
+    @Impure
     public PUTSTATIC createPutStatic( String class_name, String name, Type t ) {
         return new PUTSTATIC(cp.addFieldref(class_name, name, t.getSignature()));
     }
 
 
+    @Impure
     public CHECKCAST createCheckCast( ReferenceType t ) {
         if (t instanceof ArrayType) {
             return new CHECKCAST(cp.addArrayClass((ArrayType) t));
@@ -601,6 +643,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     }
 
 
+    @Impure
     public INSTANCEOF createInstanceOf( ReferenceType t ) {
         if (t instanceof ArrayType) {
             return new INSTANCEOF(cp.addArrayClass((ArrayType) t));
@@ -610,11 +653,13 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     }
 
 
+    @Impure
     public NEW createNew( ObjectType t ) {
         return new NEW(cp.addClass(t));
     }
 
 
+    @Impure
     public NEW createNew( String s ) {
         return createNew(new ObjectType(s));
     }
@@ -623,6 +668,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     /** Create new array of given size and type.
      * @return an instruction that creates the corresponding array at runtime, i.e. is an AllocationInstruction
      */
+    @Impure
     public Instruction createNewArray( Type t, short dim ) {
         if (dim == 1) {
             if (t instanceof ObjectType) {
@@ -646,6 +692,8 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
 
     /** Create "null" value for reference types, 0 for basic types like int
      */
+    @Pure
+    @Impure
     public static Instruction createNull( Type type ) {
         switch (type.getType()) {
             case Constants.T_ARRAY:
@@ -674,6 +722,7 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     /** Create branch instruction by given opcode, except LOOKUPSWITCH and TABLESWITCH.
      * For those you should use the SWITCH compound instruction.
      */
+    @Impure
     public static BranchInstruction createBranchInstruction( short opcode, InstructionHandle target ) {
         switch (opcode) {
             case Constants.IFEQ:
@@ -722,21 +771,25 @@ public class InstructionFactory implements InstructionConstants, java.io.Seriali
     }
 
 
+    @Impure
     public void setClassGen( ClassGen c ) {
         cg = c;
     }
 
 
+    @Pure
     public ClassGen getClassGen() {
         return cg;
     }
 
 
+    @Impure
     public void setConstantPool( ConstantPoolGen c ) {
         cp = c;
     }
 
 
+    @Pure
     public ConstantPoolGen getConstantPool() {
         return cp;
     }

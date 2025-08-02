@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.bcel.Constants;
@@ -56,6 +59,7 @@ public abstract class Type implements java.io.Serializable {
     };
 
 
+    @SideEffectFree
     protected Type(byte t, String s) {
         type = t;
         signature = s;
@@ -65,6 +69,7 @@ public abstract class Type implements java.io.Serializable {
     /**
      * @return hashcode of Type
      */
+    @Pure
     public int hashCode() {
     	return type ^ signature.hashCode();
     }
@@ -73,6 +78,7 @@ public abstract class Type implements java.io.Serializable {
     /**
      * @return whether the Types are equal
      */
+    @Pure
     public boolean equals(Object o) {
   		if (o instanceof Type) {
   			Type t = (Type)o;
@@ -85,6 +91,7 @@ public abstract class Type implements java.io.Serializable {
     /**
      * @return signature for given type.
      */
+    @Pure
     public String getSignature() {
         return signature;
     }
@@ -93,6 +100,7 @@ public abstract class Type implements java.io.Serializable {
     /**
      * @return type as defined in Constants
      */
+    @Pure
     public byte getType() {
         return type;
     }
@@ -101,6 +109,7 @@ public abstract class Type implements java.io.Serializable {
     /**
      * @return stack size of this type (2 for long and double, 0 for void, 1 otherwise)
      */
+    @Pure
     public int getSize() {
         switch (type) {
             case Constants.T_DOUBLE:
@@ -117,6 +126,7 @@ public abstract class Type implements java.io.Serializable {
     /**
      * @return Type string, e.g. `int[]'
      */
+    @Impure
     public String toString() {
         return ((this.equals(Type.NULL) || (type >= Constants.T_UNKNOWN))) ? signature : Utility
                 .signatureToString(signature, false);
@@ -131,6 +141,7 @@ public abstract class Type implements java.io.Serializable {
      * @param arg_types what are the argument types
      * @return method signature for given type(s).
      */
+    @Impure
     public static String getMethodSignature( Type return_type, Type[] arg_types ) {
         StringBuffer buf = new StringBuffer("(");
         int length = (arg_types == null) ? 0 : arg_types.length;
@@ -144,17 +155,20 @@ public abstract class Type implements java.io.Serializable {
 
     private static ThreadLocal consumed_chars = new ThreadLocal() {
 
+        @SideEffectFree
         protected Object initialValue() {
             return new Integer(0);
         }
     };//int consumed_chars=0; // Remember position in string, see getArgumentTypes
 
 
+    @Impure
     private static int unwrap( ThreadLocal tl ) {
         return ((Integer) tl.get()).intValue();
     }
 
 
+    @Impure
     private static void wrap( ThreadLocal tl, int value ) {
         tl.set(new Integer(value));
     }
@@ -165,6 +179,7 @@ public abstract class Type implements java.io.Serializable {
      * @param signature signature string such as Ljava/lang/String;
      * @return type object
      */
+    @Impure
     public static final Type getType( String signature ) throws StringIndexOutOfBoundsException {
         byte type = Utility.typeOfSignature(signature);
         if (type <= Constants.T_VOID) {
@@ -201,6 +216,7 @@ public abstract class Type implements java.io.Serializable {
      * @param signature signature string such as (Ljava/lang/String;)V
      * @return return type
      */
+    @Impure
     public static Type getReturnType( String signature ) {
         try {
             // Read return type after `)'
@@ -217,6 +233,7 @@ public abstract class Type implements java.io.Serializable {
      * @param signature signature string such as (Ljava/lang/String;)V
      * @return array of argument types
      */
+    @Impure
     public static Type[] getArgumentTypes( String signature ) {
         List vec = new ArrayList();
         int index;
@@ -244,6 +261,7 @@ public abstract class Type implements java.io.Serializable {
      * @param cl Java class
      * @return corresponding Type object
      */
+    @Impure
     public static Type getType( java.lang.Class cl ) {
         if (cl == null) {
             throw new IllegalArgumentException("Class must not be null");
@@ -288,6 +306,7 @@ public abstract class Type implements java.io.Serializable {
      * @param classes an array of runtime class objects
      * @return array of corresponding Type objects
      */
+    @Impure
     public static Type[] getTypes( java.lang.Class[] classes ) {
         Type[] ret = new Type[classes.length];
         for (int i = 0; i < ret.length; i++) {
@@ -297,6 +316,7 @@ public abstract class Type implements java.io.Serializable {
     }
 
 
+    @Impure
     public static String getSignature( java.lang.reflect.Method meth ) {
         StringBuffer sb = new StringBuffer("(");
         Class[] params = meth.getParameterTypes(); // avoid clone

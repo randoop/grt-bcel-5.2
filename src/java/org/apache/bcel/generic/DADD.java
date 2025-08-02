@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * DADD - Add doubles
@@ -28,6 +30,8 @@ public class DADD extends ArithmeticInstruction {
 
     /** Add doubles
      */
+    @SideEffectFree
+    @Impure
     public DADD() {
         super(org.apache.bcel.Constants.DADD);
     }
@@ -41,6 +45,7 @@ public class DADD extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

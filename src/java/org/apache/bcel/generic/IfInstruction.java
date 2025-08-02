@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Super class for the IFxxx family of instructions.
@@ -28,6 +30,8 @@ public abstract class IfInstruction extends BranchInstruction implements StackCo
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     IfInstruction() {
     }
 
@@ -36,6 +40,7 @@ public abstract class IfInstruction extends BranchInstruction implements StackCo
      * @param opcode opcode of instruction
      * @param target Target instruction to branch to
      */
+    @Impure
     protected IfInstruction(short opcode, InstructionHandle target) {
         super(opcode, target);
     }
@@ -44,5 +49,6 @@ public abstract class IfInstruction extends BranchInstruction implements StackCo
     /**
      * @return negation of instruction, e.g. IFEQ.negate() == IFNE
      */
+    @Impure
     public abstract IfInstruction negate();
 }

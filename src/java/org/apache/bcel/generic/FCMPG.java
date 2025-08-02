@@ -15,6 +15,9 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /** 
  * FCMPG - Compare floats: value1 > value2
@@ -25,6 +28,8 @@ package org.apache.bcel.generic;
  */
 public class FCMPG extends Instruction implements TypedInstruction, StackProducer, StackConsumer {
 
+    @SideEffectFree
+    @Impure
     public FCMPG() {
         super(org.apache.bcel.Constants.FCMPG, (short) 1);
     }
@@ -32,6 +37,7 @@ public class FCMPG extends Instruction implements TypedInstruction, StackProduce
 
     /** @return Type.FLOAT
      */
+    @Pure
     public Type getType( ConstantPoolGen cp ) {
         return Type.FLOAT;
     }
@@ -45,6 +51,7 @@ public class FCMPG extends Instruction implements TypedInstruction, StackProduce
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

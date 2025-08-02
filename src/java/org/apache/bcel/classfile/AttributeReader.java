@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.classfile;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * Unknown (non-standard) attributes may be read via user-defined factory
@@ -53,6 +54,7 @@ public interface AttributeReader {
 
      @see Attribute#addAttributeReader( String, AttributeReader )
      */
+    @Pure
     public Attribute createAttribute( int name_index, int length, java.io.DataInputStream file,
             ConstantPool constant_pool );
 }

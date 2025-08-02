@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * Denote entity that refers to an index, e.g. local variable instructions,
@@ -25,8 +27,10 @@ package org.apache.bcel.generic;
  */
 public interface IndexedInstruction {
 
+    @Pure
     public int getIndex();
 
 
+    @Impure
     public void setIndex( int index );
 }

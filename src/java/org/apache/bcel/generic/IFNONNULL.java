@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * IFNONNULL - Branch if reference is not null
@@ -30,10 +32,13 @@ public class IFNONNULL extends IfInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     IFNONNULL() {
     }
 
 
+    @Impure
     public IFNONNULL(InstructionHandle target) {
         super(org.apache.bcel.Constants.IFNONNULL, target);
     }
@@ -42,6 +47,7 @@ public class IFNONNULL extends IfInstruction {
     /**
      * @return negation of instruction
      */
+    @Impure
     public IfInstruction negate() {
         return new IFNULL(target);
     }
@@ -55,6 +61,7 @@ public class IFNONNULL extends IfInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackConsumer(this);
         v.visitBranchInstruction(this);

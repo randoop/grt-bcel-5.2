@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Denote an instruction that may throw a run-time or a linking
@@ -38,5 +39,6 @@ package org.apache.bcel.generic;
  */
 public interface ExceptionThrower {
 
+    @Impure
     public java.lang.Class[] getExceptions();
 }

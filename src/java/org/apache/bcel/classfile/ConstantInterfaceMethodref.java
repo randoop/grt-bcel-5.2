@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.DataInputStream;
 import java.io.IOException;
 import org.apache.bcel.Constants;
@@ -31,6 +33,8 @@ public final class ConstantInterfaceMethodref extends ConstantCP {
     /**
      * Initialize from another object.
      */
+    @SideEffectFree
+    @Impure
     public ConstantInterfaceMethodref(ConstantInterfaceMethodref c) {
         super(Constants.CONSTANT_InterfaceMethodref, c.getClassIndex(), c.getNameAndTypeIndex());
     }
@@ -42,6 +46,7 @@ public final class ConstantInterfaceMethodref extends ConstantCP {
      * @param file input stream
      * @throws IOException
      */
+    @Impure
     ConstantInterfaceMethodref(DataInputStream file) throws IOException {
         super(Constants.CONSTANT_InterfaceMethodref, file);
     }
@@ -51,6 +56,8 @@ public final class ConstantInterfaceMethodref extends ConstantCP {
      * @param class_index Reference to the class containing the method
      * @param name_and_type_index and the method signature
      */
+    @SideEffectFree
+    @Impure
     public ConstantInterfaceMethodref(int class_index, int name_and_type_index) {
         super(Constants.CONSTANT_InterfaceMethodref, class_index, name_and_type_index);
     }
@@ -63,6 +70,7 @@ public final class ConstantInterfaceMethodref extends ConstantCP {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitConstantInterfaceMethodref(this);
     }

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -47,6 +50,8 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
     /**
      * Initialize from another object.
      */
+    @SideEffectFree
+    @Impure
     public CodeException(CodeException c) {
         this(c.getStartPC(), c.getEndPC(), c.getHandlerPC(), c.getCatchType());
     }
@@ -57,6 +62,7 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
      * @param file Input stream
      * @throws IOException
      */
+    @Impure
     CodeException(DataInputStream file) throws IOException {
         this(file.readUnsignedShort(), file.readUnsignedShort(), file.readUnsignedShort(), file
                 .readUnsignedShort());
@@ -73,6 +79,7 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
      * exception, otherwise it points to the exception class which is 
      * to be caught.
      */
+    @SideEffectFree
     public CodeException(int start_pc, int end_pc, int handler_pc, int catch_type) {
         this.start_pc = start_pc;
         this.end_pc = end_pc;
@@ -88,6 +95,7 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitCodeException(this);
     }
@@ -99,6 +107,7 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         file.writeShort(start_pc);
         file.writeShort(end_pc);
@@ -111,6 +120,7 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
      * @return 0, if the handler catches any exception, otherwise it points to
      * the exception class which is to be caught.
      */
+    @Pure
     public final int getCatchType() {
         return catch_type;
     }
@@ -119,6 +129,7 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
     /**
      * @return Exclusive end index of the region where the handler is active.
      */
+    @Pure
     public final int getEndPC() {
         return end_pc;
     }
@@ -127,6 +138,7 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
     /**
      * @return Starting address of exception handler, relative to the code.
      */
+    @Pure
     public final int getHandlerPC() {
         return handler_pc;
     }
@@ -135,6 +147,7 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
     /**
      * @return Inclusive start index of the region where the handler is active.
      */
+    @Pure
     public final int getStartPC() {
         return start_pc;
     }
@@ -143,6 +156,7 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
     /**
      * @param catch_type the type of exception that is caught
      */
+    @Impure
     public final void setCatchType( int catch_type ) {
         this.catch_type = catch_type;
     }
@@ -151,6 +165,7 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
     /**
      * @param end_pc end of handled block
      */
+    @Impure
     public final void setEndPC( int end_pc ) {
         this.end_pc = end_pc;
     }
@@ -159,6 +174,7 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
     /**
      * @param handler_pc where the actual code is
      */
+    @Impure
     public final void setHandlerPC( int handler_pc ) {
         this.handler_pc = handler_pc;
     }
@@ -167,6 +183,7 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
     /**
      * @param start_pc start of handled block
      */
+    @Impure
     public final void setStartPC( int start_pc ) {
         this.start_pc = start_pc;
     }
@@ -175,6 +192,7 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
     /**
      * @return String representation.
      */
+    @Pure
     public final String toString() {
         return "CodeException(start_pc = " + start_pc + ", end_pc = " + end_pc + ", handler_pc = "
                 + handler_pc + ", catch_type = " + catch_type + ")";
@@ -184,6 +202,8 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
     /**
      * @return String representation.
      */
+    @SideEffectFree
+    @Impure
     public final String toString( ConstantPool cp, boolean verbose ) {
         String str;
         if (catch_type == 0) {
@@ -196,6 +216,8 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
     }
 
 
+    @SideEffectFree
+    @Impure
     public final String toString( ConstantPool cp ) {
         return toString(cp, true);
     }
@@ -204,6 +226,7 @@ public final class CodeException implements Cloneable, Constants, Node, Serializ
     /**
      * @return deep copy of this object
      */
+    @SideEffectFree
     public CodeException copy() {
         try {
             return (CodeException) clone();

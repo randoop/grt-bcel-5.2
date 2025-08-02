@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -83,6 +86,7 @@ public class InstructionFinder {
      * @param il
      *          instruction list to search for given patterns
      */
+    @Impure
     public InstructionFinder(InstructionList il) {
         this.il = il;
         reread();
@@ -93,6 +97,7 @@ public class InstructionFinder {
      * Reread the instruction list, e.g., after you've altered the list upon a
      * match.
      */
+    @Impure
     public final void reread() {
         int size = il.getLength();
         char[] buf = new char[size]; // Create a string with length equal to il
@@ -113,6 +118,8 @@ public class InstructionFinder {
      *          instruction pattern in lower case
      * @return encoded string for a pattern such as "BranchInstruction".
      */
+    @Pure
+    @Impure
     private static final String mapName( String pattern ) {
         String result = (String) map.get(pattern);
         if (result != null) {
@@ -136,6 +143,7 @@ public class InstructionFinder {
      *          The pattern to compile
      * @return translated regular expression string
      */
+    @Impure
     private static final String compilePattern( String pattern ) {
         //Bug: 38787 - Instructions are assumed to be english, to avoid odd Locale issues
         String lower = pattern.toLowerCase(Locale.ENGLISH);
@@ -166,6 +174,7 @@ public class InstructionFinder {
     /**
      * @return the matched piece of code as an array of instruction (handles)
      */
+    @SideEffectFree
     private InstructionHandle[] getMatch( int matched_from, int match_length ) {
         InstructionHandle[] match = new InstructionHandle[match_length];
         System.arraycopy(handles, matched_from, match, 0, match_length);
@@ -208,6 +217,7 @@ public class InstructionFinder {
      * @return iterator of matches where e.nextElement() returns an array of
      *         instruction handles describing the matched area
      */
+    @Impure
     public final Iterator search( String pattern, InstructionHandle from, CodeConstraint constraint ) {
         String search = compilePattern(pattern);
         int start = -1;
@@ -246,6 +256,7 @@ public class InstructionFinder {
      * @return iterator of matches where e.nextElement() returns an array of
      *         instruction handles describing the matched area
      */
+    @Impure
     public final Iterator search( String pattern ) {
         return search(pattern, il.getStart(), null);
     }
@@ -261,6 +272,7 @@ public class InstructionFinder {
      * @return iterator of matches where e.nextElement() returns an array of
      *         instruction handles describing the matched area
      */
+    @Impure
     public final Iterator search( String pattern, InstructionHandle from ) {
         return search(pattern, from, null);
     }
@@ -276,6 +288,7 @@ public class InstructionFinder {
      *          constraints to be checked on matching code
      * @return instruction handle or `null' if the match failed
      */
+    @Impure
     public final Iterator search( String pattern, CodeConstraint constraint ) {
         return search(pattern, il.getStart(), constraint);
     }
@@ -284,6 +297,7 @@ public class InstructionFinder {
     /**
      * Convert opcode number to char.
      */
+    @Pure
     private static final char makeChar( short opcode ) {
         return (char) (opcode + OFFSET);
     }
@@ -292,6 +306,7 @@ public class InstructionFinder {
     /**
      * @return the inquired instruction list
      */
+    @Pure
     public final InstructionList getInstructionList() {
         return il;
     }
@@ -309,6 +324,7 @@ public class InstructionFinder {
          *          array of instructions matching the requested pattern
          * @return true if the matched area is really useful
          */
+        @Pure
         public boolean checkCode( InstructionHandle[] match );
     }
 
@@ -433,6 +449,7 @@ public class InstructionFinder {
     }
 
 
+    @Impure
     private static String precompile( short from, short to, short extra ) {
         StringBuffer buf = new StringBuffer("(");
         for (short i = from; i <= to; i++) {
@@ -448,11 +465,13 @@ public class InstructionFinder {
     /*
      * Internal debugging routines.
      */
+    @Impure
     private static final String pattern2string( String pattern ) {
         return pattern2string(pattern, true);
     }
 
 
+    @Impure
     private static final String pattern2string( String pattern, boolean make_string ) {
         StringBuffer buf = new StringBuffer();
         for (int i = 0; i < pattern.length(); i++) {

@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.Constants;
 
 /** 
@@ -35,6 +37,7 @@ public final class ArrayType extends ReferenceType {
      *
      * @param type array type, e.g. T_INT
      */
+    @Impure
     public ArrayType(byte type, int dimensions) {
         this(BasicType.getType(type), dimensions);
     }
@@ -45,6 +48,7 @@ public final class ArrayType extends ReferenceType {
      *
      * @param class_name complete name of class (java.lang.String, e.g.)
      */
+    @Impure
     public ArrayType(String class_name, int dimensions) {
         this(new ObjectType(class_name), dimensions);
     }
@@ -55,6 +59,7 @@ public final class ArrayType extends ReferenceType {
      *
      * @param type type of array (may be an array itself)
      */
+    @Impure
     public ArrayType(Type type, int dimensions) {
         super(Constants.T_ARRAY, "<dummy>");
         if ((dimensions < 1) || (dimensions > Constants.MAX_BYTE)) {
@@ -85,6 +90,7 @@ public final class ArrayType extends ReferenceType {
     /**
      * @return basic type of array, i.e., for int[][][] the basic type is int
      */
+    @Pure
     public Type getBasicType() {
         return basic_type;
     }
@@ -93,6 +99,7 @@ public final class ArrayType extends ReferenceType {
     /**
      * @return element type of array, i.e., for int[][][] the element type is int[][]
      */
+    @Impure
     public Type getElementType() {
         if (dimensions == 1) {
             return basic_type;
@@ -103,6 +110,7 @@ public final class ArrayType extends ReferenceType {
 
     /** @return number of dimensions of array
      */
+    @Pure
     public int getDimensions() {
         return dimensions;
     }
@@ -110,6 +118,7 @@ public final class ArrayType extends ReferenceType {
 
     /** @return a hash code value for the object.
      */
+    @Pure
     public int hashCode() {
         return basic_type.hashCode() ^ dimensions;
     }
@@ -117,6 +126,7 @@ public final class ArrayType extends ReferenceType {
 
     /** @return true if both type objects refer to the same array type.
      */
+    @Pure
     public boolean equals( Object _type ) {
         if (_type instanceof ArrayType) {
             ArrayType array = (ArrayType) _type;

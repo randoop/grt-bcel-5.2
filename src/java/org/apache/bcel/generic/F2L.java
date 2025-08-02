@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * F2L - Convert float to long
@@ -27,6 +29,8 @@ public class F2L extends ConversionInstruction {
 
     /** Convert float to long
      */
+    @SideEffectFree
+    @Impure
     public F2L() {
         super(org.apache.bcel.Constants.F2L);
     }
@@ -40,6 +44,7 @@ public class F2L extends ConversionInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

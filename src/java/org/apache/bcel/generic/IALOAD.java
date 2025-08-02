@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * IALOAD - Load int from array
@@ -28,6 +30,8 @@ public class IALOAD extends ArrayInstruction implements StackProducer {
     /** 
      * Load int from array
      */
+    @SideEffectFree
+    @Impure
     public IALOAD() {
         super(org.apache.bcel.Constants.IALOAD);
     }
@@ -41,6 +45,7 @@ public class IALOAD extends ArrayInstruction implements StackProducer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackProducer(this);
         v.visitExceptionThrower(this);

@@ -17,6 +17,9 @@
 package org.apache.bcel.verifier.structurals;
 
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import org.apache.bcel.generic.ObjectType;
 import org.apache.bcel.generic.ReferenceType;
@@ -43,6 +46,7 @@ public class OperandStack{
 	/**
 	 * Creates an empty stack with a maximum of maxStack slots.
 	 */
+	@SideEffectFree
 	public OperandStack(int maxStack){
 		this.maxStack = maxStack;
 	}
@@ -51,6 +55,7 @@ public class OperandStack{
 	 * Creates an otherwise empty stack with a maximum of maxStack slots and
 	 * the ObjectType 'obj' at the top.
 	 */
+	@Impure
 	public OperandStack(int maxStack, ObjectType obj){
 		this.maxStack = maxStack;
 		this.push(obj);
@@ -60,6 +65,7 @@ public class OperandStack{
 	 * on a new stack. However, the Type objects on the stack are
 	 * shared.
 	 */
+	@Impure
 	protected Object clone(){
 		OperandStack newstack = new OperandStack(this.maxStack);
 		newstack.stack = (ArrayList) this.stack.clone();
@@ -69,12 +75,14 @@ public class OperandStack{
 	/**
 	 * Clears the stack.
 	 */
+	@Impure
 	public void clear(){
 		stack = new ArrayList();
 	}
 
 	/** @return a hash code value for the object.
      */
+	@Pure
 	public int hashCode() { return stack.hashCode(); }
 
 	/**
@@ -82,6 +90,7 @@ public class OperandStack{
 	 * equals another, meaning equal lengths and equal
 	 * objects on the stacks.
 	 */
+	@Pure
 	public boolean equals(Object o){
 		if (!(o instanceof OperandStack)) {
             return false;
@@ -95,6 +104,7 @@ public class OperandStack{
 	 *
 	 * @see #clone()
 	 */
+	@SideEffectFree
 	public OperandStack getClone(){
 		return (OperandStack) this.clone();
 	}
@@ -102,6 +112,7 @@ public class OperandStack{
 	/**
 	 * Returns true IFF this OperandStack is empty.
    */
+	@Pure
 	public boolean isEmpty(){
 		return stack.isEmpty();
 	}
@@ -109,6 +120,7 @@ public class OperandStack{
 	/**
 	 * Returns the number of stack slots this stack can hold.
 	 */
+	@Pure
 	public int maxStack(){
 		return this.maxStack;
 	}
@@ -116,6 +128,8 @@ public class OperandStack{
 	/**
 	 * Returns the element on top of the stack. The element is not popped off the stack!
 	 */
+	@Pure
+	@Impure
 	public Type peek(){
 		return peek(0);
 	}
@@ -124,6 +138,8 @@ public class OperandStack{
    * Returns the element that's i elements below the top element; that means,
    * iff i==0 the top element is returned. The element is not popped off the stack!
    */
+	@Pure
+	@Impure
 	public Type peek(int i){
 		return (Type) stack.get(size()-i-1);
 	}
@@ -131,6 +147,7 @@ public class OperandStack{
 	/**
 	 * Returns the element on top of the stack. The element is popped off the stack.
 	 */
+	@Impure
 	public Type pop(){
 		Type e = (Type) stack.remove(size()-1);
 		return e;
@@ -139,6 +156,7 @@ public class OperandStack{
 	/**
 	 * Pops i elements off the stack. ALWAYS RETURNS "null"!!!
 	 */
+	@Impure
 	public Type pop(int i){
 		for (int j=0; j<i; j++){
 			pop();
@@ -149,6 +167,7 @@ public class OperandStack{
 	/**
 	 * Pushes a Type object onto the stack.
 	 */
+	@Impure
 	public void push(Type type){
 		if (type == null) {
             throw new AssertionViolatedException("Cannot push NULL onto OperandStack.");
@@ -165,6 +184,7 @@ public class OperandStack{
 	/**
 	 * Returns the size of this OperandStack; that means, how many Type objects there are.
 	 */
+	@Pure
 	public int size(){
 		return stack.size();
 	}
@@ -173,6 +193,8 @@ public class OperandStack{
 	 * Returns the number of stack slots used.
 	 * @see #maxStack()
 	 */	
+	@Pure
+	@Impure
 	public int slotsUsed(){
 		/*  XXX change this to a better implementation using a variable
 		    that keeps track of the actual slotsUsed()-value monitoring
@@ -188,6 +210,7 @@ public class OperandStack{
 	/**
 	 * Returns a String representation of this OperandStack instance.
 	 */
+	@Impure
 	public String toString(){
 		StringBuffer sb = new StringBuffer();
 		sb.append("Slots used: ");
@@ -209,6 +232,7 @@ public class OperandStack{
 	 * See the Java Virtual Machine Specification, Second Edition, page 146: 4.9.2
 	 * for details.
 	 */
+	@Impure
 	public void merge(OperandStack s){
 	    try {
 		if ( (slotsUsed() != s.slotsUsed()) || (size() != s.size()) ) {
@@ -252,6 +276,7 @@ public class OperandStack{
 	 * Replaces all occurences of u in this OperandStack instance
 	 * with an "initialized" ObjectType.
 	 */
+	@Impure
 	public void initializeObject(UninitializedObjectType u){
 		for (int i=0; i<stack.size(); i++){
 			if (stack.get(i) == u){

@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.Constants;
 import org.apache.bcel.ExceptionConstants;
 
@@ -33,15 +35,19 @@ public class INVOKEVIRTUAL extends InvokeInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     INVOKEVIRTUAL() {
     }
 
 
+    @Impure
     public INVOKEVIRTUAL(int index) {
         super(Constants.INVOKEVIRTUAL, index);
     }
 
 
+    @Impure
     public Class[] getExceptions() {
         Class[] cs = new Class[4 + ExceptionConstants.EXCS_FIELD_AND_METHOD_RESOLUTION.length];
         System.arraycopy(ExceptionConstants.EXCS_FIELD_AND_METHOD_RESOLUTION, 0, cs, 0,
@@ -62,6 +68,7 @@ public class INVOKEVIRTUAL extends InvokeInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitExceptionThrower(this);
         v.visitTypedInstruction(this);

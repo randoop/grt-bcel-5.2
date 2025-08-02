@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.util;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Used for BCEL comparison strategy
@@ -32,6 +33,7 @@ public interface BCELComparator {
      * @param THAT
      * @return true if and only if THIS equals THAT
      */
+    @Impure
     public boolean equals( Object THIS, Object THAT );
 
 
@@ -41,5 +43,6 @@ public interface BCELComparator {
      * @param THIS
      * @return hashcode for THIS.hashCode()
      */
+    @Impure
     public int hashCode( Object THIS );
 }

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -39,6 +42,8 @@ public final class LineNumber implements Cloneable, Node, Serializable {
     /**
      * Initialize from another object.
      */
+    @SideEffectFree
+    @Impure
     public LineNumber(LineNumber c) {
         this(c.getStartPC(), c.getLineNumber());
     }
@@ -49,6 +54,7 @@ public final class LineNumber implements Cloneable, Node, Serializable {
      * @param file Input stream
      * @throws IOException
      */
+    @Impure
     LineNumber(DataInputStream file) throws IOException {
         this(file.readUnsignedShort(), file.readUnsignedShort());
     }
@@ -58,6 +64,7 @@ public final class LineNumber implements Cloneable, Node, Serializable {
      * @param start_pc Program Counter (PC) corresponds to
      * @param line_number line number in source file
      */
+    @SideEffectFree
     public LineNumber(int start_pc, int line_number) {
         this.start_pc = start_pc;
         this.line_number = line_number;
@@ -71,6 +78,7 @@ public final class LineNumber implements Cloneable, Node, Serializable {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitLineNumber(this);
     }
@@ -82,6 +90,7 @@ public final class LineNumber implements Cloneable, Node, Serializable {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         file.writeShort(start_pc);
         file.writeShort(line_number);
@@ -91,6 +100,7 @@ public final class LineNumber implements Cloneable, Node, Serializable {
     /**
      * @return Corresponding source line
      */
+    @Pure
     public final int getLineNumber() {
         return line_number;
     }
@@ -99,6 +109,7 @@ public final class LineNumber implements Cloneable, Node, Serializable {
     /**
      * @return PC in code
      */
+    @Pure
     public final int getStartPC() {
         return start_pc;
     }
@@ -107,6 +118,7 @@ public final class LineNumber implements Cloneable, Node, Serializable {
     /**
      * @param line_number the source line number
      */
+    @Impure
     public final void setLineNumber( int line_number ) {
         this.line_number = line_number;
     }
@@ -115,6 +127,7 @@ public final class LineNumber implements Cloneable, Node, Serializable {
     /**
      * @param start_pc the pc for this line number
      */
+    @Impure
     public final void setStartPC( int start_pc ) {
         this.start_pc = start_pc;
     }
@@ -123,6 +136,7 @@ public final class LineNumber implements Cloneable, Node, Serializable {
     /**
      * @return String representation
      */
+    @Pure
     public final String toString() {
         return "LineNumber(" + start_pc + ", " + line_number + ")";
     }
@@ -131,6 +145,7 @@ public final class LineNumber implements Cloneable, Node, Serializable {
     /**
      * @return deep copy of this object
      */
+    @SideEffectFree
     public LineNumber copy() {
         try {
             return (LineNumber) clone();

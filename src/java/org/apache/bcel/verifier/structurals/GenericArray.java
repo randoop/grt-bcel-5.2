@@ -15,6 +15,7 @@
  *
  */ 
 package org.apache.bcel.verifier.structurals;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 
 /**
@@ -27,6 +28,7 @@ package org.apache.bcel.verifier.structurals;
  */ 
 public class GenericArray extends java.lang.Object implements java.lang.Cloneable, java.io.Serializable{
 	
+	@SideEffectFree
 	protected Object clone() throws CloneNotSupportedException {
 		return super.clone();
 	}

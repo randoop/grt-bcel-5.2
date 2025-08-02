@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * DSUB - Substract doubles
@@ -28,6 +30,8 @@ public class DSUB extends ArithmeticInstruction {
 
     /** Substract doubles
      */
+    @SideEffectFree
+    @Impure
     public DSUB() {
         super(org.apache.bcel.Constants.DSUB);
     }
@@ -41,6 +45,7 @@ public class DSUB extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * FALOAD - Load float from array
@@ -27,6 +29,8 @@ public class FALOAD extends ArrayInstruction implements StackProducer {
 
     /** Load float from array
      */
+    @SideEffectFree
+    @Impure
     public FALOAD() {
         super(org.apache.bcel.Constants.FALOAD);
     }
@@ -40,6 +44,7 @@ public class FALOAD extends ArrayInstruction implements StackProducer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackProducer(this);
         v.visitExceptionThrower(this);

@@ -17,6 +17,9 @@
 package org.apache.bcel.verifier.structurals;
 
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.bcel.Constants;
 import org.apache.bcel.Repository;
 import org.apache.bcel.classfile.Constant;
@@ -57,6 +60,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * The constructor. Constructs a new instance of this class.
 	 */
+	@Impure
 	public InstConstraintVisitor(){}
 
 	/**
@@ -87,6 +91,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	 *
 	 * @see #setFrame(Frame f)
 	 */
+	@Pure
+	@Impure
 	private OperandStack stack(){
 		return frame.getStack();
 	}
@@ -96,6 +102,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	 *
 	 * @see #setFrame(Frame f)
 	 */
+	@Pure
+	@Impure
 	private LocalVariables locals(){
 		return frame.getLocals();
 	}
@@ -106,6 +114,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
    * StructuralCodeConstraintException.
    * @throws org.apache.bcel.verifier.exc.StructuralCodeConstraintException always.
    */
+	@SideEffectFree
+	@Impure
 	private void constraintViolated(Instruction violator, String description){
 		String fq_classname = violator.getClass().getName();
 		throw new StructuralCodeConstraintException("Instruction "+ fq_classname.substring(fq_classname.lastIndexOf('.')+1) +" constraint violated: " + description);
@@ -120,6 +130,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	 * @see #setConstantPoolGen(ConstantPoolGen cpg)
 	 * @see #setMethodGen(MethodGen mg)
 	 */
+	@Impure
 	public void setFrame(Frame f){
 		this.frame = f;
 		//if (singleInstance.mg == null || singleInstance.cpg == null) throw new AssertionViolatedException("Forgot to set important values first.");
@@ -129,6 +140,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	 * Sets the ConstantPoolGen instance needed for constraint
 	 * checking prior to execution.
 	 */	
+	@Impure
 	public void setConstantPoolGen(ConstantPoolGen cpg){
 		this.cpg = cpg;
 	}
@@ -137,6 +149,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	 * Sets the MethodGen instance needed for constraint
 	 * checking prior to execution.
 	 */
+	@Impure
 	public void setMethodGen(MethodGen mg){
 		this.mg = mg;
 	}
@@ -145,6 +158,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	 * Assures index is of type INT.
 	 * @throws org.apache.bcel.verifier.exc.StructuralCodeConstraintException if the above constraint is not satisfied.
 	 */
+	@SideEffectFree
+	@Impure
 	private void indexOfInt(Instruction o, Type index){
 		if (! index.equals(Type.INT)) {
             constraintViolated(o, "The 'index' is not of type int but of type "+index+".");
@@ -157,6 +172,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	 * there are no uninitialized array types.
 	 * @throws org.apache.bcel.verifier.exc.StructuralCodeConstraintException if the above constraint is not satisfied.
 	 */
+	@SideEffectFree
+	@Impure
 	private void referenceTypeIsInitialized(Instruction o, ReferenceType r){
 		if (r instanceof UninitializedObjectType){
 			constraintViolated(o, "Working on an uninitialized object '"+r+"'.");
@@ -164,6 +181,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	}
 
 	/** Assures value is of type INT. */
+	@SideEffectFree
+	@Impure
 	private void valueOfInt(Instruction o, Type value){
 		if (! value.equals(Type.INT)) {
             constraintViolated(o, "The 'value' is not of type int but of type "+value+".");
@@ -175,6 +194,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	 * returns true if and only if arrayref is non-NULL.
 	 * @throws org.apache.bcel.verifier.exc.StructuralCodeConstraintException if the above constraint is violated.
  	 */
+	@SideEffectFree
+	@Impure
 	private boolean arrayrefOfArrayType(Instruction o, Type arrayref){
 		if (! ((arrayref instanceof ArrayType) || arrayref.equals(Type.NULL)) ) {
             constraintViolated(o, "The 'arrayref' does not refer to an array but is of type "+arrayref+".");
@@ -200,6 +221,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	 * @see #visitStackProducer(StackProducer o)
 	 * @see #visitStackInstruction(StackInstruction o)
 	 */
+	@Impure
 	private void _visitStackAccessor(Instruction o){
 		int consume = o.consumeStack(cpg); // Stack values are always consumed first; then produced.
 		if (consume > stack().slotsUsed()){
@@ -222,6 +244,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	 * Assures the generic preconditions of a LoadClass instance.
 	 * The referenced class is loaded and pass2-verified.
 	 */
+	@Impure
 	public void visitLoadClass(LoadClass o){
 		ObjectType t = o.getLoadClassType(cpg);
 		if (t != null){// null means "no class is loaded"
@@ -236,6 +259,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the general preconditions of a StackConsumer instance.
 	 */
+	@Impure
 	public void visitStackConsumer(StackConsumer o){
 		_visitStackAccessor((Instruction) o);
 	}
@@ -243,6 +267,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the general preconditions of a StackProducer instance.
 	 */
+	@Impure
 	public void visitStackProducer(StackProducer o){
 		_visitStackAccessor((Instruction) o);
 	}
@@ -256,6 +281,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the general preconditions of a CPInstruction instance.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitCPInstruction(CPInstruction o){
 		int idx = o.getIndex();
 		if ((idx < 0) || (idx >= cpg.getSize())){
@@ -266,6 +293,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the general preconditions of a FieldInstruction instance.
 	 */
+	 @Impure
 	 public void visitFieldInstruction(FieldInstruction o){
 	 	// visitLoadClass(o) has been called before: Every FieldOrMethod
 	 	// implements LoadClass.
@@ -290,6 +318,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the general preconditions of an InvokeInstruction instance.
 	 */
+	 @SideEffectFree
 	 public void visitInvokeInstruction(InvokeInstruction o){
 	 	// visitLoadClass(o) has been called before: Every FieldOrMethod
 	 	// implements LoadClass.
@@ -300,6 +329,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the general preconditions of a StackInstruction instance.
 	 */
+	@Impure
 	public void visitStackInstruction(StackInstruction o){
 		_visitStackAccessor(o);
 	}
@@ -308,6 +338,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	 * Assures the generic preconditions of a LocalVariableInstruction instance.
 	 * That is, the index of the local variable must be valid.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLocalVariableInstruction(LocalVariableInstruction o){
 		if (locals().maxLocals() <= (o.getType(cpg).getSize()==1? o.getIndex() : o.getIndex()+1) ){
 			constraintViolated(o, "The 'index' is not a valid index into the local variable array.");
@@ -317,6 +349,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Assures the generic preconditions of a LoadInstruction instance.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLoadInstruction(LoadInstruction o){
 		//visitLocalVariableInstruction(o) is called before, because it is more generic.
 
@@ -357,6 +391,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Assures the generic preconditions of a StoreInstruction instance.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitStoreInstruction(StoreInstruction o){
 		//visitLocalVariableInstruction(o) is called before, because it is more generic.
 
@@ -383,6 +419,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Assures the generic preconditions of a ReturnInstruction instance.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitReturnInstruction(ReturnInstruction o){
 		Type method_type = mg.getType();
 		if (method_type == Type.BOOLEAN ||
@@ -431,6 +469,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@Impure
 	public void visitAALOAD(AALOAD o){
 		Type arrayref = stack().peek(1);
 		Type index    = stack().peek(0);
@@ -447,6 +486,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@Impure
 	public void visitAASTORE(AASTORE o){
 	    try {
 		Type arrayref = stack().peek(2);
@@ -478,6 +518,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitACONST_NULL(ACONST_NULL o){
 		// Nothing needs to be done here.
 	}
@@ -485,6 +526,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitALOAD(ALOAD o){
 		//visitLoadInstruction(LoadInstruction) is called before.
 		
@@ -494,6 +536,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitANEWARRAY(ANEWARRAY o){
 		if (!stack().peek().equals(Type.INT)) {
             constraintViolated(o, "The 'count' at the stack top is not of type '"+Type.INT+"' but of type '"+stack().peek()+"'.");
@@ -505,6 +549,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitARETURN(ARETURN o){
 		if (! (stack().peek() instanceof ReferenceType) ){
 			constraintViolated(o, "The 'objectref' at the stack top is not of a ReferenceType but of type '"+stack().peek()+"'.");
@@ -523,6 +569,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitARRAYLENGTH(ARRAYLENGTH o){
 		Type arrayref = stack().peek(0);
 		arrayrefOfArrayType(o, arrayref);
@@ -531,6 +579,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitASTORE(ASTORE o){
 		if (! ( (stack().peek() instanceof ReferenceType) || (stack().peek() instanceof ReturnaddressType) ) ){
 			constraintViolated(o, "The 'objectref' is not of a ReferenceType or of ReturnaddressType but of "+stack().peek()+".");
@@ -543,6 +593,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@Impure
 	public void visitATHROW(ATHROW o){
 	    try {
 		// It's stated that 'objectref' must be of a ReferenceType --- but since Throwable is
@@ -570,6 +621,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@Impure
 	public void visitBALOAD(BALOAD o){
 		Type arrayref = stack().peek(1);
 		Type index    = stack().peek(0);
@@ -585,6 +637,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@Impure
 	public void visitBASTORE(BASTORE o){
 		Type arrayref = stack().peek(2);
 		Type index    = stack().peek(1);
@@ -603,6 +656,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitBIPUSH(BIPUSH o){
 		// Nothing to do...
 	}
@@ -610,6 +664,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitBREAKPOINT(BREAKPOINT o){
 		throw new AssertionViolatedException("In this JustIce verification pass there should not occur an illegal instruction such as BREAKPOINT.");
 	}
@@ -617,6 +673,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitCALOAD(CALOAD o){
 		Type arrayref = stack().peek(1);
 		Type index = stack().peek(0);
@@ -628,6 +686,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@Impure
 	public void visitCASTORE(CASTORE o){
 		Type arrayref = stack().peek(2);
 		Type index = stack().peek(1);
@@ -645,6 +704,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitCHECKCAST(CHECKCAST o){
 		// The objectref must be of type reference.
 		Type objectref = stack().peek(0);
@@ -655,7 +716,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 		//	referenceTypeIsInitialized(o, (ReferenceType) objectref);
 		//}
 		// The unsigned indexbyte1 and indexbyte2 are used to construct an index into the runtime constant pool of the
-		// current class (�3.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The runtime constant
+		// current class (ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ§3.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The runtime constant
 		// pool item at the index must be a symbolic reference to a class, array, or interface type.
 		Constant c = cpg.getConstant(o.getIndex());
 		if (! (c instanceof ConstantClass)){
@@ -666,6 +727,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitD2F(D2F o){
 		if (stack().peek() != Type.DOUBLE){
 			constraintViolated(o, "The value at the stack top is not of type 'double', but of type '"+stack().peek()+"'.");
@@ -675,6 +738,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitD2I(D2I o){
 		if (stack().peek() != Type.DOUBLE){
 			constraintViolated(o, "The value at the stack top is not of type 'double', but of type '"+stack().peek()+"'.");
@@ -684,6 +749,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitD2L(D2L o){
 		if (stack().peek() != Type.DOUBLE){
 			constraintViolated(o, "The value at the stack top is not of type 'double', but of type '"+stack().peek()+"'.");
@@ -693,6 +760,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDADD(DADD o){
 		if (stack().peek() != Type.DOUBLE){
 			constraintViolated(o, "The value at the stack top is not of type 'double', but of type '"+stack().peek()+"'.");
@@ -705,6 +774,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDALOAD(DALOAD o){
 		indexOfInt(o, stack().peek());
 		if (stack().peek(1) == Type.NULL){
@@ -722,6 +793,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDASTORE(DASTORE o){
 		if (stack().peek() != Type.DOUBLE){
 			constraintViolated(o, "The value at the stack top is not of type 'double', but of type '"+stack().peek()+"'.");
@@ -742,6 +815,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDCMPG(DCMPG o){
 		if (stack().peek() != Type.DOUBLE){
 			constraintViolated(o, "The value at the stack top is not of type 'double', but of type '"+stack().peek()+"'.");
@@ -754,6 +829,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDCMPL(DCMPL o){
 		if (stack().peek() != Type.DOUBLE){
 			constraintViolated(o, "The value at the stack top is not of type 'double', but of type '"+stack().peek()+"'.");
@@ -766,6 +843,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitDCONST(DCONST o){
 		// There's nothing to be done here.
 	}
@@ -773,6 +851,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDDIV(DDIV o){
 		if (stack().peek() != Type.DOUBLE){
 			constraintViolated(o, "The value at the stack top is not of type 'double', but of type '"+stack().peek()+"'.");
@@ -785,6 +865,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitDLOAD(DLOAD o){
 		//visitLoadInstruction(LoadInstruction) is called before.
 		
@@ -794,6 +875,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDMUL(DMUL o){
 		if (stack().peek() != Type.DOUBLE){
 			constraintViolated(o, "The value at the stack top is not of type 'double', but of type '"+stack().peek()+"'.");
@@ -806,6 +889,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDNEG(DNEG o){
 		if (stack().peek() != Type.DOUBLE){
 			constraintViolated(o, "The value at the stack top is not of type 'double', but of type '"+stack().peek()+"'.");
@@ -815,6 +900,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDREM(DREM o){
 		if (stack().peek() != Type.DOUBLE){
 			constraintViolated(o, "The value at the stack top is not of type 'double', but of type '"+stack().peek()+"'.");
@@ -827,6 +914,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDRETURN(DRETURN o){
 		if (stack().peek() != Type.DOUBLE){
 			constraintViolated(o, "The value at the stack top is not of type 'double', but of type '"+stack().peek()+"'.");
@@ -836,6 +925,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitDSTORE(DSTORE o){
 		//visitStoreInstruction(StoreInstruction) is called before.
 		
@@ -845,6 +935,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDSUB(DSUB o){
 		if (stack().peek() != Type.DOUBLE){
 			constraintViolated(o, "The value at the stack top is not of type 'double', but of type '"+stack().peek()+"'.");
@@ -857,6 +949,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDUP(DUP o){
 		if (stack().peek().getSize() != 1){
 			constraintViolated(o, "Won't DUP type on stack top '"+stack().peek()+"' because it must occupy exactly one slot, not '"+stack().peek().getSize()+"'.");
@@ -866,6 +960,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDUP_X1(DUP_X1 o){
 		if (stack().peek().getSize() != 1){
 			constraintViolated(o, "Type on stack top '"+stack().peek()+"' should occupy exactly one slot, not '"+stack().peek().getSize()+"'.");
@@ -878,6 +974,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDUP_X2(DUP_X2 o){
 		if (stack().peek().getSize() != 1){
 			constraintViolated(o, "Stack top type must be of size 1, but is '"+stack().peek()+"' of size '"+stack().peek().getSize()+"'.");
@@ -895,6 +993,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDUP2(DUP2 o){
 		if (stack().peek().getSize() == 2){
 			return; // Form 2, okay.
@@ -909,6 +1009,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDUP2_X1(DUP2_X1 o){
 		if (stack().peek().getSize() == 2){
 			if (stack().peek(1).getSize() != 1){
@@ -931,6 +1033,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitDUP2_X2(DUP2_X2 o){
 
 		if (stack().peek(0).getSize() == 2){
@@ -964,6 +1068,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitF2D(F2D o){
 		if (stack().peek() != Type.FLOAT){
 			constraintViolated(o, "The value at the stack top is not of type 'float', but of type '"+stack().peek()+"'.");
@@ -973,6 +1079,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitF2I(F2I o){
 		if (stack().peek() != Type.FLOAT){
 			constraintViolated(o, "The value at the stack top is not of type 'float', but of type '"+stack().peek()+"'.");
@@ -982,6 +1090,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitF2L(F2L o){
 		if (stack().peek() != Type.FLOAT){
 			constraintViolated(o, "The value at the stack top is not of type 'float', but of type '"+stack().peek()+"'.");
@@ -991,6 +1101,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitFADD(FADD o){
 		if (stack().peek() != Type.FLOAT){
 			constraintViolated(o, "The value at the stack top is not of type 'float', but of type '"+stack().peek()+"'.");
@@ -1003,6 +1115,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitFALOAD(FALOAD o){
 		indexOfInt(o, stack().peek());
 		if (stack().peek(1) == Type.NULL){
@@ -1020,6 +1134,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitFASTORE(FASTORE o){
 		if (stack().peek() != Type.FLOAT){
 			constraintViolated(o, "The value at the stack top is not of type 'float', but of type '"+stack().peek()+"'.");
@@ -1040,6 +1156,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitFCMPG(FCMPG o){
 		if (stack().peek() != Type.FLOAT){
 			constraintViolated(o, "The value at the stack top is not of type 'float', but of type '"+stack().peek()+"'.");
@@ -1052,6 +1170,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitFCMPL(FCMPL o){
 		if (stack().peek() != Type.FLOAT){
 			constraintViolated(o, "The value at the stack top is not of type 'float', but of type '"+stack().peek()+"'.");
@@ -1064,6 +1184,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitFCONST(FCONST o){
 		// nothing to do here.
 	}
@@ -1071,6 +1192,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitFDIV(FDIV o){
 		if (stack().peek() != Type.FLOAT){
 			constraintViolated(o, "The value at the stack top is not of type 'float', but of type '"+stack().peek()+"'.");
@@ -1083,6 +1206,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitFLOAD(FLOAD o){
 		//visitLoadInstruction(LoadInstruction) is called before.
 		
@@ -1092,6 +1216,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitFMUL(FMUL o){
 		if (stack().peek() != Type.FLOAT){
 			constraintViolated(o, "The value at the stack top is not of type 'float', but of type '"+stack().peek()+"'.");
@@ -1104,6 +1230,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitFNEG(FNEG o){
 		if (stack().peek() != Type.FLOAT){
 			constraintViolated(o, "The value at the stack top is not of type 'float', but of type '"+stack().peek()+"'.");
@@ -1113,6 +1241,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitFREM(FREM o){
 		if (stack().peek() != Type.FLOAT){
 			constraintViolated(o, "The value at the stack top is not of type 'float', but of type '"+stack().peek()+"'.");
@@ -1125,6 +1255,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitFRETURN(FRETURN o){
 		if (stack().peek() != Type.FLOAT){
 			constraintViolated(o, "The value at the stack top is not of type 'float', but of type '"+stack().peek()+"'.");
@@ -1134,6 +1266,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitFSTORE(FSTORE o){
 		//visitStoreInstruction(StoreInstruction) is called before.
 		
@@ -1143,6 +1276,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitFSUB(FSUB o){
 		if (stack().peek() != Type.FLOAT){
 			constraintViolated(o, "The value at the stack top is not of type 'float', but of type '"+stack().peek()+"'.");
@@ -1155,6 +1290,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@Impure
 	public void visitGETFIELD(GETFIELD o){
 	    try {
 		Type objectref = stack().peek();
@@ -1243,6 +1379,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitGETSTATIC(GETSTATIC o){
 		// Field must be static: see Pass 3a.
 	}
@@ -1250,6 +1387,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitGOTO(GOTO o){
 		// nothing to do here.
 	}
@@ -1257,6 +1395,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitGOTO_W(GOTO_W o){
 		// nothing to do here.
 	}
@@ -1264,6 +1403,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitI2B(I2B o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1273,6 +1414,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitI2C(I2C o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1282,6 +1425,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitI2D(I2D o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1291,6 +1436,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitI2F(I2F o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1300,6 +1447,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitI2L(I2L o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1309,6 +1458,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitI2S(I2S o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1318,6 +1469,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIADD(IADD o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1330,6 +1483,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIALOAD(IALOAD o){
 		indexOfInt(o, stack().peek());
 		if (stack().peek(1) == Type.NULL){
@@ -1347,6 +1502,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIAND(IAND o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1359,6 +1516,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIASTORE(IASTORE o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1379,6 +1538,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitICONST(ICONST o){
 		//nothing to do here.
 	}
@@ -1386,6 +1546,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIDIV(IDIV o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1398,6 +1560,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIF_ACMPEQ(IF_ACMPEQ o){
 		if (!(stack().peek() instanceof ReferenceType)){
 			constraintViolated(o, "The value at the stack top is not of a ReferenceType, but of type '"+stack().peek()+"'.");
@@ -1414,6 +1578,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIF_ACMPNE(IF_ACMPNE o){
 		if (!(stack().peek() instanceof ReferenceType)){
 			constraintViolated(o, "The value at the stack top is not of a ReferenceType, but of type '"+stack().peek()+"'.");
@@ -1428,6 +1594,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIF_ICMPEQ(IF_ICMPEQ o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1440,6 +1608,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIF_ICMPGE(IF_ICMPGE o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1452,6 +1622,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIF_ICMPGT(IF_ICMPGT o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1464,6 +1636,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIF_ICMPLE(IF_ICMPLE o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1476,6 +1650,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIF_ICMPLT(IF_ICMPLT o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1488,6 +1664,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIF_ICMPNE(IF_ICMPNE o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1500,6 +1678,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIFEQ(IFEQ o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1509,6 +1689,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIFGE(IFGE o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1518,6 +1700,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIFGT(IFGT o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1527,6 +1711,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIFLE(IFLE o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1536,6 +1722,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIFLT(IFLT o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1545,6 +1733,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIFNE(IFNE o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1554,6 +1744,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIFNONNULL(IFNONNULL o){
 		if (!(stack().peek() instanceof ReferenceType)){
 			constraintViolated(o, "The value at the stack top is not of a ReferenceType, but of type '"+stack().peek()+"'.");
@@ -1564,6 +1756,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIFNULL(IFNULL o){
 		if (!(stack().peek() instanceof ReferenceType)){
 			constraintViolated(o, "The value at the stack top is not of a ReferenceType, but of type '"+stack().peek()+"'.");
@@ -1574,6 +1768,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIINC(IINC o){
 		// Mhhh. In BCEL, at this time "IINC" is not a LocalVariableInstruction.
 		if (locals().maxLocals() <= (o.getType(cpg).getSize()==1? o.getIndex() : o.getIndex()+1) ){
@@ -1586,6 +1782,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitILOAD(ILOAD o){
 		// All done by visitLocalVariableInstruction(), visitLoadInstruction()
 	}
@@ -1593,6 +1790,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIMPDEP1(IMPDEP1 o){
 		throw new AssertionViolatedException("In this JustIce verification pass there should not occur an illegal instruction such as IMPDEP1.");
 	}
@@ -1600,6 +1799,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIMPDEP2(IMPDEP2 o){
 		throw new AssertionViolatedException("In this JustIce verification pass there should not occur an illegal instruction such as IMPDEP2.");
 	}
@@ -1607,6 +1808,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIMUL(IMUL o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1619,6 +1822,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitINEG(INEG o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1628,6 +1833,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitINSTANCEOF(INSTANCEOF o){
 		// The objectref must be of type reference.
 		Type objectref = stack().peek(0);
@@ -1638,7 +1845,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 		//	referenceTypeIsInitialized(o, (ReferenceType) objectref);
 		//}
 		// The unsigned indexbyte1 and indexbyte2 are used to construct an index into the runtime constant pool of the
-		// current class (�3.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The runtime constant
+		// current class (ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ§3.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The runtime constant
 		// pool item at the index must be a symbolic reference to a class, array, or interface type.
 		Constant c = cpg.getConstant(o.getIndex());
 		if (! (c instanceof ConstantClass)){
@@ -1649,6 +1856,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@Impure
 	public void visitINVOKEINTERFACE(INVOKEINTERFACE o){
 		// Method is not native, otherwise pass 3 would not happen.
 		
@@ -1739,6 +1947,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@Impure
 	public void visitINVOKESPECIAL(INVOKESPECIAL o){
 	    try {
 		// Don't init an object twice.
@@ -1831,6 +2040,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@Impure
 	public void visitINVOKESTATIC(INVOKESTATIC o){
 	    try {
 		// Method is not native, otherwise pass 3 would not happen.
@@ -1882,6 +2092,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@Impure
 	public void visitINVOKEVIRTUAL(INVOKEVIRTUAL o){
 	    try {
 		// the o.getClassType(cpg) type has passed pass 2; see visitLoadClass(o).
@@ -1959,6 +2170,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIOR(IOR o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1971,6 +2184,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIREM(IREM o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1983,6 +2198,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIRETURN(IRETURN o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -1992,6 +2209,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitISHL(ISHL o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -2004,6 +2223,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitISHR(ISHR o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -2016,6 +2237,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitISTORE(ISTORE o){
 		//visitStoreInstruction(StoreInstruction) is called before.
 		
@@ -2025,6 +2247,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitISUB(ISUB o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -2037,6 +2261,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIUSHR(IUSHR o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -2049,6 +2275,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitIXOR(IXOR o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -2061,6 +2289,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitJSR(JSR o){
 		// nothing to do here.
 	}
@@ -2068,6 +2297,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitJSR_W(JSR_W o){
 		// nothing to do here.
 	}
@@ -2075,6 +2305,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitL2D(L2D o){
 		if (stack().peek() != Type.LONG){
 			constraintViolated(o, "The value at the stack top is not of type 'long', but of type '"+stack().peek()+"'.");
@@ -2084,6 +2316,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitL2F(L2F o){
 		if (stack().peek() != Type.LONG){
 			constraintViolated(o, "The value at the stack top is not of type 'long', but of type '"+stack().peek()+"'.");
@@ -2093,6 +2327,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitL2I(L2I o){
 		if (stack().peek() != Type.LONG){
 			constraintViolated(o, "The value at the stack top is not of type 'long', but of type '"+stack().peek()+"'.");
@@ -2102,6 +2338,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLADD(LADD o){
 		if (stack().peek() != Type.LONG){
 			constraintViolated(o, "The value at the stack top is not of type 'long', but of type '"+stack().peek()+"'.");
@@ -2114,6 +2352,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLALOAD(LALOAD o){
 		indexOfInt(o, stack().peek());
 		if (stack().peek(1) == Type.NULL){
@@ -2131,6 +2371,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLAND(LAND o){
 		if (stack().peek() != Type.LONG){
 			constraintViolated(o, "The value at the stack top is not of type 'long', but of type '"+stack().peek()+"'.");
@@ -2143,6 +2385,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLASTORE(LASTORE o){
 		if (stack().peek() != Type.LONG){
 			constraintViolated(o, "The value at the stack top is not of type 'long', but of type '"+stack().peek()+"'.");
@@ -2163,6 +2407,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLCMP(LCMP o){
 		if (stack().peek() != Type.LONG){
 			constraintViolated(o, "The value at the stack top is not of type 'long', but of type '"+stack().peek()+"'.");
@@ -2175,6 +2421,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitLCONST(LCONST o){
 		// Nothing to do here.
 	}
@@ -2182,6 +2429,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLDC(LDC o){
 		// visitCPInstruction is called first.
 		
@@ -2196,6 +2445,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLDC_W(LDC_W o){
 		// visitCPInstruction is called first.
 		
@@ -2210,6 +2461,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLDC2_W(LDC2_W o){
 		// visitCPInstruction is called first.
 		
@@ -2223,6 +2476,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLDIV(LDIV o){
 		if (stack().peek() != Type.LONG){
 			constraintViolated(o, "The value at the stack top is not of type 'long', but of type '"+stack().peek()+"'.");
@@ -2235,6 +2490,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitLLOAD(LLOAD o){
 		//visitLoadInstruction(LoadInstruction) is called before.
 		
@@ -2244,6 +2500,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLMUL(LMUL o){
 		if (stack().peek() != Type.LONG){
 			constraintViolated(o, "The value at the stack top is not of type 'long', but of type '"+stack().peek()+"'.");
@@ -2256,6 +2514,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLNEG(LNEG o){
 		if (stack().peek() != Type.LONG){
 			constraintViolated(o, "The value at the stack top is not of type 'long', but of type '"+stack().peek()+"'.");
@@ -2265,6 +2525,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLOOKUPSWITCH(LOOKUPSWITCH o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -2275,6 +2537,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLOR(LOR o){
 		if (stack().peek() != Type.LONG){
 			constraintViolated(o, "The value at the stack top is not of type 'long', but of type '"+stack().peek()+"'.");
@@ -2287,6 +2551,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLREM(LREM o){
 		if (stack().peek() != Type.LONG){
 			constraintViolated(o, "The value at the stack top is not of type 'long', but of type '"+stack().peek()+"'.");
@@ -2299,6 +2565,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLRETURN(LRETURN o){
 		if (stack().peek() != Type.LONG){
 			constraintViolated(o, "The value at the stack top is not of type 'long', but of type '"+stack().peek()+"'.");
@@ -2308,6 +2576,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLSHL(LSHL o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -2320,6 +2590,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLSHR(LSHR o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -2332,6 +2604,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitLSTORE(LSTORE o){
 		//visitStoreInstruction(StoreInstruction) is called before.
 		
@@ -2341,6 +2614,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLSUB(LSUB o){
 		if (stack().peek() != Type.LONG){
 			constraintViolated(o, "The value at the stack top is not of type 'long', but of type '"+stack().peek()+"'.");
@@ -2353,6 +2628,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLUSHR(LUSHR o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -2365,6 +2642,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitLXOR(LXOR o){
 		if (stack().peek() != Type.LONG){
 			constraintViolated(o, "The value at the stack top is not of type 'long', but of type '"+stack().peek()+"'.");
@@ -2377,6 +2656,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitMONITORENTER(MONITORENTER o){
 		if (! ((stack().peek()) instanceof ReferenceType)){
 			constraintViolated(o, "The stack top should be of a ReferenceType, but is '"+stack().peek()+"'.");
@@ -2387,6 +2668,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitMONITOREXIT(MONITOREXIT o){
 		if (! ((stack().peek()) instanceof ReferenceType)){
 			constraintViolated(o, "The stack top should be of a ReferenceType, but is '"+stack().peek()+"'.");
@@ -2397,6 +2680,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitMULTIANEWARRAY(MULTIANEWARRAY o){
 		int dimensions = o.getDimensions();
 		// Dimensions argument is okay: see Pass 3a.
@@ -2412,6 +2697,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@Impure
 	public void visitNEW(NEW o){
 		//visitCPInstruction(CPInstruction) has been called before.
 		//visitLoadClass(LoadClass) has been called before.
@@ -2434,6 +2720,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitNEWARRAY(NEWARRAY o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -2443,6 +2731,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitNOP(NOP o){
 		// nothing is to be done here.
 	}
@@ -2450,6 +2739,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitPOP(POP o){
 		if (stack().peek().getSize() != 1){
 			constraintViolated(o, "Stack top size should be 1 but stack top is '"+stack().peek()+"' of size '"+stack().peek().getSize()+"'.");
@@ -2459,6 +2750,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitPOP2(POP2 o){
 		if (stack().peek().getSize() != 2){
 			constraintViolated(o, "Stack top size should be 2 but stack top is '"+stack().peek()+"' of size '"+stack().peek().getSize()+"'.");
@@ -2468,6 +2761,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@Impure
 	public void visitPUTFIELD(PUTFIELD o){
 	    try {
 
@@ -2564,6 +2858,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@Impure
 	public void visitPUTSTATIC(PUTSTATIC o){
 	    try {
 		String field_name = o.getFieldName(cpg);
@@ -2628,6 +2923,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitRET(RET o){
 		if (! (locals().get(o.getIndex()) instanceof ReturnaddressType)){
 			constraintViolated(o, "Expecting a ReturnaddressType in local variable "+o.getIndex()+".");
@@ -2642,6 +2939,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitRETURN(RETURN o){
 		if (mg.getName().equals(Constants.CONSTRUCTOR_NAME)){// If we leave an <init> method
 			if ((Frame._this != null) && (!(mg.getClassName().equals(Type.OBJECT.getClassName()))) ) {
@@ -2653,6 +2952,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitSALOAD(SALOAD o){
 		indexOfInt(o, stack().peek());
 		if (stack().peek(1) == Type.NULL){
@@ -2670,6 +2971,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitSASTORE(SASTORE o){
 		if (stack().peek() != Type.INT){
 			constraintViolated(o, "The value at the stack top is not of type 'int', but of type '"+stack().peek()+"'.");
@@ -2690,6 +2993,7 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
 	public void visitSIPUSH(SIPUSH o){
 		// nothing to do here. Generic visitXXX() methods did the trick before.
 	}
@@ -2697,6 +3001,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitSWAP(SWAP o){
 		if (stack().peek().getSize() != 1){
 			constraintViolated(o, "The value at the stack top is not of size '1', but of size '"+stack().peek().getSize()+"'.");
@@ -2709,6 +3015,8 @@ public class InstConstraintVisitor extends EmptyVisitor implements org.apache.bc
 	/**
 	 * Ensures the specific preconditions of the said instruction.
 	 */
+	@SideEffectFree
+	@Impure
 	public void visitTABLESWITCH(TABLESWITCH o){
 		indexOfInt(o, stack().peek());
 		// See Pass 3a.

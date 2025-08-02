@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * LALOAD - Load long from array
@@ -27,6 +29,8 @@ public class LALOAD extends ArrayInstruction implements StackProducer {
 
     /** Load long from array
      */
+    @SideEffectFree
+    @Impure
     public LALOAD() {
         super(org.apache.bcel.Constants.LALOAD);
     }
@@ -40,6 +44,7 @@ public class LALOAD extends ArrayInstruction implements StackProducer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackProducer(this);
         v.visitExceptionThrower(this);

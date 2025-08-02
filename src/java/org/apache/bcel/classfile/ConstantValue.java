@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -39,6 +42,8 @@ public final class ConstantValue extends Attribute {
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use clone() for a physical copy.
      */
+    @SideEffectFree
+    @Impure
     public ConstantValue(ConstantValue c) {
         this(c.getNameIndex(), c.getLength(), c.getConstantValueIndex(), c.getConstantPool());
     }
@@ -52,6 +57,7 @@ public final class ConstantValue extends Attribute {
      * @param constant_pool Array of constants
      * @throws IOException
      */
+    @Impure
     ConstantValue(int name_index, int length, DataInputStream file, ConstantPool constant_pool)
             throws IOException {
         this(name_index, length, file.readUnsignedShort(), constant_pool);
@@ -64,6 +70,8 @@ public final class ConstantValue extends Attribute {
      * @param constantvalue_index Index in constant pool
      * @param constant_pool Array of constants
      */
+    @SideEffectFree
+    @Impure
     public ConstantValue(int name_index, int length, int constantvalue_index,
             ConstantPool constant_pool) {
         super(Constants.ATTR_CONSTANT_VALUE, name_index, length, constant_pool);
@@ -78,6 +86,7 @@ public final class ConstantValue extends Attribute {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitConstantValue(this);
     }
@@ -89,6 +98,7 @@ public final class ConstantValue extends Attribute {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         super.dump(file);
         file.writeShort(constantvalue_index);
@@ -98,6 +108,7 @@ public final class ConstantValue extends Attribute {
     /**
      * @return Index in constant pool of constant value.
      */
+    @Pure
     public final int getConstantValueIndex() {
         return constantvalue_index;
     }
@@ -106,6 +117,7 @@ public final class ConstantValue extends Attribute {
     /**
      * @param constantvalue_index the index info the constant pool of this constant value
      */
+    @Impure
     public final void setConstantValueIndex( int constantvalue_index ) {
         this.constantvalue_index = constantvalue_index;
     }
@@ -114,6 +126,7 @@ public final class ConstantValue extends Attribute {
     /**
      * @return String representation of constant value.
      */
+    @Impure
     public final String toString() {
         Constant c = constant_pool.getConstant(constantvalue_index);
         String buf;
@@ -147,6 +160,7 @@ public final class ConstantValue extends Attribute {
     /**
      * @return deep copy of this attribute
      */
+    @Impure
     public Attribute copy( ConstantPool _constant_pool ) {
         ConstantValue c = (ConstantValue) clone();
         c.constant_pool = _constant_pool;

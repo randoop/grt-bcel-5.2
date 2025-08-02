@@ -17,6 +17,9 @@
 package org.apache.bcel.verifier.structurals;
 
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.bcel.Constants;
 import org.apache.bcel.classfile.Constant;
 import org.apache.bcel.classfile.ConstantDouble;
@@ -70,12 +73,15 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 	/**
 	 * Constructor. Constructs a new instance of this class.
 	 */
+	@Impure
 	public ExecutionVisitor(){}
 
 	/**
 	 * The OperandStack from the current Frame we're operating on.
 	 * @see #setFrame(Frame)
 	 */
+	@Pure
+	@Impure
 	private OperandStack stack(){
 		return frame.getStack();
 	}
@@ -84,6 +90,8 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 	 * The LocalVariables from the current Frame we're operating on.
 	 * @see #setFrame(Frame)
 	 */
+	@Pure
+	@Impure
 	private LocalVariables locals(){
 		return frame.getLocals();
 	}
@@ -91,6 +99,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 	/**
 	 * Sets the ConstantPoolGen needed for symbolic execution.
 	 */
+	@Impure
 	public void setConstantPoolGen(ConstantPoolGen cpg){
 		this.cpg = cpg;
 	}
@@ -101,6 +110,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 	 * instance, <B>SET THE ConstantPoolGen FIRST</B>.
 	 * @see #setConstantPoolGen(ConstantPoolGen)
 	 */
+	@Impure
 	public void setFrame(Frame f){
 		this.frame = f;
 	}
@@ -116,6 +126,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 	//}
 
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitAALOAD(AALOAD o){
 		stack().pop();														// pop the index int
 //System.out.print(stack().peek());
@@ -129,41 +140,49 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		}
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitAASTORE(AASTORE o){
 		stack().pop();
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitACONST_NULL(ACONST_NULL o){
 		stack().push(Type.NULL);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitALOAD(ALOAD o){
 		stack().push(locals().get(o.getIndex()));
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitANEWARRAY(ANEWARRAY o){
 		stack().pop(); //count
 		stack().push( new ArrayType(o.getType(cpg), 1) );
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitARETURN(ARETURN o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitARRAYLENGTH(ARRAYLENGTH o){
 		stack().pop();
 		stack().push(Type.INT);
 	}
 
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitASTORE(ASTORE o){
 		locals().set(o.getIndex(), stack().pop());
 		//System.err.println("TODO-DEBUG:	set LV '"+o.getIndex()+"' to '"+locals().get(o.getIndex())+"'.");
 	}
 
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitATHROW(ATHROW o){
 		Type t = stack().pop();
 		stack().clear();
@@ -175,6 +194,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 	}
 
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitBALOAD(BALOAD o){
 		stack().pop();
 		stack().pop();
@@ -182,6 +202,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 	}
 
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitBASTORE(BASTORE o){
 		stack().pop();
 		stack().pop();
@@ -189,23 +210,27 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 	}
 
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitBIPUSH(BIPUSH o){
 		stack().push(Type.INT);
 	}
 
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitCALOAD(CALOAD o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitCASTORE(CASTORE o){
 		stack().pop();
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitCHECKCAST(CHECKCAST o){
 		// It's possibly wrong to do so, but SUN's
 		// ByteCode verifier seems to do (only) this, too.
@@ -217,103 +242,122 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 	}
 
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitD2F(D2F o){
 		stack().pop();
 		stack().push(Type.FLOAT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitD2I(D2I o){
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitD2L(D2L o){
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDADD(DADD o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.DOUBLE);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDALOAD(DALOAD o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.DOUBLE);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDASTORE(DASTORE o){
 		stack().pop();
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDCMPG(DCMPG o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDCMPL(DCMPL o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDCONST(DCONST o){
 		stack().push(Type.DOUBLE);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDDIV(DDIV o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.DOUBLE);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDLOAD(DLOAD o){
 		stack().push(Type.DOUBLE);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDMUL(DMUL o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.DOUBLE);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDNEG(DNEG o){
 		stack().pop();
 		stack().push(Type.DOUBLE);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDREM(DREM o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.DOUBLE);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDRETURN(DRETURN o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDSTORE(DSTORE o){
 		locals().set(o.getIndex(), stack().pop());
 		locals().set(o.getIndex()+1, Type.UNKNOWN);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDSUB(DSUB o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.DOUBLE);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDUP(DUP o){
 		Type t = stack().pop();
 		stack().push(t);
 		stack().push(t);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDUP_X1(DUP_X1 o){
 		Type w1 = stack().pop();
 		Type w2 = stack().pop();
@@ -322,6 +366,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		stack().push(w1);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDUP_X2(DUP_X2 o){
 		Type w1 = stack().pop();
 		Type w2 = stack().pop();
@@ -339,6 +384,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		}
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDUP2(DUP2 o){
 		Type t = stack().pop();
 		if (t.getSize() == 2){
@@ -354,6 +400,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		}
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDUP2_X1(DUP2_X1 o){
 		Type t = stack().pop();
 		if (t.getSize() == 2){
@@ -373,6 +420,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		}
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitDUP2_X2(DUP2_X2 o){
 		Type t = stack().pop();
 		if (t.getSize() == 2){
@@ -410,96 +458,114 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		}
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitF2D(F2D o){
 		stack().pop();
 		stack().push(Type.DOUBLE);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitF2I(F2I o){
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitF2L(F2L o){
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitFADD(FADD o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.FLOAT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitFALOAD(FALOAD o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.FLOAT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitFASTORE(FASTORE o){
 		stack().pop();
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitFCMPG(FCMPG o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitFCMPL(FCMPL o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitFCONST(FCONST o){
 		stack().push(Type.FLOAT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitFDIV(FDIV o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.FLOAT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitFLOAD(FLOAD o){
 		stack().push(Type.FLOAT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitFMUL(FMUL o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.FLOAT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitFNEG(FNEG o){
 		stack().pop();
 		stack().push(Type.FLOAT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitFREM(FREM o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.FLOAT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitFRETURN(FRETURN o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitFSTORE(FSTORE o){
 		locals().set(o.getIndex(), stack().pop());
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitFSUB(FSUB o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.FLOAT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitGETFIELD(GETFIELD o){
 		stack().pop();
 		Type t = o.getFieldType(cpg);
@@ -512,6 +578,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		stack().push(t);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitGETSTATIC(GETSTATIC o){
 		Type t = o.getFieldType(cpg);
 		if (	t.equals(Type.BOOLEAN)	||
@@ -523,174 +590,210 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		stack().push(t);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@SideEffectFree
 	public void visitGOTO(GOTO o){
 		// no stack changes.
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@SideEffectFree
 	public void visitGOTO_W(GOTO_W o){
 		// no stack changes.
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitI2B(I2B o){
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitI2C(I2C o){
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitI2D(I2D o){
 		stack().pop();
 		stack().push(Type.DOUBLE);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitI2F(I2F o){
 		stack().pop();
 		stack().push(Type.FLOAT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitI2L(I2L o){
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitI2S(I2S o){
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIADD(IADD o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIALOAD(IALOAD o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIAND(IAND o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIASTORE(IASTORE o){
 		stack().pop();
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitICONST(ICONST o){
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIDIV(IDIV o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIF_ACMPEQ(IF_ACMPEQ o){
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIF_ACMPNE(IF_ACMPNE o){
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIF_ICMPEQ(IF_ICMPEQ o){
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIF_ICMPGE(IF_ICMPGE o){
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIF_ICMPGT(IF_ICMPGT o){
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIF_ICMPLE(IF_ICMPLE o){
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIF_ICMPLT(IF_ICMPLT o){
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIF_ICMPNE(IF_ICMPNE o){
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIFEQ(IFEQ o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIFGE(IFGE o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIFGT(IFGT o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIFLE(IFLE o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIFLT(IFLT o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIFNE(IFNE o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIFNONNULL(IFNONNULL o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIFNULL(IFNULL o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@SideEffectFree
 	public void visitIINC(IINC o){
 		// stack is not changed.
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitILOAD(ILOAD o){
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIMUL(IMUL o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitINEG(INEG o){
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitINSTANCEOF(INSTANCEOF o){
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitINVOKEINTERFACE(INVOKEINTERFACE o){
 		stack().pop();	//objectref
 		for (int i=0; i<o.getArgumentTypes(cpg).length; i++){
@@ -712,6 +815,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		}
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitINVOKESPECIAL(INVOKESPECIAL o){
 		if (o.getMethodName(cpg).equals(Constants.CONSTRUCTOR_NAME)){
 			UninitializedObjectType t = (UninitializedObjectType) stack().peek(o.getArgumentTypes(cpg).length);
@@ -741,6 +845,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		}
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitINVOKESTATIC(INVOKESTATIC o){
 		for (int i=0; i<o.getArgumentTypes(cpg).length; i++){
 			stack().pop();
@@ -761,6 +866,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		}
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitINVOKEVIRTUAL(INVOKEVIRTUAL o){
 		stack().pop(); //objectref
 		for (int i=0; i<o.getArgumentTypes(cpg).length; i++){
@@ -782,50 +888,59 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		}
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIOR(IOR o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIREM(IREM o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIRETURN(IRETURN o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitISHL(ISHL o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitISHR(ISHR o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitISTORE(ISTORE o){
 		locals().set(o.getIndex(), stack().pop());
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitISUB(ISUB o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIUSHR(IUSHR o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitIXOR(IXOR o){
 		stack().pop();
 		stack().pop();
@@ -833,66 +948,78 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 	}
 
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitJSR(JSR o){
 		stack().push(new ReturnaddressType(o.physicalSuccessor()));
 //System.err.println("TODO-----------:"+o.physicalSuccessor());
 	}
 
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitJSR_W(JSR_W o){
 		stack().push(new ReturnaddressType(o.physicalSuccessor()));
 	}
 
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitL2D(L2D o){
 		stack().pop();
 		stack().push(Type.DOUBLE);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitL2F(L2F o){
 		stack().pop();
 		stack().push(Type.FLOAT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitL2I(L2I o){
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLADD(LADD o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLALOAD(LALOAD o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLAND(LAND o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLASTORE(LASTORE o){
 		stack().pop();
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLCMP(LCMP o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLCONST(LCONST o){
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLDC(LDC o){
 		Constant c = cpg.getConstant(o.getIndex());
 		if (c instanceof ConstantInteger){
@@ -906,6 +1033,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		}
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLDC_W(LDC_W o){
 		Constant c = cpg.getConstant(o.getIndex());
 		if (c instanceof ConstantInteger){
@@ -919,6 +1047,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		}
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLDC2_W(LDC2_W o){
 		Constant c = cpg.getConstant(o.getIndex());
 		if (c instanceof ConstantLong){
@@ -929,90 +1058,107 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		}
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLDIV(LDIV o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLLOAD(LLOAD o){
 		stack().push(locals().get(o.getIndex()));
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLMUL(LMUL o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLNEG(LNEG o){
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLOOKUPSWITCH(LOOKUPSWITCH o){
 		stack().pop(); //key
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLOR(LOR o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLREM(LREM o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLRETURN(LRETURN o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLSHL(LSHL o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLSHR(LSHR o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLSTORE(LSTORE o){
 		locals().set(o.getIndex(), stack().pop());
 		locals().set(o.getIndex()+1, Type.UNKNOWN);		
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLSUB(LSUB o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLUSHR(LUSHR o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitLXOR(LXOR o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.LONG);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitMONITORENTER(MONITORENTER o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitMONITOREXIT(MONITOREXIT o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitMULTIANEWARRAY(MULTIANEWARRAY o){
 		for (int i=0; i<o.getDimensions(); i++){
 			stack().pop();
@@ -1020,22 +1166,27 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		stack().push(o.getType(cpg));
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitNEW(NEW o){
 		stack().push(new UninitializedObjectType((ObjectType) (o.getType(cpg))));
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitNEWARRAY(NEWARRAY o){
 		stack().pop();
 		stack().push(o.getType());
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@SideEffectFree
 	public void visitNOP(NOP o){
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitPOP(POP o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitPOP2(POP2 o){
 		Type t = stack().pop();
 		if (t.getSize() == 1){
@@ -1043,40 +1194,48 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		}		
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitPUTFIELD(PUTFIELD o){
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitPUTSTATIC(PUTSTATIC o){
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@SideEffectFree
 	public void visitRET(RET o){
 		// do nothing, return address
 		// is in in the local variables.
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@SideEffectFree
 	public void visitRETURN(RETURN o){
 		// do nothing.
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitSALOAD(SALOAD o){
 		stack().pop();
 		stack().pop();
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitSASTORE(SASTORE o){
 		stack().pop();
 		stack().pop();
 		stack().pop();
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitSIPUSH(SIPUSH o){
 		stack().push(Type.INT);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitSWAP(SWAP o){
 		Type t = stack().pop();
 		Type u = stack().pop();
@@ -1084,6 +1243,7 @@ public class ExecutionVisitor extends EmptyVisitor implements Visitor{
 		stack().push(u);
 	}
 	/** Symbolically executes the corresponding Java Virtual Machine instruction. */ 
+	@Impure
 	public void visitTABLESWITCH(TABLESWITCH o){
 		stack().pop();
 	}

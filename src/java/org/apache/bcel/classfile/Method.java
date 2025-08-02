@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.IOException;
 import org.apache.bcel.Constants;
@@ -34,6 +37,9 @@ public final class Method extends FieldOrMethod {
 
     private static BCELComparator _cmp = new BCELComparator() {
 
+        @Pure
+        @Deterministic
+        @Impure
         public boolean equals( Object o1, Object o2 ) {
             Method THIS = (Method) o1;
             Method THAT = (Method) o2;
@@ -42,6 +48,9 @@ public final class Method extends FieldOrMethod {
         }
 
 
+        @Pure
+        @Deterministic
+        @Impure
         public int hashCode( Object o ) {
             Method THIS = (Method) o;
             return THIS.getSignature().hashCode() ^ THIS.getName().hashCode();
@@ -61,6 +70,7 @@ public final class Method extends FieldOrMethod {
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use clone() for a physical copy.
      */
+    @Impure
     public Method(Method c) {
         super(c);
     }
@@ -72,6 +82,7 @@ public final class Method extends FieldOrMethod {
      * @throws IOException
      * @throws ClassFormatException
      */
+    @Impure
     Method(DataInputStream file, ConstantPool constant_pool) throws IOException,
             ClassFormatException {
         super(file, constant_pool);
@@ -85,6 +96,7 @@ public final class Method extends FieldOrMethod {
      * @param attributes Collection of attributes
      * @param constant_pool Array of constants
      */
+    @Impure
     public Method(int access_flags, int name_index, int signature_index, Attribute[] attributes,
             ConstantPool constant_pool) {
         super(access_flags, name_index, signature_index, attributes, constant_pool);
@@ -98,6 +110,7 @@ public final class Method extends FieldOrMethod {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitMethod(this);
     }
@@ -106,6 +119,7 @@ public final class Method extends FieldOrMethod {
     /**
      * @return Code attribute of method, if any
      */
+    @Pure
     public final Code getCode() {
         for (int i = 0; i < attributes_count; i++) {
             if (attributes[i] instanceof Code) {
@@ -120,6 +134,7 @@ public final class Method extends FieldOrMethod {
      * @return ExceptionTable attribute of method, if any, i.e., list all
      * exceptions the method may throw not exception handlers!
      */
+    @Pure
     public final ExceptionTable getExceptionTable() {
         for (int i = 0; i < attributes_count; i++) {
             if (attributes[i] instanceof ExceptionTable) {
@@ -133,6 +148,8 @@ public final class Method extends FieldOrMethod {
     /** @return LocalVariableTable of code attribute if any, i.e. the call is forwarded
      * to the Code atribute.
      */
+    @Pure
+    @Impure
     public final LocalVariableTable getLocalVariableTable() {
         Code code = getCode();
         if (code == null) {
@@ -145,6 +162,8 @@ public final class Method extends FieldOrMethod {
     /** @return LineNumberTable of code attribute if any, i.e. the call is forwarded
      * to the Code atribute.
      */
+    @Pure
+    @Impure
     public final LineNumberTable getLineNumberTable() {
         Code code = getCode();
         if (code == null) {
@@ -160,6 +179,7 @@ public final class Method extends FieldOrMethod {
      *
      * @return String representation of the method.
      */
+    @Impure
     public final String toString() {
         ConstantUtf8 c;
         String name, signature, access; // Short cuts to constant pool
@@ -193,6 +213,7 @@ public final class Method extends FieldOrMethod {
     /**
      * @return deep copy of this method
      */
+    @Impure
     public final Method copy( ConstantPool _constant_pool ) {
         return (Method) copy_(_constant_pool);
     }
@@ -201,6 +222,7 @@ public final class Method extends FieldOrMethod {
     /**
      * @return return type of method
      */
+    @Impure
     public Type getReturnType() {
         return Type.getReturnType(getSignature());
     }
@@ -209,6 +231,7 @@ public final class Method extends FieldOrMethod {
     /**
      * @return array of method argument types
      */
+    @Impure
     public Type[] getArgumentTypes() {
         return Type.getArgumentTypes(getSignature());
     }
@@ -217,6 +240,7 @@ public final class Method extends FieldOrMethod {
     /**
      * @return Comparison strategy object
      */
+    @Pure
     public static BCELComparator getComparator() {
         return _cmp;
     }
@@ -225,6 +249,7 @@ public final class Method extends FieldOrMethod {
     /**
      * @param comparator Comparison strategy object
      */
+    @Impure
     public static void setComparator( BCELComparator comparator ) {
         _cmp = comparator;
     }
@@ -237,6 +262,7 @@ public final class Method extends FieldOrMethod {
      * 
      * @see java.lang.Object#equals(java.lang.Object)
      */
+    @Impure
     public boolean equals( Object obj ) {
         return _cmp.equals(this, obj);
     }
@@ -248,6 +274,7 @@ public final class Method extends FieldOrMethod {
      * 
      * @see java.lang.Object#hashCode()
      */
+    @Impure
     public int hashCode() {
         return _cmp.hashCode(this);
     }

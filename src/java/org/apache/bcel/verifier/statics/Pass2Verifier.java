@@ -17,6 +17,9 @@
 package org.apache.bcel.verifier.statics;
 
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
@@ -100,6 +103,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	 *
 	 * @see Verifier
 	 */
+	@Impure
 	public Pass2Verifier(Verifier owner){
 		myOwner = owner;
 	}
@@ -113,6 +117,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	 * <B>Repository.lookupClass(myOwner.getClassname()).getMethods()[method_nr];</B>.
 	 * You should not add own information. Leave that to JustIce.
 	 */
+	@Impure
 	public LocalVariablesInfo getLocalVariablesInfo(int method_nr){
 		if (this.verify() != VerificationResult.VR_OK) {
             return null; // It's cached, don't worry.
@@ -145,6 +150,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	 *
 	 * @see org.apache.bcel.verifier.statics.Pass3aVerifier
 	 */
+	@Impure
 	public VerificationResult do_verify(){
 	    try {
 		VerificationResult vr1 = myOwner.doPass1();
@@ -188,6 +194,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	 *
 	 * @throws ClassConstraintException otherwise.
 	 */
+	@Impure
 	private void every_class_has_an_accessible_superclass(){
 	    try {
 		Set hs = new HashSet(); // save class names to detect circular inheritance
@@ -238,6 +245,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	 * @see #constant_pool_entries_satisfy_static_constraints()
 	 * @see #every_class_has_an_accessible_superclass()
 	 */
+	@Impure
 	private void final_methods_are_not_overridden(){
 	    try {
 		Map hashmap = new HashMap();
@@ -289,6 +297,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	 *
 	 * @throws ClassConstraintException otherwise.
 	 */
+	@Impure
 	private void constant_pool_entries_satisfy_static_constraints(){
 	    try {
 		// Most of the consistency is handled internally by BCEL; here
@@ -334,6 +343,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 		private Set field_names_and_desc = new HashSet();
 		private Set method_names_and_desc = new HashSet();
 
+		@Impure
 		private CPESSC_Visitor(JavaClass _jc){
 			jc = _jc;
 			cp = _jc.getConstantPool();
@@ -357,6 +367,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 			carrier.visit();
 		}
 
+		@Impure
 		private void checkIndex(Node referrer, int index, Class shouldbe){
 			if ((index < 0) || (index >= cplen)){
 				throw new ClassConstraintException("Invalid index '"+index+"' used by '"+tostring(referrer)+"'.");
@@ -370,6 +381,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 		///////////////////////////////////////
 		// ClassFile structure (vmspec2 4.1) //
 		///////////////////////////////////////
+		@Impure
 		public void visitJavaClass(JavaClass obj){
 			Attribute[] atts = obj.getAttributes();
 			boolean foundSourceFile = false;
@@ -420,6 +432,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 		/////////////////////////////
 		// CONSTANTS (vmspec2 4.4) //
 		/////////////////////////////
+		@Impure
 		public void visitConstantClass(ConstantClass obj){
 			if (obj.getTag() != Constants.CONSTANT_Class){
 				throw new ClassConstraintException("Wrong constant tag in '"+tostring(obj)+"'.");
@@ -427,6 +440,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 			checkIndex(obj, obj.getNameIndex(), CONST_Utf8);
 
 		}
+		@Impure
 		public void visitConstantFieldref(ConstantFieldref obj){
 			if (obj.getTag() != Constants.CONSTANT_Fieldref){
 				throw new ClassConstraintException("Wrong constant tag in '"+tostring(obj)+"'.");
@@ -434,6 +448,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 			checkIndex(obj, obj.getClassIndex(), CONST_Class);
 			checkIndex(obj, obj.getNameAndTypeIndex(), CONST_NameAndType);
 		}
+		@Impure
 		public void visitConstantMethodref(ConstantMethodref obj){
 			if (obj.getTag() != Constants.CONSTANT_Methodref){
 				throw new ClassConstraintException("Wrong constant tag in '"+tostring(obj)+"'.");
@@ -441,6 +456,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 			checkIndex(obj, obj.getClassIndex(), CONST_Class);
 			checkIndex(obj, obj.getNameAndTypeIndex(), CONST_NameAndType);
 		}
+		@Impure
 		public void visitConstantInterfaceMethodref(ConstantInterfaceMethodref obj){
 			if (obj.getTag() != Constants.CONSTANT_InterfaceMethodref){
 				throw new ClassConstraintException("Wrong constant tag in '"+tostring(obj)+"'.");
@@ -448,36 +464,42 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 			checkIndex(obj, obj.getClassIndex(), CONST_Class);
 			checkIndex(obj, obj.getNameAndTypeIndex(), CONST_NameAndType);
 		}
+		@Impure
 		public void visitConstantString(ConstantString obj){
 			if (obj.getTag() != Constants.CONSTANT_String){
 				throw new ClassConstraintException("Wrong constant tag in '"+tostring(obj)+"'.");
 			}
 			checkIndex(obj, obj.getStringIndex(), CONST_Utf8);
 		}
+		@Impure
 		public void visitConstantInteger(ConstantInteger obj){
 			if (obj.getTag() != Constants.CONSTANT_Integer){
 				throw new ClassConstraintException("Wrong constant tag in '"+tostring(obj)+"'.");
 			}
 			// no indices to check
 		}
+		@Impure
 		public void visitConstantFloat(ConstantFloat obj){
 			if (obj.getTag() != Constants.CONSTANT_Float){
 				throw new ClassConstraintException("Wrong constant tag in '"+tostring(obj)+"'.");
 			}
 			//no indices to check
 		}
+		@Impure
 		public void visitConstantLong(ConstantLong obj){
 			if (obj.getTag() != Constants.CONSTANT_Long){
 				throw new ClassConstraintException("Wrong constant tag in '"+tostring(obj)+"'.");
 			}
 			//no indices to check
 		}
+		@Impure
 		public void visitConstantDouble(ConstantDouble obj){
 			if (obj.getTag() != Constants.CONSTANT_Double){
 				throw new ClassConstraintException("Wrong constant tag in '"+tostring(obj)+"'.");
 			}
 			//no indices to check
 		}
+		@Impure
 		public void visitConstantNameAndType(ConstantNameAndType obj){
 			if (obj.getTag() != Constants.CONSTANT_NameAndType){
 				throw new ClassConstraintException("Wrong constant tag in '"+tostring(obj)+"'.");
@@ -486,6 +508,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 			//checkIndex(obj, obj.getDescriptorIndex(), CONST_Utf8); //inconsistently named in BCEL, see below.
 			checkIndex(obj, obj.getSignatureIndex(), CONST_Utf8);
 		}
+		@Impure
 		public void visitConstantUtf8(ConstantUtf8 obj){
 			if (obj.getTag() != Constants.CONSTANT_Utf8){
 				throw new ClassConstraintException("Wrong constant tag in '"+tostring(obj)+"'.");
@@ -495,6 +518,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 		//////////////////////////
 		// FIELDS (vmspec2 4.5) //
 		//////////////////////////
+		@Impure
 		public void visitField(Field obj){
 
 			if (jc.isClass()){
@@ -576,6 +600,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 		///////////////////////////
 		// METHODS (vmspec2 4.6) //
 		///////////////////////////
+		@Impure
 		public void visitMethod(Method obj){
 
 			checkIndex(obj, obj.getNameIndex(), CONST_Utf8);
@@ -748,6 +773,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 		///////////////////////////////////////////////////////
 		// ClassFile-structure-ATTRIBUTES (vmspec2 4.1, 4.7) //
 		///////////////////////////////////////////////////////
+		@Impure
 		public void visitSourceFile(SourceFile obj){//vmspec2 4.7.7
 
 			// zero or one SourceFile attr per ClassFile: see visitJavaClass()
@@ -771,6 +797,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 				addMessage("SourceFile attribute '"+tostring(obj)+"' has a funny name: remember not to confuse certain parsers working on javap's output. Also, this name ('"+sourcefilename+"') is considered an unqualified (simple) file name only.");
 			}
 		}
+		@Impure
 		public void visitDeprecated(Deprecated obj){//vmspec2 4.7.10
 			checkIndex(obj, obj.getNameIndex(), CONST_Utf8);
 
@@ -779,6 +806,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 				throw new ClassConstraintException("The Deprecated attribute '"+tostring(obj)+"' is not correctly named 'Deprecated' but '"+name+"'.");
 			}
 		}
+		@Impure
 		public void visitSynthetic(Synthetic obj){//vmspec2 4.7.6
 			checkIndex(obj, obj.getNameIndex(), CONST_Utf8);
 			String name = ((ConstantUtf8) cp.getConstant(obj.getNameIndex())).getBytes();
@@ -786,6 +814,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 				throw new ClassConstraintException("The Synthetic attribute '"+tostring(obj)+"' is not correctly named 'Synthetic' but '"+name+"'.");
 			}
 		}
+		@Impure
 		public void visitInnerClasses(InnerClasses obj){//vmspec2 4.7.5
 
 			// exactly one InnerClasses attr per ClassFile if some inner class is refernced: see visitJavaClass()
@@ -821,6 +850,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 		////////////////////////////////////////////////////////
 		// field_info-structure-ATTRIBUTES (vmspec2 4.5, 4.7) //
 		////////////////////////////////////////////////////////
+		@Impure
 		public void visitConstantValue(ConstantValue obj){//vmspec2 4.7.2
 			// Despite its name, this really is an Attribute,
 			// not a constant!
@@ -867,6 +897,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 		/////////////////////////////////////////////////////////
 		// method_info-structure-ATTRIBUTES (vmspec2 4.6, 4.7) //
 		/////////////////////////////////////////////////////////
+		@Impure
 		public void visitCode(Code obj){//vmspec2 4.7.3
 		    try {
 			// No code attribute allowed for native or abstract methods: see visitMethod(Method).
@@ -1027,6 +1058,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 
 		}// visitCode(Code) END
 
+		@Impure
 		public void visitExceptionTable(ExceptionTable obj){//vmspec2 4.7.4
 		    try {
 			// incorrectly named, it's the Exceptions attribute (vmspec2 4.7.4)
@@ -1088,6 +1120,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 		//////////////////////////////////////////////////////////////
 		// code_attribute-structure-ATTRIBUTES (vmspec2 4.7.3, 4.7) //
 		//////////////////////////////////////////////////////////////
+		@Impure
 		public void visitLineNumberTable(LineNumberTable obj){//vmspec2 4.7.8
 			checkIndex(obj, obj.getNameIndex(), CONST_Utf8);
 
@@ -1101,6 +1134,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 			// ...validity check...
 
 		}
+		@SideEffectFree
 		public void visitLocalVariableTable(LocalVariableTable obj){//vmspec2 4.7.9
 			//In JustIce,this check is partially delayed to Pass 3a.
 			//The other part can be found in the visitCode(Code) method.
@@ -1108,6 +1142,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 		////////////////////////////////////////////////////
 		// MISC-structure-ATTRIBUTES (vmspec2 4.7.1, 4.7) //
 		////////////////////////////////////////////////////
+		@Impure
 		public void visitUnknown(Unknown obj){//vmspec2 4.7.1
 			// Represents an unknown attribute.
 			checkIndex(obj, obj.getNameIndex(), CONST_Utf8);
@@ -1118,12 +1153,14 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 		//////////
 		// BCEL //
 		//////////
+		@SideEffectFree
 		public void visitLocalVariable(LocalVariable obj){
 			// This does not represent an Attribute but is only
 			// related to internal BCEL data representation.
 
 			// see visitLocalVariableTable(LocalVariableTable)
 		}
+		@SideEffectFree
 		public void visitCodeException(CodeException obj){
 			// Code constraints are checked in Pass3 (3a and 3b).
 			// This does not represent an Attribute but is only
@@ -1131,15 +1168,18 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 
 			// see visitCode(Code)
 		}
+		@SideEffectFree
 		public void visitConstantPool(ConstantPool obj){
 			// No need to. We're piggybacked by the DescendingVisitor.
 			// This does not represent an Attribute but is only
 			// related to internal BCEL data representation.
 		}
+		@SideEffectFree
 		public void visitInnerClass(InnerClass obj){
 			// This does not represent an Attribute but is only
 			// related to internal BCEL data representation.
 		}
+		@SideEffectFree
 		public void visitLineNumber(LineNumber obj){
 			// This does not represent an Attribute but is only
 			// related to internal BCEL data representation.
@@ -1162,6 +1202,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	 * @throws ClassConstraintException otherwise.
 	 * @see #constant_pool_entries_satisfy_static_constraints()
 	 */
+	@Impure
 	private void field_and_method_refs_are_valid(){
 	    try {
 		JavaClass jc = Repository.lookupClass(myOwner.getClassName());
@@ -1185,10 +1226,13 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	 */
 	private class FAMRAV_Visitor extends EmptyVisitor implements Visitor{
 		private final ConstantPool cp; // ==jc.getConstantPool() -- only here to save typing work.
+		@SideEffectFree
+		@Impure
 		private FAMRAV_Visitor(JavaClass _jc){
 			cp = _jc.getConstantPool();
 		}
 		
+		@Impure
 		public void visitConstantFieldref(ConstantFieldref obj){
 			if (obj.getTag() != Constants.CONSTANT_Fieldref){
 				throw new ClassConstraintException("ConstantFieldref '"+tostring(obj)+"' has wrong tag!");
@@ -1217,6 +1261,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 			}
 		}
 
+		@Impure
 		public void visitConstantMethodref(ConstantMethodref obj){
 			if (obj.getTag() != Constants.CONSTANT_Methodref){
 				throw new ClassConstraintException("ConstantMethodref '"+tostring(obj)+"' has wrong tag!");
@@ -1248,6 +1293,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 			}
 		}
 
+		@Impure
 		public void visitConstantInterfaceMethodref(ConstantInterfaceMethodref obj){
 			if (obj.getTag() != Constants.CONSTANT_InterfaceMethodref){
 				throw new ClassConstraintException("ConstantInterfaceMethodref '"+tostring(obj)+"' has wrong tag!");
@@ -1286,6 +1332,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	 * This method returns true if and only if the supplied String
 	 * represents a valid Java class name.
 	 */
+	@Pure
 	private static final boolean validClassName(String name){
         /*
          * TODO: implement.
@@ -1301,6 +1348,8 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	 * the instance initialization method is allowed and the special name
 	 * for the class/interface initialization method may be allowed.
 	 */
+	@Pure
+	@Impure
 	private static boolean validMethodName(String name, boolean allowStaticInit){
 		if (validJavaLangMethodName(name)) {
             return true;
@@ -1319,6 +1368,8 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	 * represents a valid method name that may be referenced by
 	 * ConstantMethodref objects.
 	 */
+	@Pure
+	@Impure
 	private static boolean validClassMethodName(String name){
 		return validMethodName(name, false);
 	}
@@ -1327,8 +1378,9 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	 * This method returns true if and only if the supplied String
 	 * represents a valid Java programming language method name stored as a simple
 	 * (non-qualified) name.
-	 * Conforming to: The Java Virtual Machine Specification, Second Edition, �2.7, �2.7.1, �2.2.
+	 * Conforming to: The Java Virtual Machine Specification, Second Edition, ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ§2.7, ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ§2.7.1, ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ§2.2.
 	 */
+	@Pure
 	private static boolean validJavaLangMethodName(String name){
 		if (!Character.isJavaIdentifierStart(name.charAt(0))) {
             return false;
@@ -1347,6 +1399,8 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	 * represents a valid Java interface method name that may be
 	 * referenced by ConstantInterfaceMethodref objects.
 	 */
+	@Pure
+	@Impure
 	private static boolean validInterfaceMethodName(String name){
 		// I guess we should assume special names forbidden here.
 		if (name.startsWith("<")) {
@@ -1359,6 +1413,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	 * This method returns true if and only if the supplied String
 	 * represents a valid Java identifier (so-called simple name).
 	 */
+	@Pure
 	private static boolean validJavaIdentifier(String name){
     if  (name.length() == 0) {
         return false; // must not be empty, reported by <francis.andre@easynet.fr>, thanks!
@@ -1381,6 +1436,8 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	 * This method returns true if and only if the supplied String
 	 * represents a valid Java field name.
 	 */
+	@Pure
+	@Impure
 	private static boolean validFieldName(String name){
 		// vmspec2 2.7, vmspec2 2.2
 		return validJavaIdentifier(name);
@@ -1411,6 +1468,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 		private ConstantPool cp;
 
 		/** Constructs an InnerClassDetector working on the JavaClass _jc. */
+		@Impure
 		public InnerClassDetector(JavaClass _jc){
 			jc = _jc;
 			cp = jc.getConstantPool();
@@ -1420,10 +1478,12 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 		 * Returns if the JavaClass this InnerClassDetector is working on
 		 * has an Inner Class reference in its constant pool.
 		 */
+		@Pure
 		public boolean innerClassReferenced(){
 			return hasInnerClass;
 		}
 		/** This method casually visits ConstantClass references. */
+		@Impure
 		public void visitConstantClass(ConstantClass obj){
 			Constant c = cp.getConstant(obj.getNameIndex());
 			if (c instanceof ConstantUtf8){ //Ignore the case where it's not a ConstantUtf8 here, we'll find out later.
@@ -1438,6 +1498,7 @@ public final class Pass2Verifier extends PassVerifier implements Constants{
 	/**
 	 * This method is here to save typing work and improve code readability.
 	 */
+	@Impure
 	private static String tostring(Node n){
 		return new StringRepresentation(n).toString();
 	}

@@ -17,6 +17,9 @@
 package org.apache.bcel.verifier.structurals;
 
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.bcel.generic.ReferenceType;
 import org.apache.bcel.generic.Type;
 import org.apache.bcel.verifier.exc.AssertionViolatedException;
@@ -36,6 +39,7 @@ public class LocalVariables{
 	/**
 	 * Creates a new LocalVariables object.
 	 */
+	@Impure
 	public LocalVariables(int maxLocals){
 		locals = new Type[maxLocals];
 		for (int i=0; i<maxLocals; i++){
@@ -48,6 +52,7 @@ public class LocalVariables{
 	 * operates on a new local variable array.
 	 * However, the Type objects in the array are shared.
 	 */
+	@Impure
 	protected Object clone(){
 		LocalVariables lvs = new LocalVariables(locals.length);
 		for (int i=0; i<locals.length; i++){
@@ -59,6 +64,7 @@ public class LocalVariables{
 	/**
 	 * Returns the type of the local variable slot i.
 	 */
+	@Pure
 	public Type get(int i){
 		return locals[i];
 	}
@@ -67,6 +73,7 @@ public class LocalVariables{
 	 * Returns a (correctly typed) clone of this object.
 	 * This is equivalent to ((LocalVariables) this.clone()).
 	 */
+	@SideEffectFree
 	public LocalVariables getClone(){
 		return (LocalVariables) this.clone();
 	}
@@ -75,6 +82,7 @@ public class LocalVariables{
 	 * Returns the number of local variable slots this
 	 * LocalVariables instance has.
 	 */
+	@Pure
 	public int maxLocals(){
 		return locals.length;
 	}
@@ -82,6 +90,7 @@ public class LocalVariables{
 	/**
 	 * Sets a new Type for the given local variable slot.
 	 */
+	@Impure
 	public void set(int i, Type type){
 		if (type == Type.BYTE || type == Type.SHORT || type == Type.BOOLEAN || type == Type.CHAR){
 			throw new AssertionViolatedException("LocalVariables do not know about '"+type+"'. Use Type.INT instead.");
@@ -91,11 +100,13 @@ public class LocalVariables{
 
 	/** @return a hash code value for the object.
      */
+	@Pure
 	public int hashCode() { return locals.length; }
 
 	/*
 	 * Fulfills the general contract of Object.equals().
 	 */
+	@Pure
 	public boolean equals(Object o){
 		if (!(o instanceof LocalVariables)) {
             return false;
@@ -117,6 +128,7 @@ public class LocalVariables{
 	 * Merges two local variables sets as described in the Java Virtual Machine Specification,
 	 * Second Edition, section 4.9.2, page 146.
 	 */
+	@Impure
 	public void merge(LocalVariables lv){
 
 		if (this.locals.length != lv.locals.length){
@@ -133,6 +145,7 @@ public class LocalVariables{
 	 *
 	 * @see #merge(LocalVariables)
 	 */
+	@Impure
 	private void merge(LocalVariables lv, int i){
 	    try {
 		
@@ -184,6 +197,7 @@ public class LocalVariables{
 	/**
 	 * Returns a String representation of this object.
 	 */
+	@Impure
 	public String toString(){
 		StringBuffer sb = new StringBuffer();
 		for (int i=0; i<locals.length; i++){
@@ -199,6 +213,7 @@ public class LocalVariables{
 	 * Replaces all occurences of u in this local variables set
 	 * with an "initialized" ObjectType.
 	 */
+	@Impure
 	public void initializeObject(UninitializedObjectType u){
 		for (int i=0; i<locals.length; i++){
 			if (locals[i] == u){

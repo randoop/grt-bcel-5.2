@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * I2S - Convert int to short
@@ -25,6 +27,8 @@ package org.apache.bcel.generic;
  */
 public class I2S extends ConversionInstruction {
 
+    @SideEffectFree
+    @Impure
     public I2S() {
         super(org.apache.bcel.Constants.I2S);
     }
@@ -38,6 +42,7 @@ public class I2S extends ConversionInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

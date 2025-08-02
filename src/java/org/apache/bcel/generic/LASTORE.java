@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * LASTORE -  Store into long array
@@ -27,6 +29,8 @@ public class LASTORE extends ArrayInstruction implements StackConsumer {
 
     /** Store long into array
      */
+    @SideEffectFree
+    @Impure
     public LASTORE() {
         super(org.apache.bcel.Constants.LASTORE);
     }
@@ -40,6 +44,7 @@ public class LASTORE extends ArrayInstruction implements StackConsumer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackConsumer(this);
         v.visitExceptionThrower(this);

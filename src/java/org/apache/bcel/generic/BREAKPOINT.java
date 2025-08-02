@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * BREAKPOINT, JVM dependent, ignored by default
@@ -24,6 +26,8 @@ package org.apache.bcel.generic;
  */
 public class BREAKPOINT extends Instruction {
 
+    @SideEffectFree
+    @Impure
     public BREAKPOINT() {
         super(org.apache.bcel.Constants.BREAKPOINT, (short) 1);
     }
@@ -37,6 +41,8 @@ public class BREAKPOINT extends Instruction {
      *
      * @param v Visitor object
      */
+    @SideEffectFree
+    @Impure
     public void accept( Visitor v ) {
         v.visitBREAKPOINT(this);
     }

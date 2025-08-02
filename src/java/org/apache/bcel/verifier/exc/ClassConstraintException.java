@@ -15,6 +15,8 @@
  *
  */ 
 package org.apache.bcel.verifier.exc;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /**
@@ -29,6 +31,8 @@ public class ClassConstraintException extends VerificationException{
 	/**
 	 * Constructs a new ClassConstraintException with null as its error message string.
 	 */
+	@SideEffectFree
+	@Impure
 	public ClassConstraintException(){
 		super();
 	}
@@ -36,6 +40,8 @@ public class ClassConstraintException extends VerificationException{
 	/**
 	 * Constructs a new ClassConstraintException with the specified error message.
 	 */
+	@SideEffectFree
+	@Impure
 	public ClassConstraintException(String message){
 		super (message);
 	}

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import org.apache.bcel.util.ByteSequence;
@@ -40,6 +43,8 @@ public abstract class BranchInstruction extends Instruction implements Instructi
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     BranchInstruction() {
     }
 
@@ -48,6 +53,7 @@ public abstract class BranchInstruction extends Instruction implements Instructi
      * @param opcode Instruction opcode
      * @param target instruction to branch to
      */
+    @Impure
     protected BranchInstruction(short opcode, InstructionHandle target) {
         super(opcode, (short) 3);
         setTarget(target);
@@ -58,6 +64,7 @@ public abstract class BranchInstruction extends Instruction implements Instructi
      * Dump instruction as byte code to stream out.
      * @param out Output stream
      */
+    @Impure
     public void dump( DataOutputStream out ) throws IOException {
         out.writeByte(opcode);
         index = getTargetOffset();
@@ -72,6 +79,7 @@ public abstract class BranchInstruction extends Instruction implements Instructi
      * @param _target branch target
      * @return the offset to  `target' relative to this instruction
      */
+    @Impure
     protected int getTargetOffset( InstructionHandle _target ) {
         if (_target == null) {
             throw new ClassGenException("Target of " + super.toString(true)
@@ -89,6 +97,7 @@ public abstract class BranchInstruction extends Instruction implements Instructi
     /**
      * @return the offset to this instruction's target
      */
+    @Impure
     protected int getTargetOffset() {
         return getTargetOffset(target);
     }
@@ -104,6 +113,7 @@ public abstract class BranchInstruction extends Instruction implements Instructi
      * @param max_offset the maximum offset that may be caused by these instructions
      * @return additional offset caused by possible change of this instruction's length
      */
+    @Impure
     protected int updatePosition( int offset, int max_offset ) {
         position += offset;
         return 0;
@@ -121,6 +131,7 @@ public abstract class BranchInstruction extends Instruction implements Instructi
      * @param verbose long/short format switch
      * @return mnemonic for instruction
      */
+    @Impure
     public String toString( boolean verbose ) {
         String s = super.toString(verbose);
         String t = "null";
@@ -152,6 +163,7 @@ public abstract class BranchInstruction extends Instruction implements Instructi
      * @param wide wide prefix?
      * @see InstructionList
      */
+    @Impure
     protected void initFromFile( ByteSequence bytes, boolean wide ) throws IOException {
         length = 3;
         index = bytes.readShort();
@@ -161,6 +173,7 @@ public abstract class BranchInstruction extends Instruction implements Instructi
     /**
      * @return target offset in byte code
      */
+    @Pure
     public final int getIndex() {
         return index;
     }
@@ -169,6 +182,7 @@ public abstract class BranchInstruction extends Instruction implements Instructi
     /**
      * @return target of branch instruction
      */
+    @Pure
     public InstructionHandle getTarget() {
         return target;
     }
@@ -178,6 +192,7 @@ public abstract class BranchInstruction extends Instruction implements Instructi
      * Set branch target
      * @param target branch target
      */
+    @Impure
     public void setTarget( InstructionHandle target ) {
         notifyTarget(this.target, target, this);
         this.target = target;
@@ -187,6 +202,7 @@ public abstract class BranchInstruction extends Instruction implements Instructi
     /**
      * Used by BranchInstruction, LocalVariableGen, CodeExceptionGen
      */
+    @Impure
     static final void notifyTarget( InstructionHandle old_ih, InstructionHandle new_ih,
             InstructionTargeter t ) {
         if (old_ih != null) {
@@ -202,6 +218,7 @@ public abstract class BranchInstruction extends Instruction implements Instructi
      * @param old_ih old target
      * @param new_ih new target
      */
+    @Impure
     public void updateTarget( InstructionHandle old_ih, InstructionHandle new_ih ) {
         if (target == old_ih) {
             setTarget(new_ih);
@@ -214,6 +231,7 @@ public abstract class BranchInstruction extends Instruction implements Instructi
     /**
      * @return true, if ih is target of this instruction
      */
+    @Pure
     public boolean containsTarget( InstructionHandle ih ) {
         return (target == ih);
     }
@@ -222,6 +240,7 @@ public abstract class BranchInstruction extends Instruction implements Instructi
     /**
      * Inform target that it's not targeted anymore.
      */
+    @Impure
     void dispose() {
         setTarget(null);
         index = -1;

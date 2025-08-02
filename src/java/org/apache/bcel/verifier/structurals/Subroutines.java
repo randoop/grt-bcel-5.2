@@ -16,6 +16,10 @@
  */ 
 package org.apache.bcel.verifier.structurals;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Deterministic;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Hashtable;
@@ -88,6 +92,7 @@ public class Subroutines{
 		/*
 		 * Refer to the Subroutine interface for documentation.
 		 */
+		@Pure
 		public boolean contains(InstructionHandle inst){
 			return instructions.contains(inst);
 		}
@@ -110,6 +115,7 @@ public class Subroutines{
 		 * stack overflow errors due to recursive subSubs() calls.
 		 * Don't use this, then.
 		 */
+		@Impure
 		public String toString(){
 			String ret = "Subroutine: Local variable is '"+localVariable+"', JSRs are '"+theJSRs+"', RET is '"+theRET+"', Instructions: '"+instructions.toString()+"'.";
 			
@@ -134,6 +140,7 @@ public class Subroutines{
 		 * Sets the leaving RET instruction. Must be invoked after all instructions are added.
 		 * Must not be invoked for top-level 'subroutine'.
 		 */
+		@Impure
 		void setLeavingRET(){
 			if (localVariable == UNSET){
 				throw new AssertionViolatedException("setLeavingRET() called for top-level 'subroutine' or forgot to set local variable first.");
@@ -163,6 +170,8 @@ public class Subroutines{
 		/*
 		 * Refer to the Subroutine interface for documentation.
 		 */
+		@SideEffectFree
+		@Impure
 		public InstructionHandle[] getEnteringJsrInstructions(){
 			if (this == TOPLEVEL) {
 				throw new AssertionViolatedException("getLeavingRET() called on top level pseudo-subroutine.");
@@ -174,6 +183,7 @@ public class Subroutines{
 		/**
 		 * Adds a new JSR or JSR_W that has this subroutine as its target.
 		 */
+		@Impure
 		public void addEnteringJsrInstruction(InstructionHandle jsrInst){
 			if ( (jsrInst == null) || (! (jsrInst.getInstruction() instanceof JsrInstruction))){
 				throw new AssertionViolatedException("Expecting JsrInstruction InstructionHandle.");
@@ -195,6 +205,8 @@ public class Subroutines{
 		/*
 		 * Refer to the Subroutine interface for documentation.
 		 */
+		@Pure
+		@Deterministic
 		public InstructionHandle getLeavingRET(){
 			if (this == TOPLEVEL) {
 				throw new AssertionViolatedException("getLeavingRET() called on top level pseudo-subroutine.");
@@ -205,6 +217,7 @@ public class Subroutines{
 		/*
 		 * Refer to the Subroutine interface for documentation.
 		 */
+		@SideEffectFree
 		public InstructionHandle[] getInstructions(){
 			InstructionHandle[] ret = new InstructionHandle[instructions.size()];
 			return (InstructionHandle[]) instructions.toArray(ret);
@@ -215,6 +228,7 @@ public class Subroutines{
 		 * All instructions must have been added before invoking setLeavingRET().
 		 * @see #setLeavingRET
 		 */
+		@Impure
 		void addInstruction(InstructionHandle ih){
 			if (theRET != null){
 				throw new AssertionViolatedException("All instructions must have been added before invoking setLeavingRET().");
@@ -223,6 +237,7 @@ public class Subroutines{
 		}
 
 		/* Satisfies Subroutine.getRecursivelyAccessedLocalsIndices(). */
+		@Impure
 		public int[] getRecursivelyAccessedLocalsIndices(){
 			Set s = new HashSet();
 			int[] lvs = getAccessedLocalsIndices();
@@ -244,6 +259,7 @@ public class Subroutines{
 		 * A recursive helper method for getRecursivelyAccessedLocalsIndices().
 		 * @see #getRecursivelyAccessedLocalsIndices()
 		 */
+		@Impure
 		private void _getRecursivelyAccessedLocalsIndicesHelper(Set s, Subroutine[] subs){
 			for (int i=0; i<subs.length; i++){
 				int[] lvs = subs[i].getAccessedLocalsIndices();
@@ -259,6 +275,7 @@ public class Subroutines{
 		/*
 		 * Satisfies Subroutine.getAccessedLocalIndices().
 		 */
+		@Impure
 		public int[] getAccessedLocalsIndices(){
 			//TODO: Implement caching.
 			Set acc = new HashSet();
@@ -302,6 +319,7 @@ public class Subroutines{
 		/*
 		 * Satisfies Subroutine.subSubs().
 		 */
+		@Impure
 		public Subroutine[] subSubs(){
 			Set h = new HashSet();
 
@@ -323,6 +341,7 @@ public class Subroutines{
 		 * This subroutine's RET operates on that same local variable
 		 * slot, of course.
 		 */
+		@Impure
 		void setLocalVariable(int i){
 			if (localVariable != UNSET){
 				throw new AssertionViolatedException("localVariable set twice.");
@@ -335,6 +354,7 @@ public class Subroutines{
 		/**
 		 * The default constructor.
 		 */
+		@SideEffectFree
 		public SubroutineImpl(){
 		}
 
@@ -365,6 +385,7 @@ public class Subroutines{
 	 * @param mg A MethodGen object representing method to
 	 * create the Subroutine objects of.
 	 */
+	@Impure
 	public Subroutines(MethodGen mg){
 	
 		InstructionHandle[] all = mg.getInstructionList().getInstructionHandles();
@@ -504,6 +525,7 @@ public class Subroutines{
 	 *
 	 * @throws StructuralCodeConstraintException if the above constraint is not satisfied.
 	 */
+	@Impure
 	private void noRecursiveCalls(Subroutine sub, Set set){
 		Subroutine[] subs = sub.subSubs();
 
@@ -530,6 +552,8 @@ public class Subroutines{
 	 *
 	 * @see #getTopLevel()
 	 */
+	@Pure
+	@Deterministic
 	public Subroutine getSubroutine(InstructionHandle leader){
 		Subroutine ret = (Subroutine) subroutines.get(leader);
 		
@@ -555,6 +579,7 @@ public class Subroutines{
 	 * @see #getSubroutine(InstructionHandle)
 	 * @see #getTopLevel()
 	 */
+	@Impure
 	public Subroutine subroutineOf(InstructionHandle any){
 		Iterator i = subroutines.values().iterator();
 		while (i.hasNext()){
@@ -578,6 +603,7 @@ System.err.println("DEBUG: Please verify '"+any+"' lies in dead code.");
 	 * @see Subroutine#getEnteringJsrInstructions()
 	 * @see Subroutine#getLeavingRET()
 	 */
+	@Pure
 	public Subroutine getTopLevel(){
 		return TOPLEVEL;
 	}
@@ -587,6 +613,7 @@ System.err.println("DEBUG: Please verify '"+any+"' lies in dead code.");
 	 * as defined here. A JsrInstruction has its physical successor as its successor
 	 * (opposed to its target) as defined here.
 	 */
+	@Impure
 	private static InstructionHandle[] getSuccessors(InstructionHandle instruction){
 		final InstructionHandle[] empty = new InstructionHandle[0];
 		final InstructionHandle[] single = new InstructionHandle[1];
@@ -645,6 +672,7 @@ System.err.println("DEBUG: Please verify '"+any+"' lies in dead code.");
 	/**
 	 * Returns a String representation of this object; merely for debugging puposes.
 	 */
+	@SideEffectFree
 	public String toString(){
 		return "---\n"+subroutines.toString()+"\n---\n";
 	}

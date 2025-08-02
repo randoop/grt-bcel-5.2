@@ -17,6 +17,9 @@
 package org.apache.bcel.verifier.statics;
 
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.bcel.Constants;
 import org.apache.bcel.Repository;
 import org.apache.bcel.classfile.Attribute;
@@ -126,6 +129,7 @@ public final class Pass3aVerifier extends PassVerifier{
 	Code code;
 
 	/** Should only be instantiated by a Verifier. */
+	@Impure
 	public Pass3aVerifier(Verifier owner, int method_no){
 		myOwner = owner;
 		this.method_no = method_no;
@@ -148,6 +152,7 @@ public final class Pass3aVerifier extends PassVerifier{
 	 *
 	 * @throws InvalidMethodException if the method to verify does not exist.
 	 */
+	@Impure
 	public VerificationResult do_verify(){
 	    try {
 		if (myOwner.doPass2().equals(VerificationResult.VR_OK)){
@@ -223,6 +228,7 @@ public final class Pass3aVerifier extends PassVerifier{
 	 * @throws ClassConstraintException if the verification fails.
 	 * @see #do_verify()
 	 */
+	@Impure
 	private void delayedPass2Checks(){
 
 		int[] instructionPositions = instructionList.getInstructionPositions();
@@ -312,6 +318,8 @@ public final class Pass3aVerifier extends PassVerifier{
 	 *
 	 * @throws StaticCodeConstraintException if the verification fails.
 	 */
+	@SideEffectFree
+	@Impure
 	private void pass3StaticInstructionChecks(){
 		
 		// Code array must not be empty:
@@ -375,6 +383,7 @@ public final class Pass3aVerifier extends PassVerifier{
 	 *
 	 * @throws StaticCodeConstraintException if the verification fails.
 	 */
+	@Impure
 	private void pass3StaticInstructionOperandsChecks(){
 	    try {
 		// When building up the InstructionList, BCEL has already done all those checks
@@ -420,6 +429,7 @@ public final class Pass3aVerifier extends PassVerifier{
 	}
 	
 	/** A small utility method returning if a given int i is in the given int[] ints. */
+	@Pure
 	private static boolean contains(int[] ints, int i){
 		for (int j=0; j<ints.length; j++){
 			if (ints[j]==i) {
@@ -430,6 +440,7 @@ public final class Pass3aVerifier extends PassVerifier{
 	}
 
 	/** Returns the method number as supplied when instantiating. */
+	@Pure
 	public int getMethodNo(){
 		return method_no;
 	}
@@ -443,6 +454,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		private ConstantPoolGen cpg;
 
 		/** The only Constructor. */
+		@Impure
 		InstOperandConstraintVisitor(ConstantPoolGen cpg){
 			this.cpg = cpg;
 		}
@@ -451,6 +463,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		 * Utility method to return the max_locals value of the method verified
 		 * by the surrounding Pass3aVerifier instance.
 		 */
+		@Impure
 		private int max_locals(){
 		   try {
 			return Repository.lookupClass(myOwner.getClassName()).getMethods()[method_no].getCode().getMaxLocals();
@@ -463,6 +476,8 @@ public final class Pass3aVerifier extends PassVerifier{
 		/**
 		 * A utility method to always raise an exeption.
 		 */
+		@SideEffectFree
+		@Impure
 		private void constraintViolated(Instruction i, String message) {
 			throw new StaticCodeInstructionOperandConstraintException("Instruction "+i+" constraint violated: "+message);
 		}
@@ -471,6 +486,8 @@ public final class Pass3aVerifier extends PassVerifier{
 		 * A utility method to raise an exception if the index is not
 		 * a valid constant pool index.
 		 */
+		@SideEffectFree
+		@Impure
 		private void indexValid(Instruction i, int idx){
 			if (idx < 0 || idx >= cpg.getSize()){
 				constraintViolated(i, "Illegal constant pool index '"+idx+"'.");
@@ -484,6 +501,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		 * Assures the generic preconditions of a LoadClass instance.
 		 * The referenced class is loaded and pass2-verified.
 		 */
+		@Impure
 		public void visitLoadClass(LoadClass o){
 			ObjectType t = o.getLoadClassType(cpg);
 			if (t != null){// null means "no class is loaded"
@@ -504,6 +522,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
 		// LDC and LDC_W (LDC_W is a subclass of LDC in BCEL's model)
+		@Impure
 		public void visitLDC(LDC o){
 			indexValid(o, o.getIndex());
 			Constant c = cpg.getConstant(o.getIndex());
@@ -521,6 +540,8 @@ public final class Pass3aVerifier extends PassVerifier{
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
 		// LDC2_W
+		@SideEffectFree
+		@Impure
 		public void visitLDC2_W(LDC2_W o){
 			indexValid(o, o.getIndex());
 			Constant c = cpg.getConstant(o.getIndex());
@@ -538,6 +559,7 @@ public final class Pass3aVerifier extends PassVerifier{
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
  		//getfield, putfield, getstatic, putstatic
+ 		@Impure
  		public void visitFieldInstruction(FieldInstruction o){
 		   try {
 			indexValid(o, o.getIndex());
@@ -608,6 +630,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}	
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitInvokeInstruction(InvokeInstruction o){
 			indexValid(o, o.getIndex());
 			if (	(o instanceof INVOKEVIRTUAL)	||
@@ -682,6 +705,8 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 		
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@SideEffectFree
+		@Impure
 		public void visitINSTANCEOF(INSTANCEOF o){
 			indexValid(o, o.getIndex());
 			Constant c = cpg.getConstant(o.getIndex());
@@ -691,6 +716,8 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@SideEffectFree
+		@Impure
 		public void visitCHECKCAST(CHECKCAST o){
 			indexValid(o, o.getIndex());
 			Constant c = cpg.getConstant(o.getIndex());
@@ -700,6 +727,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitNEW(NEW o){
 			indexValid(o, o.getIndex());
 			Constant c = cpg.getConstant(o.getIndex());
@@ -717,6 +745,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitMULTIANEWARRAY(MULTIANEWARRAY o){
 			indexValid(o, o.getIndex());
 			Constant c = cpg.getConstant(o.getIndex());
@@ -740,6 +769,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitANEWARRAY(ANEWARRAY o){
 			indexValid(o, o.getIndex());
 			Constant c = cpg.getConstant(o.getIndex());
@@ -756,6 +786,8 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@SideEffectFree
+		@Impure
 		public void visitNEWARRAY(NEWARRAY o){
 			byte t = o.getTypecode();
 			if (!	(	(t == Constants.T_BOOLEAN)	||
@@ -771,6 +803,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitILOAD(ILOAD o){
 			int idx = o.getIndex();
 			if (idx < 0){
@@ -785,6 +818,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitFLOAD(FLOAD o){
 			int idx = o.getIndex();
 			if (idx < 0){
@@ -799,6 +833,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitALOAD(ALOAD o){
 			int idx = o.getIndex();
 			if (idx < 0){
@@ -813,6 +848,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 		
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitISTORE(ISTORE o){
 			int idx = o.getIndex();
 			if (idx < 0){
@@ -827,6 +863,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 		
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitFSTORE(FSTORE o){
 			int idx = o.getIndex();
 			if (idx < 0){
@@ -841,6 +878,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitASTORE(ASTORE o){
 			int idx = o.getIndex();
 			if (idx < 0){
@@ -855,6 +893,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitIINC(IINC o){
 			int idx = o.getIndex();
 			if (idx < 0){
@@ -869,6 +908,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitRET(RET o){
 			int idx = o.getIndex();
 			if (idx < 0){
@@ -883,6 +923,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitLLOAD(LLOAD o){
 			int idx = o.getIndex();
 			if (idx < 0){
@@ -897,6 +938,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 		
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitDLOAD(DLOAD o){
 			int idx = o.getIndex();
 			if (idx < 0){
@@ -911,6 +953,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 		
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitLSTORE(LSTORE o){
 			int idx = o.getIndex();
 			if (idx < 0){
@@ -925,6 +968,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 		
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitDSTORE(DSTORE o){
 			int idx = o.getIndex();
 			if (idx < 0){
@@ -939,6 +983,8 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@SideEffectFree
+		@Impure
 		public void visitLOOKUPSWITCH(LOOKUPSWITCH o){
 			int[] matchs = o.getMatchs();
 			int max = Integer.MIN_VALUE;
@@ -956,12 +1002,14 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@SideEffectFree
 		public void visitTABLESWITCH(TABLESWITCH o){ 	
 			// "high" must be >= "low". We cannot check this, as BCEL hides
 			// it from us.
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitPUTSTATIC(PUTSTATIC o){
 		    try {
 			String field_name = o.getFieldName(cpg);
@@ -1001,6 +1049,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitGETSTATIC(GETSTATIC o){
 		    try {
 			String field_name = o.getFieldName(cpg);
@@ -1037,6 +1086,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		//}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitINVOKEINTERFACE(INVOKEINTERFACE o){
 		    try {
 			// INVOKEINTERFACE is a LoadClass; the Class where the referenced method is declared in,
@@ -1068,6 +1118,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitINVOKESPECIAL(INVOKESPECIAL o){
 		    try {
 			// INVOKESPECIAL is a LoadClass; the Class where the referenced method is declared in,
@@ -1133,6 +1184,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		}
 		
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitINVOKESTATIC(INVOKESTATIC o){
 		    try {
 			// INVOKESTATIC is a LoadClass; the Class where the referenced method is declared in,
@@ -1165,6 +1217,7 @@ public final class Pass3aVerifier extends PassVerifier{
 
 
 		/** Checks if the constraints of operands of the said instruction(s) are satisfied. */
+		@Impure
 		public void visitINVOKEVIRTUAL(INVOKEVIRTUAL o){
 		    try {
 			// INVOKEVIRTUAL is a LoadClass; the Class where the referenced method is declared in,
@@ -1204,6 +1257,7 @@ public final class Pass3aVerifier extends PassVerifier{
 		 * The equality of the elements is based on their equals(Object)
 		 * method instead of their object identity.
 		 */ 
+		@Pure
 		private boolean objarrayequals(Object[] o, Object[] p){
 			if (o.length != p.length){
 				return false;

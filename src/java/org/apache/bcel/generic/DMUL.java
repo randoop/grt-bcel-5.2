@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * DMUL - Multiply doubles
@@ -28,6 +30,8 @@ public class DMUL extends ArithmeticInstruction {
 
     /** Multiply doubles
      */
+    @SideEffectFree
+    @Impure
     public DMUL() {
         super(org.apache.bcel.Constants.DMUL);
     }
@@ -41,6 +45,7 @@ public class DMUL extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

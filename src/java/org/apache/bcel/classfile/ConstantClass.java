@@ -16,6 +16,10 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -38,6 +42,8 @@ public final class ConstantClass extends Constant implements ConstantObject {
     /**
      * Initialize from another object.
      */
+    @SideEffectFree
+    @Impure
     public ConstantClass(ConstantClass c) {
         this(c.getNameIndex());
     }
@@ -49,6 +55,7 @@ public final class ConstantClass extends Constant implements ConstantObject {
      * @param file Input stream
      * @throws IOException
      */
+    @Impure
     ConstantClass(DataInputStream file) throws IOException {
         this(file.readUnsignedShort());
     }
@@ -58,6 +65,8 @@ public final class ConstantClass extends Constant implements ConstantObject {
      * @param name_index Name index in constant pool.  Should refer to a
      * ConstantUtf8.
      */
+    @SideEffectFree
+    @Impure
     public ConstantClass(int name_index) {
         super(Constants.CONSTANT_Class);
         this.name_index = name_index;
@@ -71,6 +80,7 @@ public final class ConstantClass extends Constant implements ConstantObject {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitConstantClass(this);
     }
@@ -82,6 +92,7 @@ public final class ConstantClass extends Constant implements ConstantObject {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         file.writeByte(tag);
         file.writeShort(name_index);
@@ -91,6 +102,7 @@ public final class ConstantClass extends Constant implements ConstantObject {
     /**
      * @return Name index in constant pool of class name.
      */
+    @Pure
     public final int getNameIndex() {
         return name_index;
     }
@@ -99,6 +111,7 @@ public final class ConstantClass extends Constant implements ConstantObject {
     /**
      * @param name_index the name index in the constant pool of this Constant Class
      */
+    @Impure
     public final void setNameIndex( int name_index ) {
         this.name_index = name_index;
     }
@@ -106,6 +119,9 @@ public final class ConstantClass extends Constant implements ConstantObject {
 
     /** @return String object
      */
+    @Pure
+    @Deterministic
+    @Impure
     public Object getConstantValue( ConstantPool cp ) {
         Constant c = cp.getConstant(name_index, Constants.CONSTANT_Utf8);
         return ((ConstantUtf8) c).getBytes();
@@ -114,6 +130,9 @@ public final class ConstantClass extends Constant implements ConstantObject {
 
     /** @return dereferenced string
      */
+    @Pure
+    @Deterministic
+    @Impure
     public String getBytes( ConstantPool cp ) {
         return (String) getConstantValue(cp);
     }
@@ -122,6 +141,7 @@ public final class ConstantClass extends Constant implements ConstantObject {
     /**
      * @return String representation.
      */
+    @SideEffectFree
     public final String toString() {
         return super.toString() + "(name_index = " + name_index + ")";
     }

@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * DSTORE - Store double into local variable
@@ -29,6 +31,8 @@ public class DSTORE extends StoreInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     DSTORE() {
         super(org.apache.bcel.Constants.DSTORE, org.apache.bcel.Constants.DSTORE_0);
     }
@@ -37,6 +41,7 @@ public class DSTORE extends StoreInstruction {
     /** Store double into local variable
      * @param n index of local variable
      */
+    @Impure
     public DSTORE(int n) {
         super(org.apache.bcel.Constants.DSTORE, org.apache.bcel.Constants.DSTORE_0, n);
     }
@@ -50,6 +55,7 @@ public class DSTORE extends StoreInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         super.accept(v);
         v.visitDSTORE(this);

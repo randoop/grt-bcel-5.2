@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.classfile;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /** 
  * Thrown when the BCEL attempts to read a class file and determines
@@ -26,11 +27,13 @@ package org.apache.bcel.classfile;
  */
 public class ClassFormatException extends RuntimeException {
 
+    @SideEffectFree
     public ClassFormatException() {
         super();
     }
 
 
+    @SideEffectFree
     public ClassFormatException(String s) {
         super(s);
     }

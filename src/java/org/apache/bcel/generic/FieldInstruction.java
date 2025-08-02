@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.classfile.ConstantPool;
 
 /**
@@ -30,6 +32,8 @@ public abstract class FieldInstruction extends FieldOrMethod implements TypedIns
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     FieldInstruction() {
     }
 
@@ -37,6 +41,7 @@ public abstract class FieldInstruction extends FieldOrMethod implements TypedIns
     /**
      * @param index to constant pool
      */
+    @Impure
     protected FieldInstruction(short opcode, int index) {
         super(opcode, index);
     }
@@ -45,6 +50,7 @@ public abstract class FieldInstruction extends FieldOrMethod implements TypedIns
     /**
      * @return mnemonic for instruction with symbolic references resolved
      */
+    @Impure
     public String toString( ConstantPool cp ) {
         return org.apache.bcel.Constants.OPCODE_NAMES[opcode] + " "
                 + cp.constantToString(index, org.apache.bcel.Constants.CONSTANT_Fieldref);
@@ -53,6 +59,7 @@ public abstract class FieldInstruction extends FieldOrMethod implements TypedIns
 
     /** @return size of field (1 or 2)
      */
+    @Impure
     protected int getFieldSize( ConstantPoolGen cpg ) {
         return getType(cpg).getSize();
     }
@@ -60,6 +67,7 @@ public abstract class FieldInstruction extends FieldOrMethod implements TypedIns
 
     /** @return return type of referenced field
      */
+    @Impure
     public Type getType( ConstantPoolGen cpg ) {
         return getFieldType(cpg);
     }
@@ -67,6 +75,7 @@ public abstract class FieldInstruction extends FieldOrMethod implements TypedIns
 
     /** @return type of field
      */
+    @Impure
     public Type getFieldType( ConstantPoolGen cpg ) {
         return Type.getType(getSignature(cpg));
     }
@@ -74,6 +83,7 @@ public abstract class FieldInstruction extends FieldOrMethod implements TypedIns
 
     /** @return name of referenced field.
      */
+    @Impure
     public String getFieldName( ConstantPoolGen cpg ) {
         return getName(cpg);
     }

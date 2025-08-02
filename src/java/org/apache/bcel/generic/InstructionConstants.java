@@ -16,6 +16,7 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.Constants;
 
 /** 
@@ -173,6 +174,7 @@ public interface InstructionConstants {
 
     static class Clinit {
 
+        @Impure
         Clinit() {
             INSTRUCTIONS[Constants.NOP] = NOP;
             INSTRUCTIONS[Constants.ACONST_NULL] = ACONST_NULL;

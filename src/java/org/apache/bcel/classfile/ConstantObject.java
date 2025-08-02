@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.classfile;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * This interface denotes those constants that have a "natural" value,
@@ -28,5 +29,6 @@ public interface ConstantObject {
 
     /** @return object representing the constant, e.g., Long for ConstantLong
      */
+    @Impure
     public abstract Object getConstantValue( ConstantPool cp );
 }

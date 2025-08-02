@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * LADD - Add longs
@@ -26,6 +28,8 @@ package org.apache.bcel.generic;
  */
 public class LADD extends ArithmeticInstruction {
 
+    @SideEffectFree
+    @Impure
     public LADD() {
         super(org.apache.bcel.Constants.LADD);
     }
@@ -39,6 +43,7 @@ public class LADD extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

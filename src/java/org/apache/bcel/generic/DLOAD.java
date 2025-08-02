@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * DLOAD - Load double from local variable
@@ -29,6 +31,8 @@ public class DLOAD extends LoadInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     DLOAD() {
         super(org.apache.bcel.Constants.DLOAD, org.apache.bcel.Constants.DLOAD_0);
     }
@@ -37,6 +41,7 @@ public class DLOAD extends LoadInstruction {
     /** Load double from local variable
      * @param n index of local variable
      */
+    @Impure
     public DLOAD(int n) {
         super(org.apache.bcel.Constants.DLOAD, org.apache.bcel.Constants.DLOAD_0, n);
     }
@@ -50,6 +55,7 @@ public class DLOAD extends LoadInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         super.accept(v);
         v.visitDLOAD(this);

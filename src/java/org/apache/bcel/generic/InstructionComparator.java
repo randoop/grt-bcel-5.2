@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Equality of instructions isn't clearly to be defined. You might
@@ -33,6 +34,7 @@ public interface InstructionComparator {
 
     public static final InstructionComparator DEFAULT = new InstructionComparator() {
 
+        @Impure
         public boolean equals( Instruction i1, Instruction i2 ) {
             if (i1.opcode == i2.opcode) {
                 if (i1 instanceof Select) {
@@ -65,5 +67,6 @@ public interface InstructionComparator {
     };
 
 
+    @Impure
     public boolean equals( Instruction i1, Instruction i2 );
 }

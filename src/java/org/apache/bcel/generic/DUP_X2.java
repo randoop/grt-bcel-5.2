@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * DUP_X2 - Duplicate top operand stack word and put three down
@@ -25,6 +27,8 @@ package org.apache.bcel.generic;
  */
 public class DUP_X2 extends StackInstruction {
 
+    @SideEffectFree
+    @Impure
     public DUP_X2() {
         super(org.apache.bcel.Constants.DUP_X2);
     }
@@ -38,6 +42,7 @@ public class DUP_X2 extends StackInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackInstruction(this);
         v.visitDUP_X2(this);

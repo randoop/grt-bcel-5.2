@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * Imnplement this interface if you're interested in changes to a FieldGen object
@@ -25,5 +26,6 @@ package org.apache.bcel.generic;
  */
 public interface FieldObserver {
 
+    @SideEffectFree
     public void notify( FieldGen field );
 }

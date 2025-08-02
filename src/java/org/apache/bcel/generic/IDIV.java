@@ -15,6 +15,9 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * IDIV - Divide ints
@@ -27,6 +30,8 @@ public class IDIV extends ArithmeticInstruction implements ExceptionThrower {
 
     /** Divide ints
      */
+    @SideEffectFree
+    @Impure
     public IDIV() {
         super(org.apache.bcel.Constants.IDIV);
     }
@@ -34,6 +39,7 @@ public class IDIV extends ArithmeticInstruction implements ExceptionThrower {
 
     /** @return exceptions this instruction may cause
      */
+    @Pure
     public Class[] getExceptions() {
         return new Class[] {
             org.apache.bcel.ExceptionConstants.ARITHMETIC_EXCEPTION
@@ -49,6 +55,7 @@ public class IDIV extends ArithmeticInstruction implements ExceptionThrower {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitExceptionThrower(this);
         v.visitTypedInstruction(this);

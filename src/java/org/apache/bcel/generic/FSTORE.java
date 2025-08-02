@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * FSTORE - Store float into local variable
@@ -29,6 +31,8 @@ public class FSTORE extends StoreInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     FSTORE() {
         super(org.apache.bcel.Constants.FSTORE, org.apache.bcel.Constants.FSTORE_0);
     }
@@ -37,6 +41,7 @@ public class FSTORE extends StoreInstruction {
     /** Store float into local variable
      * @param n index of local variable
      */
+    @Impure
     public FSTORE(int n) {
         super(org.apache.bcel.Constants.FSTORE, org.apache.bcel.Constants.FSTORE_0, n);
     }
@@ -50,6 +55,7 @@ public class FSTORE extends StoreInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         super.accept(v);
         v.visitFSTORE(this);

@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * FREM - Remainder of floats
@@ -27,6 +29,8 @@ public class FREM extends ArithmeticInstruction {
 
     /** Remainder of floats
      */
+    @SideEffectFree
+    @Impure
     public FREM() {
         super(org.apache.bcel.Constants.FREM);
     }
@@ -40,6 +44,7 @@ public class FREM extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * IASTORE -  Store into int array
@@ -28,6 +30,8 @@ public class IASTORE extends ArrayInstruction implements StackConsumer {
     /** 
      * Store into int array
      */
+    @SideEffectFree
+    @Impure
     public IASTORE() {
         super(org.apache.bcel.Constants.IASTORE);
     }
@@ -41,6 +45,7 @@ public class IASTORE extends ArrayInstruction implements StackConsumer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackConsumer(this);
         v.visitExceptionThrower(this);

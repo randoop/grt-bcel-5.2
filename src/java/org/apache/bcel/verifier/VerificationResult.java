@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.verifier;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * A VerificationResult is what a PassVerifier returns
@@ -58,6 +60,7 @@ public class VerificationResult {
 
 
     /** The usual constructor. */
+    @SideEffectFree
     public VerificationResult(int status, String message) {
         numeric = status;
         detailMessage = message;
@@ -65,12 +68,14 @@ public class VerificationResult {
 
 
     /** Returns one one the VERIFIED_OK, VERIFIED_NOTYET, VERIFIED_REJECTED constants. */
+    @Pure
     public int getStatus() {
         return numeric;
     }
 
 
     /** Returns a detailed message. */
+    @Pure
     public String getMessage() {
         return detailMessage;
     }
@@ -78,6 +83,7 @@ public class VerificationResult {
 
     /** @return a hash code value for the object.
      */
+    @Pure
     public int hashCode() {
         return numeric ^ detailMessage.hashCode();
     }
@@ -86,6 +92,7 @@ public class VerificationResult {
     /**
      * Returns if two VerificationResult instances are equal.
      */
+    @Pure
     public boolean equals( Object o ) {
         if (!(o instanceof VerificationResult)) {
             return false;
@@ -98,6 +105,7 @@ public class VerificationResult {
     /**
      * Returns a String representation of the VerificationResult.
      */
+    @Pure
     public String toString() {
         String ret = "";
         if (numeric == VERIFIED_NOTYET) {

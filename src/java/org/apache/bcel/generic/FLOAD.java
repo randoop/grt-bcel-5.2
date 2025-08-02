@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * FLOAD - Load float from local variable
@@ -29,6 +31,8 @@ public class FLOAD extends LoadInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     FLOAD() {
         super(org.apache.bcel.Constants.FLOAD, org.apache.bcel.Constants.FLOAD_0);
     }
@@ -37,6 +41,7 @@ public class FLOAD extends LoadInstruction {
     /** Load float from local variable
      * @param n index of local variable
      */
+    @Impure
     public FLOAD(int n) {
         super(org.apache.bcel.Constants.FLOAD, org.apache.bcel.Constants.FLOAD_0, n);
     }
@@ -50,6 +55,7 @@ public class FLOAD extends LoadInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         super.accept(v);
         v.visitFLOAD(this);

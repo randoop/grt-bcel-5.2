@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.bcel.Constants;
 
 /**
@@ -30,6 +33,7 @@ public abstract class AccessFlags implements java.io.Serializable {
     protected int access_flags;
 
 
+    @SideEffectFree
     public AccessFlags() {
     }
 
@@ -37,6 +41,7 @@ public abstract class AccessFlags implements java.io.Serializable {
     /**
      * @param a inital access flags
      */
+    @SideEffectFree
     public AccessFlags(int a) {
         access_flags = a;
     }
@@ -45,6 +50,7 @@ public abstract class AccessFlags implements java.io.Serializable {
     /** 
      * @return Access flags of the object aka. "modifiers".
      */
+    @Pure
     public final int getAccessFlags() {
         return access_flags;
     }
@@ -53,6 +59,7 @@ public abstract class AccessFlags implements java.io.Serializable {
     /** 
      * @return Access flags of the object aka. "modifiers".
      */
+    @Pure
     public final int getModifiers() {
         return access_flags;
     }
@@ -61,6 +68,7 @@ public abstract class AccessFlags implements java.io.Serializable {
     /** Set access flags aka "modifiers".
      * @param access_flags Access flags of the object. 
      */
+    @Impure
     public final void setAccessFlags( int access_flags ) {
         this.access_flags = access_flags;
     }
@@ -69,11 +77,13 @@ public abstract class AccessFlags implements java.io.Serializable {
     /** Set access flags aka "modifiers".
      * @param access_flags Access flags of the object. 
      */
+    @Impure
     public final void setModifiers( int access_flags ) {
         setAccessFlags(access_flags);
     }
 
 
+    @Impure
     private final void setFlag( int flag, boolean set ) {
         if ((access_flags & flag) != 0) { // Flag is set already
             if (!set) {
@@ -87,151 +97,181 @@ public abstract class AccessFlags implements java.io.Serializable {
     }
 
 
+    @Impure
     public final void isPublic( boolean flag ) {
         setFlag(Constants.ACC_PUBLIC, flag);
     }
 
 
+    @Pure
     public final boolean isPublic() {
         return (access_flags & Constants.ACC_PUBLIC) != 0;
     }
 
 
+    @Impure
     public final void isPrivate( boolean flag ) {
         setFlag(Constants.ACC_PRIVATE, flag);
     }
 
 
+    @Pure
     public final boolean isPrivate() {
         return (access_flags & Constants.ACC_PRIVATE) != 0;
     }
 
 
+    @Impure
     public final void isProtected( boolean flag ) {
         setFlag(Constants.ACC_PROTECTED, flag);
     }
 
 
+    @Pure
     public final boolean isProtected() {
         return (access_flags & Constants.ACC_PROTECTED) != 0;
     }
 
 
+    @Impure
     public final void isStatic( boolean flag ) {
         setFlag(Constants.ACC_STATIC, flag);
     }
 
 
+    @Pure
     public final boolean isStatic() {
         return (access_flags & Constants.ACC_STATIC) != 0;
     }
 
 
+    @Impure
     public final void isFinal( boolean flag ) {
         setFlag(Constants.ACC_FINAL, flag);
     }
 
 
+    @Pure
     public final boolean isFinal() {
         return (access_flags & Constants.ACC_FINAL) != 0;
     }
 
 
+    @Impure
     public final void isSynchronized( boolean flag ) {
         setFlag(Constants.ACC_SYNCHRONIZED, flag);
     }
 
 
+    @Pure
     public final boolean isSynchronized() {
         return (access_flags & Constants.ACC_SYNCHRONIZED) != 0;
     }
 
 
+    @Impure
     public final void isVolatile( boolean flag ) {
         setFlag(Constants.ACC_VOLATILE, flag);
     }
 
 
+    @Pure
     public final boolean isVolatile() {
         return (access_flags & Constants.ACC_VOLATILE) != 0;
     }
 
 
+    @Impure
     public final void isTransient( boolean flag ) {
         setFlag(Constants.ACC_TRANSIENT, flag);
     }
 
 
+    @Pure
     public final boolean isTransient() {
         return (access_flags & Constants.ACC_TRANSIENT) != 0;
     }
 
 
+    @Impure
     public final void isNative( boolean flag ) {
         setFlag(Constants.ACC_NATIVE, flag);
     }
 
 
+    @Pure
     public final boolean isNative() {
         return (access_flags & Constants.ACC_NATIVE) != 0;
     }
 
 
+    @Impure
     public final void isInterface( boolean flag ) {
         setFlag(Constants.ACC_INTERFACE, flag);
     }
 
 
+    @Pure
     public final boolean isInterface() {
         return (access_flags & Constants.ACC_INTERFACE) != 0;
     }
 
 
+    @Impure
     public final void isAbstract( boolean flag ) {
         setFlag(Constants.ACC_ABSTRACT, flag);
     }
 
 
+    @Pure
     public final boolean isAbstract() {
         return (access_flags & Constants.ACC_ABSTRACT) != 0;
     }
 
 
+    @Impure
     public final void isStrictfp( boolean flag ) {
         setFlag(Constants.ACC_STRICT, flag);
     }
 
 
+    @Pure
     public final boolean isStrictfp() {
         return (access_flags & Constants.ACC_STRICT) != 0;
     }
 
 
+    @Impure
     public final void isSynthetic( boolean flag ) {
         setFlag(Constants.ACC_SYNTHETIC, flag);
     }
 
 
+    @Pure
     public final boolean isSynthetic() {
         return (access_flags & Constants.ACC_SYNTHETIC) != 0;
     }
 
 
+    @Impure
     public final void isAnnotation( boolean flag ) {
         setFlag(Constants.ACC_ANNOTATION, flag);
     }
 
 
+    @Pure
     public final boolean isAnnotation() {
         return (access_flags & Constants.ACC_ANNOTATION) != 0;
     }
 
 
+    @Impure
     public final void isEnum( boolean flag ) {
         setFlag(Constants.ACC_ENUM, flag);
     }
 
 
+    @Pure
     public final boolean isEnum() {
         return (access_flags & Constants.ACC_ENUM) != 0;
     }

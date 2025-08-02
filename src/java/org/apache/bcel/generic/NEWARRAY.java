@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import org.apache.bcel.util.ByteSequence;
@@ -38,16 +41,22 @@ public class NEWARRAY extends Instruction implements AllocationInstruction, Exce
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     NEWARRAY() {
     }
 
 
+    @SideEffectFree
+    @Impure
     public NEWARRAY(byte type) {
         super(org.apache.bcel.Constants.NEWARRAY, (short) 2);
         this.type = type;
     }
 
 
+    @SideEffectFree
+    @Impure
     public NEWARRAY(BasicType type) {
         this(type.getType());
     }
@@ -57,6 +66,7 @@ public class NEWARRAY extends Instruction implements AllocationInstruction, Exce
      * Dump instruction as byte code to stream out.
      * @param out Output stream
      */
+    @Impure
     public void dump( DataOutputStream out ) throws IOException {
         out.writeByte(opcode);
         out.writeByte(type);
@@ -66,6 +76,7 @@ public class NEWARRAY extends Instruction implements AllocationInstruction, Exce
     /**
      * @return numeric code for basic element type
      */
+    @Pure
     public final byte getTypecode() {
         return type;
     }
@@ -74,6 +85,7 @@ public class NEWARRAY extends Instruction implements AllocationInstruction, Exce
     /**
      * @return type of constructed array
      */
+    @Impure
     public final Type getType() {
         return new ArrayType(BasicType.getType(type), 1);
     }
@@ -82,6 +94,7 @@ public class NEWARRAY extends Instruction implements AllocationInstruction, Exce
     /**
      * @return mnemonic for instruction
      */
+    @Impure
     public String toString( boolean verbose ) {
         return super.toString(verbose) + " " + org.apache.bcel.Constants.TYPE_NAMES[type];
     }
@@ -90,12 +103,14 @@ public class NEWARRAY extends Instruction implements AllocationInstruction, Exce
     /**
      * Read needed data (e.g. index) from file.
      */
+    @Impure
     protected void initFromFile( ByteSequence bytes, boolean wide ) throws IOException {
         type = bytes.readByte();
         length = 2;
     }
 
 
+    @Pure
     public Class[] getExceptions() {
         return new Class[] {
             org.apache.bcel.ExceptionConstants.NEGATIVE_ARRAY_SIZE_EXCEPTION
@@ -111,6 +126,7 @@ public class NEWARRAY extends Instruction implements AllocationInstruction, Exce
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitAllocationInstruction(this);
         v.visitExceptionThrower(this);

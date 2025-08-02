@@ -16,6 +16,7 @@
  */
 package org.apache.bcel.verifier;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.awt.AWTEvent;
 import java.awt.CardLayout;
 import java.awt.Color;
@@ -90,6 +91,7 @@ public class VerifierAppFrame extends JFrame {
 
 
     /** Constructor. */
+    @Impure
     public VerifierAppFrame() {
         enableEvents(AWTEvent.WINDOW_EVENT_MASK);
         try {
@@ -101,6 +103,7 @@ public class VerifierAppFrame extends JFrame {
 
 
     /** Initizalization of the components. */
+    @Impure
     private void jbInit() throws Exception {
         //setIconImage(Toolkit.getDefaultToolkit().createImage(Frame1.class.getResource("[Ihr Symbol]")));
         contentPane = (JPanel) this.getContentPane();
@@ -125,6 +128,7 @@ public class VerifierAppFrame extends JFrame {
         messagesScrollPane.setPreferredSize(new Dimension(10, 10));
         classNamesJList.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
 
+            @Impure
             public void valueChanged( ListSelectionEvent e ) {
                 classNamesJList_valueChanged(e);
             }
@@ -149,6 +153,7 @@ public class VerifierAppFrame extends JFrame {
                 java.awt.event.KeyEvent.CTRL_MASK, true));
         newFileMenuItem.addActionListener(new java.awt.event.ActionListener() {
 
+            @Impure
             public void actionPerformed( ActionEvent e ) {
                 newFileMenuItem_actionPerformed(e);
             }
@@ -157,12 +162,14 @@ public class VerifierAppFrame extends JFrame {
         pass3bTextPane.setEditable(false);
         pass3aJList.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
 
+            @Impure
             public void valueChanged( ListSelectionEvent e ) {
                 pass3aJList_valueChanged(e);
             }
         });
         pass3bJList.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
 
+            @Impure
             public void valueChanged( ListSelectionEvent e ) {
                 pass3bJList_valueChanged(e);
             }
@@ -171,6 +178,7 @@ public class VerifierAppFrame extends JFrame {
         whatisMenuItem.setText("What is...");
         whatisMenuItem.addActionListener(new java.awt.event.ActionListener() {
 
+            @Impure
             public void actionPerformed( ActionEvent e ) {
                 whatisMenuItem_actionPerformed(e);
             }
@@ -178,6 +186,7 @@ public class VerifierAppFrame extends JFrame {
         aboutMenuItem.setText("About");
         aboutMenuItem.addActionListener(new java.awt.event.ActionListener() {
 
+            @Impure
             public void actionPerformed( ActionEvent e ) {
                 aboutMenuItem_actionPerformed(e);
             }
@@ -218,6 +227,7 @@ public class VerifierAppFrame extends JFrame {
 
 
     /** Overridden to stop the application on a closing window. */
+    @Impure
     protected void processWindowEvent( WindowEvent e ) {
         super.processWindowEvent(e);
         if (e.getID() == WindowEvent.WINDOW_CLOSING) {
@@ -226,6 +236,7 @@ public class VerifierAppFrame extends JFrame {
     }
 
 
+    @Impure
     synchronized void classNamesJList_valueChanged( ListSelectionEvent e ) {
         if (e.getValueIsAdjusting()) {
             return;
@@ -241,6 +252,7 @@ public class VerifierAppFrame extends JFrame {
     }
 
 
+    @Impure
     private void verify() throws ClassNotFoundException {
         setTitle("PLEASE WAIT");
         Verifier v = VerifierFactory.getVerifier(current_class);
@@ -304,6 +316,7 @@ public class VerifierAppFrame extends JFrame {
     }
 
 
+    @Impure
     void newFileMenuItem_actionPerformed( ActionEvent e ) {
         String classname = JOptionPane
                 .showInputDialog("Please enter the fully qualified name of a class or interface to verify:");
@@ -315,6 +328,7 @@ public class VerifierAppFrame extends JFrame {
     }
 
 
+    @Impure
     synchronized void pass3aJList_valueChanged( ListSelectionEvent e ) {
         if (e.getValueIsAdjusting()) {
             return;
@@ -346,6 +360,7 @@ public class VerifierAppFrame extends JFrame {
     }
 
 
+    @Impure
     synchronized void pass3bJList_valueChanged( ListSelectionEvent e ) {
         if (e.getValueIsAdjusting()) {
             return;
@@ -377,6 +392,7 @@ public class VerifierAppFrame extends JFrame {
     }
 
 
+    @Impure
     void aboutMenuItem_actionPerformed( ActionEvent e ) {
         JOptionPane
                 .showMessageDialog(
@@ -386,6 +402,7 @@ public class VerifierAppFrame extends JFrame {
     }
 
 
+    @Impure
     void whatisMenuItem_actionPerformed( ActionEvent e ) {
         JOptionPane
                 .showMessageDialog(

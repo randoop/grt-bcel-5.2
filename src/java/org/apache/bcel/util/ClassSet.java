@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -35,6 +38,7 @@ public class ClassSet implements java.io.Serializable {
     private Map _map = new HashMap();
 
 
+    @Impure
     public boolean add( JavaClass clazz ) {
         boolean result = false;
         if (!_map.containsKey(clazz.getClassName())) {
@@ -45,16 +49,19 @@ public class ClassSet implements java.io.Serializable {
     }
 
 
+    @Impure
     public void remove( JavaClass clazz ) {
         _map.remove(clazz.getClassName());
     }
 
 
+    @Pure
     public boolean empty() {
         return _map.isEmpty();
     }
 
 
+    @SideEffectFree
     public JavaClass[] toArray() {
         Collection values = _map.values();
         JavaClass[] classes = new JavaClass[values.size()];
@@ -63,6 +70,7 @@ public class ClassSet implements java.io.Serializable {
     }
 
 
+    @SideEffectFree
     public String[] getClassNames() {
         return (String[]) _map.keySet().toArray(new String[_map.keySet().size()]);
     }

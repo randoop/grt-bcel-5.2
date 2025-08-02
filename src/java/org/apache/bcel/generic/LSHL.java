@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * LSHL - Arithmetic shift left long
@@ -25,6 +27,8 @@ package org.apache.bcel.generic;
  */
 public class LSHL extends ArithmeticInstruction {
 
+    @SideEffectFree
+    @Impure
     public LSHL() {
         super(org.apache.bcel.Constants.LSHL);
     }
@@ -38,6 +42,7 @@ public class LSHL extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.bcel.Constants;
 import org.apache.bcel.Repository;
 import org.apache.bcel.classfile.JavaClass;
@@ -34,6 +37,8 @@ public class ObjectType extends ReferenceType {
     /**
      * @param class_name fully qualified class name, e.g. java.lang.String
      */
+    @SideEffectFree
+    @Impure
     public ObjectType(String class_name) {
         super(Constants.T_REFERENCE, "L" + class_name.replace('.', '/') + ";");
         this.class_name = class_name.replace('/', '.');
@@ -42,6 +47,7 @@ public class ObjectType extends ReferenceType {
 
     /** @return name of referenced class
      */
+    @Pure
     public String getClassName() {
         return class_name;
     }
@@ -49,6 +55,7 @@ public class ObjectType extends ReferenceType {
 
     /** @return a hash code value for the object.
      */
+    @Pure
     public int hashCode() {
         return class_name.hashCode();
     }
@@ -56,6 +63,7 @@ public class ObjectType extends ReferenceType {
 
     /** @return true if both type objects refer to the same class.
      */
+    @Pure
     public boolean equals( Object type ) {
         return (type instanceof ObjectType)
                 ? ((ObjectType) type).class_name.equals(class_name)
@@ -70,6 +78,7 @@ public class ObjectType extends ReferenceType {
      *   if the class or interface referenced cannot
      *   be found: use referencesClassExact() instead
      */
+    @Impure
     public boolean referencesClass() {
         try {
             JavaClass jc = Repository.lookupClass(class_name);
@@ -87,6 +96,7 @@ public class ObjectType extends ReferenceType {
      *   if the class or interface referenced cannot
      *   be found: use referencesInterfaceExact() instead
      */
+    @Impure
     public boolean referencesInterface() {
         try {
             JavaClass jc = Repository.lookupClass(class_name);
@@ -105,6 +115,7 @@ public class ObjectType extends ReferenceType {
      * @throws ClassNotFoundException if the class or interface
      *   referenced by this type can't be found
      */
+    @Impure
     public boolean referencesClassExact() throws ClassNotFoundException {
         JavaClass jc = Repository.lookupClass(class_name);
         return jc.isClass();
@@ -119,6 +130,7 @@ public class ObjectType extends ReferenceType {
      * @throws ClassNotFoundException if the class or interface
      *   referenced by this type can't be found
      */
+    @Impure
     public boolean referencesInterfaceExact() throws ClassNotFoundException {
         JavaClass jc = Repository.lookupClass(class_name);
         return !jc.isClass();
@@ -130,6 +142,7 @@ public class ObjectType extends ReferenceType {
      * @throws ClassNotFoundException if any of this class's superclasses
      *  can't be found
      */
+    @Impure
     public boolean subclassOf( ObjectType superclass ) throws ClassNotFoundException {
         if (this.referencesInterface() || superclass.referencesInterface()) {
             return false;
@@ -139,10 +152,11 @@ public class ObjectType extends ReferenceType {
 
 
     /**
-     * Java Virtual Machine Specification edition 2, � 5.4.4 Access Control
+     * Java Virtual Machine Specification edition 2, ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ§ 5.4.4 Access Control
      * @throws ClassNotFoundException if the class referenced by this type
      *   can't be found
      */
+    @Impure
     public boolean accessibleTo( ObjectType accessor ) throws ClassNotFoundException {
         JavaClass jc = Repository.lookupClass(class_name);
         if (jc.isPublic()) {

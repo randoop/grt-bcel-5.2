@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -43,6 +45,7 @@ public final class ExceptionTable extends Attribute {
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use copy() for a physical copy.
      */
+    @Impure
     public ExceptionTable(ExceptionTable c) {
         this(c.getNameIndex(), c.getLength(), c.getExceptionIndexTable(), c.getConstantPool());
     }
@@ -54,6 +57,7 @@ public final class ExceptionTable extends Attribute {
      * @param exception_index_table Table of indices in constant pool
      * @param constant_pool Array of constants
      */
+    @Impure
     public ExceptionTable(int name_index, int length, int[] exception_index_table,
             ConstantPool constant_pool) {
         super(Constants.ATTR_EXCEPTIONS, name_index, length, constant_pool);
@@ -69,6 +73,7 @@ public final class ExceptionTable extends Attribute {
      * @param constant_pool Array of constants
      * @throws IOException
      */
+    @Impure
     ExceptionTable(int name_index, int length, DataInputStream file, ConstantPool constant_pool)
             throws IOException {
         this(name_index, length, (int[]) null, constant_pool);
@@ -87,6 +92,7 @@ public final class ExceptionTable extends Attribute {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitExceptionTable(this);
     }
@@ -98,6 +104,7 @@ public final class ExceptionTable extends Attribute {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         super.dump(file);
         file.writeShort(number_of_exceptions);
@@ -110,6 +117,7 @@ public final class ExceptionTable extends Attribute {
     /**
      * @return Array of indices into constant pool of thrown exceptions.
      */
+    @Pure
     public final int[] getExceptionIndexTable() {
         return exception_index_table;
     }
@@ -118,6 +126,7 @@ public final class ExceptionTable extends Attribute {
     /**
      * @return Length of exception table.
      */
+    @Pure
     public final int getNumberOfExceptions() {
         return number_of_exceptions;
     }
@@ -126,6 +135,7 @@ public final class ExceptionTable extends Attribute {
     /**
      * @return class names of thrown exceptions
      */
+    @Impure
     public final String[] getExceptionNames() {
         String[] names = new String[number_of_exceptions];
         for (int i = 0; i < number_of_exceptions; i++) {
@@ -140,6 +150,7 @@ public final class ExceptionTable extends Attribute {
      * @param exception_index_table the list of exception indexes
      * Also redefines number_of_exceptions according to table length.
      */
+    @Impure
     public final void setExceptionIndexTable( int[] exception_index_table ) {
         this.exception_index_table = exception_index_table;
         number_of_exceptions = (exception_index_table == null) ? 0 : exception_index_table.length;
@@ -149,6 +160,7 @@ public final class ExceptionTable extends Attribute {
     /**
      * @return String representation, i.e., a list of thrown exceptions.
      */
+    @Impure
     public final String toString() {
         StringBuffer buf = new StringBuffer("");
         String str;
@@ -167,6 +179,7 @@ public final class ExceptionTable extends Attribute {
     /**
      * @return deep copy of this attribute
      */
+    @Impure
     public Attribute copy( ConstantPool _constant_pool ) {
         ExceptionTable c = (ExceptionTable) clone();
         if (exception_index_table != null) {

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -54,6 +57,7 @@ public abstract class Attribute implements Cloneable, Node, Serializable {
     protected ConstantPool constant_pool;
 
 
+    @SideEffectFree
     protected Attribute(byte tag, int name_index, int length, ConstantPool constant_pool) {
         this.tag = tag;
         this.name_index = name_index;
@@ -69,6 +73,7 @@ public abstract class Attribute implements Cloneable, Node, Serializable {
      *
      * @param v Visitor object
      */
+    @Impure
     public abstract void accept( Visitor v );
 
 
@@ -78,6 +83,7 @@ public abstract class Attribute implements Cloneable, Node, Serializable {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public void dump( DataOutputStream file ) throws IOException {
         file.writeShort(name_index);
         file.writeInt(length);
@@ -93,6 +99,7 @@ public abstract class Attribute implements Cloneable, Node, Serializable {
      * @param name the name of the attribute as stored in the class file
      * @param r the reader object
      */
+    @Impure
     public static void addAttributeReader( String name, AttributeReader r ) {
         readers.put(name, r);
     }
@@ -102,6 +109,7 @@ public abstract class Attribute implements Cloneable, Node, Serializable {
      *
      * @param name the name of the attribute as stored in the class file
      */
+    @Impure
     public static void removeAttributeReader( String name ) {
         readers.remove(name);
     }
@@ -119,6 +127,7 @@ public abstract class Attribute implements Cloneable, Node, Serializable {
      * @throws  IOException
      * @throws  ClassFormatException
      */
+    @Impure
     public static final Attribute readAttribute( DataInputStream file, ConstantPool constant_pool )
             throws IOException, ClassFormatException {
         ConstantUtf8 c;
@@ -190,6 +199,7 @@ public abstract class Attribute implements Cloneable, Node, Serializable {
     /**
      * @return Length of attribute field in bytes.
      */
+    @Pure
     public final int getLength() {
         return length;
     }
@@ -198,6 +208,7 @@ public abstract class Attribute implements Cloneable, Node, Serializable {
     /**
      * @param length length in bytes.
      */
+    @Impure
     public final void setLength( int length ) {
         this.length = length;
     }
@@ -206,6 +217,7 @@ public abstract class Attribute implements Cloneable, Node, Serializable {
     /**
      * @param name_index of attribute.
      */
+    @Impure
     public final void setNameIndex( int name_index ) {
         this.name_index = name_index;
     }
@@ -214,6 +226,7 @@ public abstract class Attribute implements Cloneable, Node, Serializable {
     /**
      * @return Name index in constant pool of attribute name.
      */
+    @Pure
     public final int getNameIndex() {
         return name_index;
     }
@@ -223,6 +236,7 @@ public abstract class Attribute implements Cloneable, Node, Serializable {
      * @return Tag of attribute, i.e., its type. Value may not be altered, thus
      * there is no setTag() method.
      */
+    @Pure
     public final byte getTag() {
         return tag;
     }
@@ -232,6 +246,7 @@ public abstract class Attribute implements Cloneable, Node, Serializable {
      * @return Constant pool used by this object.
      * @see ConstantPool
      */
+    @Pure
     public final ConstantPool getConstantPool() {
         return constant_pool;
     }
@@ -241,6 +256,7 @@ public abstract class Attribute implements Cloneable, Node, Serializable {
      * @param constant_pool Constant pool to be used for this object.
      * @see ConstantPool
      */
+    @Impure
     public final void setConstantPool( ConstantPool constant_pool ) {
         this.constant_pool = constant_pool;
     }
@@ -252,6 +268,7 @@ public abstract class Attribute implements Cloneable, Node, Serializable {
      *
      * @return shallow copy of this attribute
      */
+    @Impure
     public Object clone() {
         Object o = null;
         try {
@@ -266,12 +283,14 @@ public abstract class Attribute implements Cloneable, Node, Serializable {
     /**
      * @return deep copy of this attribute
      */
+    @Impure
     public abstract Attribute copy( ConstantPool _constant_pool );
 
 
     /**
      * @return attribute name.
      */
+    @Impure
     public String toString() {
         return Constants.ATTRIBUTE_NAMES[tag];
     }

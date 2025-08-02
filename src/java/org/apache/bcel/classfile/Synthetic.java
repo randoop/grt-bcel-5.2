@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -43,6 +46,8 @@ public final class Synthetic extends Attribute {
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use copy() for a physical copy.
      */
+    @SideEffectFree
+    @Impure
     public Synthetic(Synthetic c) {
         this(c.getNameIndex(), c.getLength(), c.getBytes(), c.getConstantPool());
     }
@@ -56,6 +61,8 @@ public final class Synthetic extends Attribute {
      * @param constant_pool The constant pool this attribute is associated
      * with.
      */
+    @SideEffectFree
+    @Impure
     public Synthetic(int name_index, int length, byte[] bytes, ConstantPool constant_pool) {
         super(Constants.ATTR_SYNTHETIC, name_index, length, constant_pool);
         this.bytes = bytes;
@@ -70,6 +77,7 @@ public final class Synthetic extends Attribute {
      * @param constant_pool Array of constants
      * @throws IOException
      */
+    @Impure
     Synthetic(int name_index, int length, DataInputStream file, ConstantPool constant_pool)
             throws IOException {
         this(name_index, length, (byte[]) null, constant_pool);
@@ -88,6 +96,7 @@ public final class Synthetic extends Attribute {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitSynthetic(this);
     }
@@ -99,6 +108,7 @@ public final class Synthetic extends Attribute {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         super.dump(file);
         if (length > 0) {
@@ -110,6 +120,7 @@ public final class Synthetic extends Attribute {
     /**
      * @return data bytes.
      */
+    @Pure
     public final byte[] getBytes() {
         return bytes;
     }
@@ -118,6 +129,7 @@ public final class Synthetic extends Attribute {
     /**
      * @param bytes
      */
+    @Impure
     public final void setBytes( byte[] bytes ) {
         this.bytes = bytes;
     }
@@ -126,6 +138,7 @@ public final class Synthetic extends Attribute {
     /**
      * @return String representation.
      */
+    @Impure
     public final String toString() {
         StringBuffer buf = new StringBuffer("Synthetic");
         if (length > 0) {
@@ -138,6 +151,7 @@ public final class Synthetic extends Attribute {
     /**
      * @return deep copy of this attribute
      */
+    @Impure
     public Attribute copy( ConstantPool _constant_pool ) {
         Synthetic c = (Synthetic) clone();
         if (bytes != null) {

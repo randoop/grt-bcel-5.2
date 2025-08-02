@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Denote an instruction that may consume a value from the stack.
@@ -26,5 +27,6 @@ public interface StackConsumer {
 
     /** @return how many words are consumed from stack
      */
+    @Impure
     public int consumeStack( ConstantPoolGen cpg );
 }

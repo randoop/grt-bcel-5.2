@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -56,6 +58,7 @@ public final class Code extends Attribute {
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use copy() for a physical copy.
      */
+    @Impure
     public Code(Code c) {
         this(c.getNameIndex(), c.getLength(), c.getMaxStack(), c.getMaxLocals(), c.getCode(), c
                 .getExceptionTable(), c.getAttributes(), c.getConstantPool());
@@ -68,6 +71,7 @@ public final class Code extends Attribute {
      * @param file Input stream
      * @param constant_pool Array of constants
      */
+    @Impure
     Code(int name_index, int length, DataInputStream file, ConstantPool constant_pool)
             throws IOException {
         // Initialize with some default values which will be overwritten later
@@ -110,6 +114,7 @@ public final class Code extends Attribute {
      * @param attributes Attributes of code: LineNumber or LocalVariable
      * @param constant_pool Array of constants
      */
+    @Impure
     public Code(int name_index, int length, int max_stack, int max_locals, byte[] code,
             CodeException[] exception_table, Attribute[] attributes, ConstantPool constant_pool) {
         super(Constants.ATTR_CODE, name_index, length, constant_pool);
@@ -128,6 +133,7 @@ public final class Code extends Attribute {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitCode(this);
     }
@@ -139,6 +145,7 @@ public final class Code extends Attribute {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         super.dump(file);
         file.writeShort(max_stack);
@@ -160,6 +167,7 @@ public final class Code extends Attribute {
      * @return Collection of code attributes.
      * @see Attribute
      */
+    @Pure
     public final Attribute[] getAttributes() {
         return attributes;
     }
@@ -168,6 +176,7 @@ public final class Code extends Attribute {
     /**
      * @return LineNumberTable of Code, if it has one
      */
+    @Pure
     public LineNumberTable getLineNumberTable() {
         for (int i = 0; i < attributes_count; i++) {
             if (attributes[i] instanceof LineNumberTable) {
@@ -181,6 +190,7 @@ public final class Code extends Attribute {
     /**
      * @return LocalVariableTable of Code, if it has one
      */
+    @Pure
     public LocalVariableTable getLocalVariableTable() {
         for (int i = 0; i < attributes_count; i++) {
             if (attributes[i] instanceof LocalVariableTable) {
@@ -194,6 +204,7 @@ public final class Code extends Attribute {
     /**
      * @return Actual byte code of the method.
      */
+    @Pure
     public final byte[] getCode() {
         return code;
     }
@@ -203,6 +214,7 @@ public final class Code extends Attribute {
      * @return Table of handled exceptions.
      * @see CodeException
      */
+    @Pure
     public final CodeException[] getExceptionTable() {
         return exception_table;
     }
@@ -211,6 +223,7 @@ public final class Code extends Attribute {
     /**
      * @return Number of local variables.
      */
+    @Pure
     public final int getMaxLocals() {
         return max_locals;
     }
@@ -219,6 +232,7 @@ public final class Code extends Attribute {
     /**
      * @return Maximum size of stack used by this method.
      */
+    @Pure
     public final int getMaxStack() {
         return max_stack;
     }
@@ -228,6 +242,7 @@ public final class Code extends Attribute {
      * @return the internal length of this code attribute (minus the first 6 bytes) 
      * and excluding all its attributes
      */
+    @Pure
     private final int getInternalLength() {
         return 2 /*max_stack*/+ 2 /*max_locals*/+ 4 /*code length*/
                 + code_length /*byte-code*/
@@ -241,6 +256,8 @@ public final class Code extends Attribute {
      * @return the full size of this code attribute, minus its first 6 bytes,
      * including the size of all its contained attributes
      */
+    @Pure
+    @Impure
     private final int calculateLength() {
         int len = 0;
         for (int i = 0; i < attributes_count; i++) {
@@ -253,6 +270,7 @@ public final class Code extends Attribute {
     /**
      * @param attributes the attributes to set for this Code
      */
+    @Impure
     public final void setAttributes( Attribute[] attributes ) {
         this.attributes = attributes;
         attributes_count = (attributes == null) ? 0 : attributes.length;
@@ -263,6 +281,7 @@ public final class Code extends Attribute {
     /**
      * @param code byte code
      */
+    @Impure
     public final void setCode( byte[] code ) {
         this.code = code;
         code_length = (code == null) ? 0 : code.length;
@@ -272,6 +291,7 @@ public final class Code extends Attribute {
     /**
      * @param exception_table exception table
      */
+    @Impure
     public final void setExceptionTable( CodeException[] exception_table ) {
         this.exception_table = exception_table;
         exception_table_length = (exception_table == null) ? 0 : exception_table.length;
@@ -281,6 +301,7 @@ public final class Code extends Attribute {
     /**
      * @param max_locals maximum number of local variables
      */
+    @Impure
     public final void setMaxLocals( int max_locals ) {
         this.max_locals = max_locals;
     }
@@ -289,6 +310,7 @@ public final class Code extends Attribute {
     /**
      * @param max_stack maximum stack size
      */
+    @Impure
     public final void setMaxStack( int max_stack ) {
         this.max_stack = max_stack;
     }
@@ -297,6 +319,7 @@ public final class Code extends Attribute {
     /**
      * @return String representation of code chunk.
      */
+    @Impure
     public final String toString( boolean verbose ) {
         StringBuffer buf;
         buf = new StringBuffer(100);
@@ -322,6 +345,7 @@ public final class Code extends Attribute {
     /**
      * @return String representation of code chunk.
      */
+    @Impure
     public final String toString() {
         return toString(true);
     }
@@ -332,6 +356,7 @@ public final class Code extends Attribute {
      * 
      * @param _constant_pool the constant pool to duplicate
      */
+    @Impure
     public Attribute copy( ConstantPool _constant_pool ) {
         Code c = (Code) clone();
         if (code != null) {

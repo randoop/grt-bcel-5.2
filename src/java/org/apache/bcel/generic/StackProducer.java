@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Denote an instruction that may produce a value on top of the stack
@@ -27,5 +28,6 @@ public interface StackProducer {
 
     /** @return how many words are produced on stack
      */
+    @Impure
     public int produceStack( ConstantPoolGen cpg );
 }

@@ -15,6 +15,9 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /** 
  * DCMPL - Compare doubles: value1 < value2
@@ -26,6 +29,8 @@ package org.apache.bcel.generic;
  */
 public class DCMPL extends Instruction implements TypedInstruction, StackProducer, StackConsumer {
 
+    @SideEffectFree
+    @Impure
     public DCMPL() {
         super(org.apache.bcel.Constants.DCMPL, (short) 1);
     }
@@ -33,6 +38,7 @@ public class DCMPL extends Instruction implements TypedInstruction, StackProduce
 
     /** @return Type.DOUBLE
      */
+    @Pure
     public Type getType( ConstantPoolGen cp ) {
         return Type.DOUBLE;
     }
@@ -46,6 +52,7 @@ public class DCMPL extends Instruction implements TypedInstruction, StackProduce
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

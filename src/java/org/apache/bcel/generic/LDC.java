@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import org.apache.bcel.util.ByteSequence;
@@ -35,10 +38,13 @@ public class LDC extends CPInstruction implements PushInstruction, ExceptionThro
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     LDC() {
     }
 
 
+    @Impure
     public LDC(int index) {
         super(org.apache.bcel.Constants.LDC_W, index);
         setSize();
@@ -46,6 +52,7 @@ public class LDC extends CPInstruction implements PushInstruction, ExceptionThro
 
 
     // Adjust to proper size
+    @Impure
     protected final void setSize() {
         if (index <= org.apache.bcel.Constants.MAX_BYTE) { // Fits in one byte?
             opcode = org.apache.bcel.Constants.LDC;
@@ -61,6 +68,7 @@ public class LDC extends CPInstruction implements PushInstruction, ExceptionThro
      * Dump instruction as byte code to stream out.
      * @param out Output stream
      */
+    @Impure
     public void dump( DataOutputStream out ) throws IOException {
         out.writeByte(opcode);
         if (length == 2) {
@@ -74,6 +82,7 @@ public class LDC extends CPInstruction implements PushInstruction, ExceptionThro
     /**
      * Set the index to constant pool and adjust size.
      */
+    @Impure
     public final void setIndex( int index ) {
         super.setIndex(index);
         setSize();
@@ -83,12 +92,14 @@ public class LDC extends CPInstruction implements PushInstruction, ExceptionThro
     /**
      * Read needed data (e.g. index) from file.
      */
+    @Impure
     protected void initFromFile( ByteSequence bytes, boolean wide ) throws IOException {
         length = 2;
         index = bytes.readUnsignedByte();
     }
 
 
+    @Impure
     public Object getValue( ConstantPoolGen cpg ) {
         org.apache.bcel.classfile.Constant c = cpg.getConstantPool().getConstant(index);
         switch (c.getTag()) {
@@ -108,6 +119,7 @@ public class LDC extends CPInstruction implements PushInstruction, ExceptionThro
     }
 
 
+    @Impure
     public Type getType( ConstantPoolGen cpg ) {
         switch (cpg.getConstantPool().getConstant(index).getTag()) {
             case org.apache.bcel.Constants.CONSTANT_String:
@@ -124,6 +136,7 @@ public class LDC extends CPInstruction implements PushInstruction, ExceptionThro
     }
 
 
+    @Pure
     public Class[] getExceptions() {
         return org.apache.bcel.ExceptionConstants.EXCS_STRING_RESOLUTION;
     }
@@ -137,6 +150,7 @@ public class LDC extends CPInstruction implements PushInstruction, ExceptionThro
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackProducer(this);
         v.visitPushInstruction(this);

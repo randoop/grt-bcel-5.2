@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import org.apache.bcel.util.ByteSequence;
@@ -36,6 +39,8 @@ public class IINC extends LocalVariableInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     IINC() {
     }
 
@@ -44,6 +49,7 @@ public class IINC extends LocalVariableInstruction {
      * @param n index of local variable
      * @param c increment factor
      */
+    @Impure
     public IINC(int n, int c) {
         super(); // Default behaviour of LocalVariableInstruction causes error
         this.opcode = org.apache.bcel.Constants.IINC;
@@ -57,6 +63,7 @@ public class IINC extends LocalVariableInstruction {
      * Dump instruction as byte code to stream out.
      * @param out Output stream
      */
+    @Impure
     public void dump( DataOutputStream out ) throws IOException {
         if (wide) {
             out.writeByte(org.apache.bcel.Constants.WIDE);
@@ -72,6 +79,7 @@ public class IINC extends LocalVariableInstruction {
     }
 
 
+    @Impure
     private final void setWide() {
         wide = (n > org.apache.bcel.Constants.MAX_BYTE) || (Math.abs(c) > Byte.MAX_VALUE);
         if (wide) {
@@ -85,6 +93,7 @@ public class IINC extends LocalVariableInstruction {
     /**
      * Read needed data (e.g. index) from file.
      */
+    @Impure
     protected void initFromFile( ByteSequence bytes, boolean wide ) throws IOException {
         this.wide = wide;
         if (wide) {
@@ -102,6 +111,7 @@ public class IINC extends LocalVariableInstruction {
     /**
      * @return mnemonic for instruction
      */
+    @Impure
     public String toString( boolean verbose ) {
         return super.toString(verbose) + " " + c;
     }
@@ -110,6 +120,7 @@ public class IINC extends LocalVariableInstruction {
     /**
      * Set index of local variable.
      */
+    @Impure
     public final void setIndex( int n ) {
         if (n < 0) {
             throw new ClassGenException("Negative index value: " + n);
@@ -122,6 +133,7 @@ public class IINC extends LocalVariableInstruction {
     /**
      * @return increment factor
      */
+    @Pure
     public final int getIncrement() {
         return c;
     }
@@ -130,6 +142,7 @@ public class IINC extends LocalVariableInstruction {
     /**
      * Set increment factor.
      */
+    @Impure
     public final void setIncrement( int c ) {
         this.c = c;
         setWide();
@@ -138,6 +151,7 @@ public class IINC extends LocalVariableInstruction {
 
     /** @return int type
      */
+    @Pure
     public Type getType( ConstantPoolGen cp ) {
         return Type.INT;
     }
@@ -151,6 +165,7 @@ public class IINC extends LocalVariableInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitLocalVariableInstruction(this);
         v.visitIINC(this);

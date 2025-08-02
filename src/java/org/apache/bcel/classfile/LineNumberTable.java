@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -41,6 +43,7 @@ public final class LineNumberTable extends Attribute {
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use copy() for a physical copy.
      */
+    @Impure
     public LineNumberTable(LineNumberTable c) {
         this(c.getNameIndex(), c.getLength(), c.getLineNumberTable(), c.getConstantPool());
     }
@@ -52,6 +55,7 @@ public final class LineNumberTable extends Attribute {
      * @param line_number_table Table of line/numbers pairs
      * @param constant_pool Array of constants
      */
+    @Impure
     public LineNumberTable(int name_index, int length, LineNumber[] line_number_table,
             ConstantPool constant_pool) {
         super(Constants.ATTR_LINE_NUMBER_TABLE, name_index, length, constant_pool);
@@ -67,6 +71,7 @@ public final class LineNumberTable extends Attribute {
      * @param constant_pool Array of constants
      * @throws IOException
      */
+    @Impure
     LineNumberTable(int name_index, int length, DataInputStream file, ConstantPool constant_pool)
             throws IOException {
         this(name_index, length, (LineNumber[]) null, constant_pool);
@@ -85,6 +90,7 @@ public final class LineNumberTable extends Attribute {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitLineNumberTable(this);
     }
@@ -96,6 +102,7 @@ public final class LineNumberTable extends Attribute {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         super.dump(file);
         file.writeShort(line_number_table_length);
@@ -108,6 +115,7 @@ public final class LineNumberTable extends Attribute {
     /**
      * @return Array of (pc offset, line number) pairs.
      */
+    @Pure
     public final LineNumber[] getLineNumberTable() {
         return line_number_table;
     }
@@ -116,6 +124,7 @@ public final class LineNumberTable extends Attribute {
     /**
      * @param line_number_table the line number entries for this table
      */
+    @Impure
     public final void setLineNumberTable( LineNumber[] line_number_table ) {
         this.line_number_table = line_number_table;
         line_number_table_length = (line_number_table == null) ? 0 : line_number_table.length;
@@ -125,6 +134,7 @@ public final class LineNumberTable extends Attribute {
     /**
      * @return String representation.
      */
+    @Impure
     public final String toString() {
         StringBuffer buf = new StringBuffer();
         StringBuffer line = new StringBuffer();
@@ -151,6 +161,8 @@ public final class LineNumberTable extends Attribute {
      * @param pos byte code offset
      * @return corresponding line in source code
      */
+    @Pure
+    @Impure
     public int getSourceLine( int pos ) {
         int l = 0, r = line_number_table_length - 1;
         if (r < 0) {
@@ -191,6 +203,7 @@ public final class LineNumberTable extends Attribute {
     /**
      * @return deep copy of this attribute
      */
+    @Impure
     public Attribute copy( ConstantPool _constant_pool ) {
         LineNumberTable c = (LineNumberTable) clone();
         c.line_number_table = new LineNumber[line_number_table_length];
@@ -202,6 +215,7 @@ public final class LineNumberTable extends Attribute {
     }
 
 
+    @Pure
     public final int getTableLength() {
         return line_number_table_length;
     }

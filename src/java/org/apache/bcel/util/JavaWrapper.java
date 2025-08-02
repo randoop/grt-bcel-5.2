@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 
@@ -40,6 +42,7 @@ public class JavaWrapper {
     private java.lang.ClassLoader loader;
 
 
+    @Impure
     private static java.lang.ClassLoader getClassLoader() {
         String s = System.getProperty("bcel.classloader");
         if ((s == null) || "".equals(s)) {
@@ -53,11 +56,13 @@ public class JavaWrapper {
     }
 
 
+    @SideEffectFree
     public JavaWrapper(java.lang.ClassLoader loader) {
         this.loader = loader;
     }
 
 
+    @Impure
     public JavaWrapper() {
         this(getClassLoader());
     }
@@ -68,6 +73,7 @@ public class JavaWrapper {
      * @param class_name the fully qualified class name
      * @param argv the arguments just as you would pass them directly
      */
+    @Impure
     public void runMain( String class_name, String[] argv ) throws ClassNotFoundException {
         Class cl = loader.loadClass(class_name);
         Method method = null;
@@ -101,6 +107,7 @@ public class JavaWrapper {
     /** Default main method used as wrapper, expects the fully qualified class name
      * of the real class as the first argument.
      */
+    @Impure
     public static void main( String[] argv ) throws Exception {
         /* Expects class name as first argument, other arguments are by-passed.
          */

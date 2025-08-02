@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * ASTORE - Store reference into local variable
@@ -29,6 +31,8 @@ public class ASTORE extends StoreInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     ASTORE() {
         super(org.apache.bcel.Constants.ASTORE, org.apache.bcel.Constants.ASTORE_0);
     }
@@ -37,6 +41,7 @@ public class ASTORE extends StoreInstruction {
     /** Store reference into local variable
      * @param n index of local variable
      */
+    @Impure
     public ASTORE(int n) {
         super(org.apache.bcel.Constants.ASTORE, org.apache.bcel.Constants.ASTORE_0, n);
     }
@@ -50,6 +55,7 @@ public class ASTORE extends StoreInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         super.accept(v);
         v.visitASTORE(this);

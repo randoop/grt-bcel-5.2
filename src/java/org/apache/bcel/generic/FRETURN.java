@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * FRETURN -  Return float from method
@@ -27,6 +29,8 @@ public class FRETURN extends ReturnInstruction {
 
     /** Return float from method
      */
+    @SideEffectFree
+    @Impure
     public FRETURN() {
         super(org.apache.bcel.Constants.FRETURN);
     }
@@ -40,6 +44,7 @@ public class FRETURN extends ReturnInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitExceptionThrower(this);
         v.visitTypedInstruction(this);

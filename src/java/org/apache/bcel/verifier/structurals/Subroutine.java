@@ -17,6 +17,10 @@
 package org.apache.bcel.verifier.structurals;
 
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Deterministic;
 import org.apache.bcel.generic.InstructionHandle;
 
 /**
@@ -33,6 +37,8 @@ public interface Subroutine{
 	 * first instruction of this subroutine as their target.
 	 * <B>Must not be invoked on the 'top-level subroutine'.</B>
 	 */
+	@SideEffectFree
+	@Impure
 	public InstructionHandle[] getEnteringJsrInstructions();
 	
 	/**
@@ -42,6 +48,8 @@ public interface Subroutine{
 	 *
 	 * @see org.apache.bcel.verifier.structurals.Subroutines
 	 */
+	@Pure
+	@Deterministic
 	public InstructionHandle getLeavingRET();
 
 	/**
@@ -50,6 +58,7 @@ public interface Subroutine{
 	 * (the top-level code is considered to be a special subroutine) -
 	 * else it is not reachable at all (dead code).
 	 */
+	@SideEffectFree
 	public InstructionHandle[] getInstructions();
 
 	/**
@@ -60,6 +69,7 @@ public interface Subroutine{
 	 *
 	 * @see #getInstructions()
 	 */
+	@Pure
 	public boolean contains(InstructionHandle inst);
 
 	/**
@@ -70,6 +80,7 @@ public interface Subroutine{
 	 *
 	 * @see #getRecursivelyAccessedLocalsIndices()
 	 */
+	@Impure
 	public int[] getAccessedLocalsIndices();
 
 	/**
@@ -80,10 +91,12 @@ public interface Subroutine{
 	 *
 	 * @see #getAccessedLocalsIndices()
 	 */
+	@Impure
 	public int[] getRecursivelyAccessedLocalsIndices();
 		
 	/**
 	 * Returns the subroutines that are directly called from this subroutine.
 	 */
+	@Impure
 	public Subroutine[] subSubs();
 }

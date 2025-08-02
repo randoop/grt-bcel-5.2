@@ -15,6 +15,9 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /** 
  * ICONST - Push value between -1, ..., 5, other values cause an exception
@@ -33,10 +36,13 @@ public class ICONST extends Instruction implements ConstantPushInstruction, Type
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     ICONST() {
     }
 
 
+    @Impure
     public ICONST(int i) {
         super(org.apache.bcel.Constants.ICONST_0, (short) 1);
         if ((i >= -1) && (i <= 5)) {
@@ -48,6 +54,7 @@ public class ICONST extends Instruction implements ConstantPushInstruction, Type
     }
 
 
+    @SideEffectFree
     public Number getValue() {
         return new Integer(value);
     }
@@ -55,6 +62,7 @@ public class ICONST extends Instruction implements ConstantPushInstruction, Type
 
     /** @return Type.INT
      */
+    @Pure
     public Type getType( ConstantPoolGen cp ) {
         return Type.INT;
     }
@@ -68,6 +76,7 @@ public class ICONST extends Instruction implements ConstantPushInstruction, Type
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitPushInstruction(this);
         v.visitStackProducer(this);

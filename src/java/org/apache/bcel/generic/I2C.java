@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * I2C - Convert int to char
@@ -27,6 +29,8 @@ public class I2C extends ConversionInstruction {
 
     /** Convert int to char
      */
+    @SideEffectFree
+    @Impure
     public I2C() {
         super(org.apache.bcel.Constants.I2C);
     }
@@ -40,6 +44,7 @@ public class I2C extends ConversionInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

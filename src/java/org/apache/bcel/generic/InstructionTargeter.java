@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * Denote that a class targets InstructionHandles within an InstructionList. Namely
@@ -28,8 +30,10 @@ package org.apache.bcel.generic;
  */
 public interface InstructionTargeter {
 
+    @Pure
     public boolean containsTarget( InstructionHandle ih );
 
 
+    @Impure
     public void updateTarget( InstructionHandle old_ih, InstructionHandle new_ih );
 }

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Stack;
 
 /**
@@ -36,6 +39,7 @@ public class DescendingVisitor implements Visitor {
 
     /** @return container of current entitity, i.e., predecessor during traversal
      */
+    @Impure
     public Object predecessor() {
         return predecessor(0);
     }
@@ -45,6 +49,7 @@ public class DescendingVisitor implements Visitor {
      * @param level nesting level, i.e., 0 returns the direct predecessor
      * @return container of current entitity, i.e., predecessor during traversal
      */
+    @Impure
     public Object predecessor( int level ) {
         int size = stack.size();
         if ((size < 2) || (level < 0)) {
@@ -57,6 +62,7 @@ public class DescendingVisitor implements Visitor {
 
     /** @return current object
      */
+    @Pure
     public Object current() {
         return stack.peek();
     }
@@ -66,6 +72,7 @@ public class DescendingVisitor implements Visitor {
      * @param clazz Class to traverse
      * @param visitor visitor object to apply to all components
      */
+    @SideEffectFree
     public DescendingVisitor(JavaClass clazz, Visitor visitor) {
         this.clazz = clazz;
         this.visitor = visitor;
@@ -75,11 +82,13 @@ public class DescendingVisitor implements Visitor {
     /**
      * Start traversal.
      */
+    @Impure
     public void visit() {
         clazz.accept(this);
     }
 
 
+    @Impure
     public void visitJavaClass( JavaClass _clazz ) {
         stack.push(_clazz);
         _clazz.accept(visitor);
@@ -100,6 +109,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitField( Field field ) {
         stack.push(field);
         field.accept(visitor);
@@ -111,6 +121,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitConstantValue( ConstantValue cv ) {
         stack.push(cv);
         cv.accept(visitor);
@@ -118,6 +129,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitMethod( Method method ) {
         stack.push(method);
         method.accept(visitor);
@@ -129,6 +141,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitExceptionTable( ExceptionTable table ) {
         stack.push(table);
         table.accept(visitor);
@@ -136,6 +149,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitCode( Code code ) {
         stack.push(code);
         code.accept(visitor);
@@ -151,6 +165,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitCodeException( CodeException ce ) {
         stack.push(ce);
         ce.accept(visitor);
@@ -158,6 +173,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitLineNumberTable( LineNumberTable table ) {
         stack.push(table);
         table.accept(visitor);
@@ -169,6 +185,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitLineNumber( LineNumber number ) {
         stack.push(number);
         number.accept(visitor);
@@ -176,6 +193,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitLocalVariableTable( LocalVariableTable table ) {
         stack.push(table);
         table.accept(visitor);
@@ -187,6 +205,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitStackMap( StackMap table ) {
         stack.push(table);
         table.accept(visitor);
@@ -198,6 +217,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitStackMapEntry( StackMapEntry var ) {
         stack.push(var);
         var.accept(visitor);
@@ -205,6 +225,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitLocalVariable( LocalVariable var ) {
         stack.push(var);
         var.accept(visitor);
@@ -212,6 +233,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitConstantPool( ConstantPool cp ) {
         stack.push(cp);
         cp.accept(visitor);
@@ -225,6 +247,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitConstantClass( ConstantClass constant ) {
         stack.push(constant);
         constant.accept(visitor);
@@ -232,6 +255,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitConstantDouble( ConstantDouble constant ) {
         stack.push(constant);
         constant.accept(visitor);
@@ -239,6 +263,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitConstantFieldref( ConstantFieldref constant ) {
         stack.push(constant);
         constant.accept(visitor);
@@ -246,6 +271,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitConstantFloat( ConstantFloat constant ) {
         stack.push(constant);
         constant.accept(visitor);
@@ -253,6 +279,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitConstantInteger( ConstantInteger constant ) {
         stack.push(constant);
         constant.accept(visitor);
@@ -260,6 +287,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitConstantInterfaceMethodref( ConstantInterfaceMethodref constant ) {
         stack.push(constant);
         constant.accept(visitor);
@@ -267,6 +295,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitConstantLong( ConstantLong constant ) {
         stack.push(constant);
         constant.accept(visitor);
@@ -274,6 +303,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitConstantMethodref( ConstantMethodref constant ) {
         stack.push(constant);
         constant.accept(visitor);
@@ -281,6 +311,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitConstantNameAndType( ConstantNameAndType constant ) {
         stack.push(constant);
         constant.accept(visitor);
@@ -288,6 +319,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitConstantString( ConstantString constant ) {
         stack.push(constant);
         constant.accept(visitor);
@@ -295,6 +327,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitConstantUtf8( ConstantUtf8 constant ) {
         stack.push(constant);
         constant.accept(visitor);
@@ -302,6 +335,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitInnerClasses( InnerClasses ic ) {
         stack.push(ic);
         ic.accept(visitor);
@@ -313,6 +347,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitInnerClass( InnerClass inner ) {
         stack.push(inner);
         inner.accept(visitor);
@@ -320,6 +355,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitDeprecated( Deprecated attribute ) {
         stack.push(attribute);
         attribute.accept(visitor);
@@ -327,6 +363,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitSignature( Signature attribute ) {
         stack.push(attribute);
         attribute.accept(visitor);
@@ -334,6 +371,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitSourceFile( SourceFile attribute ) {
         stack.push(attribute);
         attribute.accept(visitor);
@@ -341,6 +379,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitSynthetic( Synthetic attribute ) {
         stack.push(attribute);
         attribute.accept(visitor);
@@ -348,6 +387,7 @@ public class DescendingVisitor implements Visitor {
     }
 
 
+    @Impure
     public void visitUnknown( Unknown attribute ) {
         stack.push(attribute);
         attribute.accept(visitor);

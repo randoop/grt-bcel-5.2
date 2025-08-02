@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * SASTORE - Store into short array
@@ -25,6 +27,8 @@ package org.apache.bcel.generic;
  */
 public class SASTORE extends ArrayInstruction implements StackConsumer {
 
+    @SideEffectFree
+    @Impure
     public SASTORE() {
         super(org.apache.bcel.Constants.SASTORE);
     }
@@ -38,6 +42,7 @@ public class SASTORE extends ArrayInstruction implements StackConsumer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackConsumer(this);
         v.visitExceptionThrower(this);

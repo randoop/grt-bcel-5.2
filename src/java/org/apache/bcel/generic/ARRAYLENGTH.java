@@ -15,6 +15,9 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /** 
  * ARRAYLENGTH -  Get length of array
@@ -27,6 +30,8 @@ public class ARRAYLENGTH extends Instruction implements ExceptionThrower, StackP
 
     /** Get length of array
      */
+    @SideEffectFree
+    @Impure
     public ARRAYLENGTH() {
         super(org.apache.bcel.Constants.ARRAYLENGTH, (short) 1);
     }
@@ -34,6 +39,7 @@ public class ARRAYLENGTH extends Instruction implements ExceptionThrower, StackP
 
     /** @return exceptions this instruction may cause
      */
+    @Pure
     public Class[] getExceptions() {
         return new Class[] {
             org.apache.bcel.ExceptionConstants.NULL_POINTER_EXCEPTION
@@ -49,6 +55,7 @@ public class ARRAYLENGTH extends Instruction implements ExceptionThrower, StackP
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitExceptionThrower(this);
         v.visitStackProducer(this);

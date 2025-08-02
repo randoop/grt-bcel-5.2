@@ -15,6 +15,9 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /** 
  * ATHROW -  Throw exception
@@ -28,6 +31,8 @@ public class ATHROW extends Instruction implements UnconditionalBranch, Exceptio
     /** 
      *  Throw exception
      */
+    @SideEffectFree
+    @Impure
     public ATHROW() {
         super(org.apache.bcel.Constants.ATHROW, (short) 1);
     }
@@ -35,6 +40,7 @@ public class ATHROW extends Instruction implements UnconditionalBranch, Exceptio
 
     /** @return exceptions this instruction may cause
      */
+    @Pure
     public Class[] getExceptions() {
         return new Class[] {
             org.apache.bcel.ExceptionConstants.THROWABLE
@@ -50,6 +56,7 @@ public class ATHROW extends Instruction implements UnconditionalBranch, Exceptio
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitUnconditionalBranch(this);
         v.visitExceptionThrower(this);

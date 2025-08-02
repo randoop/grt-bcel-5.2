@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * Implement this interface if you're interested in changes to an InstructionList object
@@ -25,5 +26,6 @@ package org.apache.bcel.generic;
  */
 public interface InstructionListObserver {
 
+    @SideEffectFree
     public void notify( InstructionList list );
 }

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -23,7 +26,7 @@ import java.io.IOException;
 /**
  * This class represents a stack map entry recording the types of
  * local variables and the the of stack items at a given byte code offset.
- * See CLDC specification �5.3.1.2
+ * See CLDC specification ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ§5.3.1.2
  *
  * @version $Id$
  * @author  <A HREF="mailto:m.dahm@gmx.de">M. Dahm</A>
@@ -45,6 +48,7 @@ public final class StackMapEntry implements Cloneable {
      * @param file Input stream
      * @throws IOException
      */
+    @Impure
     StackMapEntry(DataInputStream file, ConstantPool constant_pool) throws IOException {
         this(file.readShort(), file.readShort(), null, -1, null, constant_pool);
         types_of_locals = new StackMapType[number_of_locals];
@@ -59,6 +63,7 @@ public final class StackMapEntry implements Cloneable {
     }
 
 
+    @SideEffectFree
     public StackMapEntry(int byte_code_offset, int number_of_locals,
             StackMapType[] types_of_locals, int number_of_stack_items,
             StackMapType[] types_of_stack_items, ConstantPool constant_pool) {
@@ -77,6 +82,7 @@ public final class StackMapEntry implements Cloneable {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         file.writeShort(byte_code_offset);
         file.writeShort(number_of_locals);
@@ -93,6 +99,7 @@ public final class StackMapEntry implements Cloneable {
     /**
      * @return String representation.
      */
+    @Impure
     public final String toString() {
         StringBuffer buf = new StringBuffer(64);
         buf.append("(offset=").append(byte_code_offset);
@@ -121,51 +128,61 @@ public final class StackMapEntry implements Cloneable {
     }
 
 
+    @Impure
     public void setByteCodeOffset( int b ) {
         byte_code_offset = b;
     }
 
 
+    @Pure
     public int getByteCodeOffset() {
         return byte_code_offset;
     }
 
 
+    @Impure
     public void setNumberOfLocals( int n ) {
         number_of_locals = n;
     }
 
 
+    @Pure
     public int getNumberOfLocals() {
         return number_of_locals;
     }
 
 
+    @Impure
     public void setTypesOfLocals( StackMapType[] t ) {
         types_of_locals = t;
     }
 
 
+    @Pure
     public StackMapType[] getTypesOfLocals() {
         return types_of_locals;
     }
 
 
+    @Impure
     public void setNumberOfStackItems( int n ) {
         number_of_stack_items = n;
     }
 
 
+    @Pure
     public int getNumberOfStackItems() {
         return number_of_stack_items;
     }
 
 
+    @Impure
     public void setTypesOfStackItems( StackMapType[] t ) {
         types_of_stack_items = t;
     }
 
 
+    @Pure
     public StackMapType[] getTypesOfStackItems() {
         return types_of_stack_items;
     }
@@ -174,6 +191,7 @@ public final class StackMapEntry implements Cloneable {
     /**
      * @return deep copy of this object
      */
+    @SideEffectFree
     public StackMapEntry copy() {
         try {
             return (StackMapEntry) clone();
@@ -190,6 +208,7 @@ public final class StackMapEntry implements Cloneable {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackMapEntry(this);
     }
@@ -198,6 +217,7 @@ public final class StackMapEntry implements Cloneable {
     /**
      * @return Constant pool used by this object.
      */
+    @Pure
     public final ConstantPool getConstantPool() {
         return constant_pool;
     }
@@ -206,6 +226,7 @@ public final class StackMapEntry implements Cloneable {
     /**
      * @param constant_pool Constant pool to be used for this object.
      */
+    @Impure
     public final void setConstantPool( ConstantPool constant_pool ) {
         this.constant_pool = constant_pool;
     }

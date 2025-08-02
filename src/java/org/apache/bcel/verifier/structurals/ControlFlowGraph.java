@@ -17,6 +17,10 @@
 package org.apache.bcel.verifier.structurals;
 
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.Hashtable;
 import java.util.Map;
@@ -81,6 +85,7 @@ public class ControlFlowGraph{
 		 * Creates an InstructionHandleImpl object from an InstructionHandle.
 		 * Creation of one per InstructionHandle suffices. Don't create more.
 		 */
+		@Impure
 		public InstructionContextImpl(InstructionHandle inst){
 			if (inst == null) {
                 throw new AssertionViolatedException("Cannot instantiate InstructionContextImpl from NULL.");
@@ -92,11 +97,13 @@ public class ControlFlowGraph{
 		}
 
 		/* Satisfies InstructionContext.getTag(). */
+		@Pure
 		public int getTag(){
 			return TAG;
 		}
 
 		/* Satisfies InstructionContext.setTag(int). */
+		@Impure
 		public void setTag(int tag){
 			TAG = tag;
 		}
@@ -104,6 +111,8 @@ public class ControlFlowGraph{
 		/**
 		 * Returns the exception handlers of this instruction.
 		 */
+		@SideEffectFree
+		@Impure
 		public ExceptionHandler[] getExceptionHandlers(){
 			return exceptionhandlers.getExceptionHandlers(getInstruction());
 		}
@@ -111,6 +120,7 @@ public class ControlFlowGraph{
 		/**
 		 * Returns a clone of the "outgoing" frame situation with respect to the given ExecutionChain.
 		 */	
+		@Impure
 		public Frame getOutFrame(ArrayList execChain){
 			executionPredecessors = execChain;
 
@@ -126,6 +136,8 @@ public class ControlFlowGraph{
 			return org.getClone();
 		}
 
+    @SideEffectFree
+    @Impure
     public Frame getInFrame() {
 		  Frame org;
 			
@@ -154,6 +166,7 @@ public class ControlFlowGraph{
 		 * @return true - if and only if the "outgoing" frame situation
 		 * changed from the one before execute()ing.
 		 */
+		@Impure
 		public boolean execute(Frame inFrame, ArrayList execPreds, InstConstraintVisitor icv, ExecutionVisitor ev){
 
 			executionPredecessors = (ArrayList) execPreds.clone();
@@ -214,6 +227,7 @@ public class ControlFlowGraph{
 		/**
 		 * Returns a simple String representation of this InstructionContext.
 		 */
+		@Impure
 		public String toString(){
 		//TODO: Put information in the brackets, e.g.
 		//      Is this an ExceptionHandler? Is this a RET? Is this the start of
@@ -226,6 +240,7 @@ public class ControlFlowGraph{
 		 * Does the actual merging (vmspec2, page 146).
 		 * Returns true IFF this.inFrame was changed in course of merging with inFrame.
 		 */
+		@Impure
 		private boolean mergeInFrames(Frame inFrame){
 			// TODO: Can be performance-improved.
 			Frame inF = (Frame) inFrames.get(lastExecutionJSR());
@@ -253,6 +268,7 @@ public class ControlFlowGraph{
 		 * while execute(Frame, ArrayList)-ing the code represented
 		 * by the surrounding ControlFlowGraph.
 		 */
+		@SideEffectFree
 		private String getExecutionChain(){
 			String s = this.toString();
 			for (int i=executionPredecessors.size()-1; i>=0; i--){
@@ -267,6 +283,7 @@ public class ControlFlowGraph{
 		 * This extended message will then reflect the execution flow needed to get to the constraint
 		 * violation that triggered the throwing of the "e" object.
 		 */
+		@Impure
 		private void extendMessageWithFlow(StructuralCodeConstraintException e){
 			String s = "Execution flow:\n";
 			e.extendMessage("", s+getExecutionChain());
@@ -275,6 +292,7 @@ public class ControlFlowGraph{
 		/*
 		 * Fulfils the contract of InstructionContext.getInstruction().
 		 */
+		@Pure
 		public InstructionHandle getInstruction(){
 			return instruction;
 		}
@@ -286,6 +304,8 @@ public class ControlFlowGraph{
 		 * we were called by this one.
 		 * Returns null if we were called from the top level.
 		 */
+		@Pure
+		@Impure
 		private InstructionContextImpl lastExecutionJSR(){
 			
 			int size = executionPredecessors.size();
@@ -308,6 +328,7 @@ public class ControlFlowGraph{
 		}
 
 		/* Satisfies InstructionContext.getSuccessors(). */
+		@Impure
 		public InstructionContext[] getSuccessors(){
 			return contextsOf(_getSuccessors());
 		}
@@ -319,6 +340,7 @@ public class ControlFlowGraph{
 		 * (opposed to its physical successor) as defined here.
 		 */
 // TODO: implement caching!
+		@Impure
 		private InstructionHandle[] _getSuccessors(){
 			final InstructionHandle[] empty = new InstructionHandle[0];
 			final InstructionHandle[] single = new InstructionHandle[1];
@@ -405,6 +427,7 @@ public class ControlFlowGraph{
 	/** 
 	 * A Control Flow Graph.
 	 */
+	@Impure
 	public ControlFlowGraph(MethodGen method_gen){
 		subroutines = new Subroutines(method_gen);
 		exceptionhandlers = new ExceptionHandlers(method_gen);
@@ -420,6 +443,8 @@ public class ControlFlowGraph{
 	/**
 	 * Returns the InstructionContext of a given instruction.
 	 */
+	@Pure
+	@Deterministic
 	public InstructionContext contextOf(InstructionHandle inst){
 		InstructionContext ic = (InstructionContext) instructionContexts.get(inst);
 		if (ic == null){
@@ -432,6 +457,7 @@ public class ControlFlowGraph{
 	 * Returns the InstructionContext[] of a given InstructionHandle[],
 	 * in a naturally ordered manner.
 	 */
+	@Impure
 	public InstructionContext[] contextsOf(InstructionHandle[] insts){
 		InstructionContext[] ret = new InstructionContext[insts.length];
 		for (int i=0; i<insts.length; i++){
@@ -445,6 +471,7 @@ public class ControlFlowGraph{
 	 * for the method whose control flow is represented by this ControlFlowGraph
 	 * <B>(NOT ORDERED!)</B>.
 	 */
+	@SideEffectFree
 	public InstructionContext[] getInstructionContexts(){
 		InstructionContext[] ret = new InstructionContext[instructionContexts.values().size()];
 		return (InstructionContext[]) instructionContexts.values().toArray(ret);
@@ -454,6 +481,7 @@ public class ControlFlowGraph{
 	 * Returns true, if and only if the said instruction is not reachable; that means,
 	 * if it is not part of this ControlFlowGraph.
 	 */
+	@Impure
 	public boolean isDead(InstructionHandle i){
         return subroutines.subroutineOf(i) == null;
 	}	 

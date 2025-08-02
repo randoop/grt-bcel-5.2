@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Wrapper class for `compound' operations, virtual instructions that
@@ -34,5 +35,6 @@ package org.apache.bcel.generic;
  */
 public interface CompoundInstruction {
 
+    @Impure
     public InstructionList getInstructionList();
 }

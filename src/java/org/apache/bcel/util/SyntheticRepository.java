@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.ref.SoftReference;
@@ -53,16 +56,19 @@ public class SyntheticRepository implements Repository {
     private Map _loadedClasses = new HashMap(); // CLASSNAME X JAVACLASS
 
 
+    @SideEffectFree
     private SyntheticRepository(ClassPath path) {
         _path = path;
     }
 
 
+    @Impure
     public static SyntheticRepository getInstance() {
         return getInstance(ClassPath.SYSTEM_CLASS_PATH);
     }
 
 
+    @Impure
     public static SyntheticRepository getInstance( ClassPath classPath ) {
         SyntheticRepository rep = (SyntheticRepository) _instances.get(classPath);
         if (rep == null) {
@@ -76,6 +82,7 @@ public class SyntheticRepository implements Repository {
     /**
      * Store a new JavaClass instance into this Repository.
      */
+    @Impure
     public void storeClass( JavaClass clazz ) {
         _loadedClasses.put(clazz.getClassName(), new SoftReference(clazz));
         clazz.setRepository(this);
@@ -85,6 +92,7 @@ public class SyntheticRepository implements Repository {
     /**
      * Remove class from repository
      */
+    @Impure
     public void removeClass( JavaClass clazz ) {
         _loadedClasses.remove(clazz.getClassName());
     }
@@ -93,6 +101,7 @@ public class SyntheticRepository implements Repository {
     /**
      * Find an already defined (cached) JavaClass object by name.
      */
+    @SideEffectFree
     public JavaClass findClass( String className ) {
         SoftReference ref = (SoftReference) _loadedClasses.get(className);
         if (ref == null) {
@@ -113,6 +122,7 @@ public class SyntheticRepository implements Repository {
      * @throws ClassNotFoundException if the class is not in the
      *   Repository, and could not be found on the classpath
      */
+    @Impure
     public JavaClass loadClass( String className ) throws ClassNotFoundException {
         if (className == null || className.equals("")) {
             throw new IllegalArgumentException("Invalid class name " + className);
@@ -144,6 +154,7 @@ public class SyntheticRepository implements Repository {
      * @throws ClassNotFoundException if the class is not in the
      *   Repository, and its representation could not be found
      */
+    @Impure
     public JavaClass loadClass( Class clazz ) throws ClassNotFoundException {
         String className = clazz.getName();
         JavaClass repositoryClass = findClass(className);
@@ -159,6 +170,7 @@ public class SyntheticRepository implements Repository {
     }
 
 
+    @Impure
     private JavaClass loadClass( InputStream is, String className ) throws ClassNotFoundException {
         try {
             if (is != null) {
@@ -177,6 +189,7 @@ public class SyntheticRepository implements Repository {
 
     /** ClassPath associated with the Repository.
      */
+    @Pure
     public ClassPath getClassPath() {
         return _path;
     }
@@ -184,6 +197,7 @@ public class SyntheticRepository implements Repository {
 
     /** Clear all entries from cache.
      */
+    @Impure
     public void clear() {
         _loadedClasses.clear();
     }

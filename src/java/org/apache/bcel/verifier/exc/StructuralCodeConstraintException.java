@@ -15,6 +15,8 @@
  *
  */ 
 package org.apache.bcel.verifier.exc;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Instances of this class are thrown by BCEL's class file verifier "JustIce" when
@@ -33,12 +35,16 @@ public class StructuralCodeConstraintException extends CodeConstraintException{
 	/**
 	 * Constructs a new StructuralCodeConstraintException with the specified error message.
 	 */
+	@SideEffectFree
+	@Impure
 	public StructuralCodeConstraintException(String message){
 		super(message);
 	}
 	/**
 	 * Constructs a new StructuralCodeConstraintException with null as its error message string.
 	 */
+	@SideEffectFree
+	@Impure
 	public StructuralCodeConstraintException(){
 		super();
 	}

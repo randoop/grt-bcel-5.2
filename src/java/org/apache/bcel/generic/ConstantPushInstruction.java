@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Denotes a push instruction that produces a literal on the stack
@@ -28,5 +29,6 @@ package org.apache.bcel.generic;
  */
 public interface ConstantPushInstruction extends PushInstruction, TypedInstruction {
 
+    @Impure
     public Number getValue();
 }

@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * DREM - Remainder of doubles
@@ -28,6 +30,8 @@ public class DREM extends ArithmeticInstruction {
 
     /** Remainder of doubles
      */
+    @SideEffectFree
+    @Impure
     public DREM() {
         super(org.apache.bcel.Constants.DREM);
     }
@@ -41,6 +45,7 @@ public class DREM extends ArithmeticInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.Constants;
 import org.apache.bcel.ExceptionConstants;
 
@@ -35,20 +37,25 @@ public class GETFIELD extends FieldInstruction implements ExceptionThrower, Stac
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     GETFIELD() {
     }
 
 
+    @Impure
     public GETFIELD(int index) {
         super(Constants.GETFIELD, index);
     }
 
 
+    @Impure
     public int produceStack( ConstantPoolGen cpg ) {
         return getFieldSize(cpg);
     }
 
 
+    @Impure
     public Class[] getExceptions() {
         Class[] cs = new Class[2 + ExceptionConstants.EXCS_FIELD_AND_METHOD_RESOLUTION.length];
         System.arraycopy(ExceptionConstants.EXCS_FIELD_AND_METHOD_RESOLUTION, 0, cs, 0,
@@ -67,6 +74,7 @@ public class GETFIELD extends FieldInstruction implements ExceptionThrower, Stac
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitExceptionThrower(this);
         v.visitStackConsumer(this);

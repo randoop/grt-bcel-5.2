@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Denotes that an instruction may start the process of loading and resolving 
@@ -31,6 +32,7 @@ public interface LoadClass {
      * @return object type that may be loaded or null if a primitive is
      * referenced
      */
+    @Impure
     public ObjectType getLoadClassType( ConstantPoolGen cpg );
 
 
@@ -46,5 +48,6 @@ public interface LoadClass {
      * an int[][].
      * @see #getLoadClassType(ConstantPoolGen)
      */
+    @Impure
     public Type getType( ConstantPoolGen cpg );
 }

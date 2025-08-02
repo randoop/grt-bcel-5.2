@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.Hashtable;
 import java.util.Iterator;
@@ -66,6 +69,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     private List code_attrs_vec = new ArrayList();
     private static BCELComparator _cmp = new BCELComparator() {
 
+        @Impure
         public boolean equals( Object o1, Object o2 ) {
             MethodGen THIS = (MethodGen) o1;
             MethodGen THAT = (MethodGen) o2;
@@ -74,6 +78,7 @@ public class MethodGen extends FieldGenOrMethodGen {
         }
 
 
+        @Impure
         public int hashCode( Object o ) {
             MethodGen THIS = (MethodGen) o;
             return THIS.getSignature().hashCode() ^ THIS.getName().hashCode();
@@ -103,6 +108,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      * abstract or native methods
      * @param cp constant pool
      */
+    @Impure
     public MethodGen(int access_flags, Type return_type, Type[] arg_types, String[] arg_names,
             String method_name, String class_name, InstructionList il, ConstantPoolGen cp) {
         setAccessFlags(access_flags);
@@ -160,6 +166,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      * @param class_name class name containing this method
      * @param cp constant pool
      */
+    @Impure
     public MethodGen(Method m, String class_name, ConstantPoolGen cp) {
         this(m.getAccessFlags(), Type.getReturnType(m.getSignature()), Type.getArgumentTypes(m
                 .getSignature()), null /* may be overridden anyway */
@@ -255,6 +262,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      * @return new local variable object
      * @see LocalVariable
      */
+    @Impure
     public LocalVariableGen addLocalVariable( String name, Type type, int slot,
             InstructionHandle start, InstructionHandle end ) {
         byte t = type.getType();
@@ -290,6 +298,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      * @return new local variable object
      * @see LocalVariable
      */
+    @Impure
     public LocalVariableGen addLocalVariable( String name, Type type, InstructionHandle start,
             InstructionHandle end ) {
         return addLocalVariable(name, type, max_locals, start, end);
@@ -300,6 +309,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      * Remove a local variable, its slot will not be reused, if you do not use addLocalVariable
      * with an explicit index argument.
      */
+    @Impure
     public void removeLocalVariable( LocalVariableGen l ) {
         variable_vec.remove(l);
     }
@@ -308,6 +318,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * Remove all local variables.
      */
+    @Impure
     public void removeLocalVariables() {
         variable_vec.clear();
     }
@@ -316,6 +327,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * Sort local variables by index
      */
+    @Impure
     private static final void sort( LocalVariableGen[] vars, int l, int r ) {
         int i = l, j = r;
         int m = vars[(l + r) / 2].getIndex();
@@ -350,6 +362,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      * 
      * @return array of declared local variables sorted by index
      */
+    @Impure
     public LocalVariableGen[] getLocalVariables() {
         int size = variable_vec.size();
         LocalVariableGen[] lg = new LocalVariableGen[size];
@@ -372,6 +385,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * @return `LocalVariableTable' attribute of all the local variables of this method.
      */
+    @Impure
     public LocalVariableTable getLocalVariableTable( ConstantPoolGen cp ) {
         LocalVariableGen[] lg = getLocalVariables();
         int size = lg.length;
@@ -391,6 +405,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      * @return new line number object
      * @see LineNumber
      */
+    @Impure
     public LineNumberGen addLineNumber( InstructionHandle ih, int src_line ) {
         LineNumberGen l = new LineNumberGen(ih, src_line);
         line_number_vec.add(l);
@@ -401,6 +416,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * Remove a line number.
      */
+    @Impure
     public void removeLineNumber( LineNumberGen l ) {
         line_number_vec.remove(l);
     }
@@ -409,6 +425,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * Remove all line numbers.
      */
+    @Impure
     public void removeLineNumbers() {
         line_number_vec.clear();
     }
@@ -417,6 +434,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /*
      * @return array of line numbers
      */
+    @SideEffectFree
     public LineNumberGen[] getLineNumbers() {
         LineNumberGen[] lg = new LineNumberGen[line_number_vec.size()];
         line_number_vec.toArray(lg);
@@ -427,6 +445,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * @return `LineNumberTable' attribute of all the local variables of this method.
      */
+    @Impure
     public LineNumberTable getLineNumberTable( ConstantPoolGen cp ) {
         int size = line_number_vec.size();
         LineNumber[] ln = new LineNumber[size];
@@ -452,6 +471,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      * exception is handled
      * @return new exception handler object
      */
+    @Impure
     public CodeExceptionGen addExceptionHandler( InstructionHandle start_pc,
             InstructionHandle end_pc, InstructionHandle handler_pc, ObjectType catch_type ) {
         if ((start_pc == null) || (end_pc == null) || (handler_pc == null)) {
@@ -466,6 +486,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * Remove an exception handler.
      */
+    @Impure
     public void removeExceptionHandler( CodeExceptionGen c ) {
         exception_vec.remove(c);
     }
@@ -474,6 +495,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * Remove all line numbers.
      */
+    @Impure
     public void removeExceptionHandlers() {
         exception_vec.clear();
     }
@@ -482,6 +504,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /*
      * @return array of declared exception handlers
      */
+    @SideEffectFree
     public CodeExceptionGen[] getExceptionHandlers() {
         CodeExceptionGen[] cg = new CodeExceptionGen[exception_vec.size()];
         exception_vec.toArray(cg);
@@ -492,6 +515,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * @return code exceptions for `Code' attribute
      */
+    @Impure
     private CodeException[] getCodeExceptions() {
         int size = exception_vec.size();
         CodeException[] c_exc = new CodeException[size];
@@ -511,6 +535,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      *
      * @param class_name (fully qualified) name of exception
      */
+    @Impure
     public void addException( String class_name ) {
         throws_vec.add(class_name);
     }
@@ -519,6 +544,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * Remove an exception.
      */
+    @Impure
     public void removeException( String c ) {
         throws_vec.remove(c);
     }
@@ -527,6 +553,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * Remove all exceptions.
      */
+    @Impure
     public void removeExceptions() {
         throws_vec.clear();
     }
@@ -535,6 +562,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /*
      * @return array of thrown exceptions
      */
+    @SideEffectFree
     public String[] getExceptions() {
         String[] e = new String[throws_vec.size()];
         throws_vec.toArray(e);
@@ -545,6 +573,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * @return `Exceptions' attribute of all the exceptions thrown by this method.
      */
+    @Impure
     private ExceptionTable getExceptionTable( ConstantPoolGen cp ) {
         int size = throws_vec.size();
         int[] ex = new int[size];
@@ -567,6 +596,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      *
      * @param a attribute to be added
      */
+    @Impure
     public void addCodeAttribute( Attribute a ) {
         code_attrs_vec.add(a);
     }
@@ -575,6 +605,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * Remove a code attribute.
      */
+    @Impure
     public void removeCodeAttribute( Attribute a ) {
         code_attrs_vec.remove(a);
     }
@@ -583,6 +614,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * Remove all code attributes.
      */
+    @Impure
     public void removeCodeAttributes() {
         code_attrs_vec.clear();
     }
@@ -591,6 +623,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * @return all attributes of this method.
      */
+    @SideEffectFree
     public Attribute[] getCodeAttributes() {
         Attribute[] attributes = new Attribute[code_attrs_vec.size()];
         code_attrs_vec.toArray(attributes);
@@ -604,6 +637,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      *
      * @return method object
      */
+    @Impure
     public Method getMethod() {
         String signature = getSignature();
         int name_index = cp.addUtf8(name);
@@ -678,6 +712,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      * object refering to them, i.e., branch instructions, local variables and
      * exception handlers.
      */
+    @Impure
     public void removeNOPs() {
         if (il != null) {
             InstructionHandle next;
@@ -706,11 +741,13 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * Set maximum number of local variables.
      */
+    @Impure
     public void setMaxLocals( int m ) {
         max_locals = m;
     }
 
 
+    @Pure
     public int getMaxLocals() {
         return max_locals;
     }
@@ -719,11 +756,13 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * Set maximum stack size for this method.
      */
+    @Impure
     public void setMaxStack( int m ) {
         max_stack = m;
     }
 
 
+    @Pure
     public int getMaxStack() {
         return max_stack;
     }
@@ -731,76 +770,92 @@ public class MethodGen extends FieldGenOrMethodGen {
 
     /** @return class that contains this method
      */
+    @Pure
     public String getClassName() {
         return class_name;
     }
 
 
+    @Impure
     public void setClassName( String class_name ) {
         this.class_name = class_name;
     }
 
 
+    @Impure
     public void setReturnType( Type return_type ) {
         setType(return_type);
     }
 
 
+    @Pure
+    @Impure
     public Type getReturnType() {
         return getType();
     }
 
 
+    @Impure
     public void setArgumentTypes( Type[] arg_types ) {
         this.arg_types = arg_types;
     }
 
 
+    @SideEffectFree
     public Type[] getArgumentTypes() {
         return (Type[]) arg_types.clone();
     }
 
 
+    @Impure
     public void setArgumentType( int i, Type type ) {
         arg_types[i] = type;
     }
 
 
+    @Pure
     public Type getArgumentType( int i ) {
         return arg_types[i];
     }
 
 
+    @Impure
     public void setArgumentNames( String[] arg_names ) {
         this.arg_names = arg_names;
     }
 
 
+    @SideEffectFree
     public String[] getArgumentNames() {
         return (String[]) arg_names.clone();
     }
 
 
+    @Impure
     public void setArgumentName( int i, String name ) {
         arg_names[i] = name;
     }
 
 
+    @Pure
     public String getArgumentName( int i ) {
         return arg_names[i];
     }
 
 
+    @Pure
     public InstructionList getInstructionList() {
         return il;
     }
 
 
+    @Impure
     public void setInstructionList( InstructionList il ) {
         this.il = il;
     }
 
 
+    @Impure
     public String getSignature() {
         return Type.getMethodSignature(type, arg_types);
     }
@@ -809,6 +864,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * Computes max. stack size by performing control flow analysis.
      */
+    @Impure
     public void setMaxStack() {
         if (il != null) {
             max_stack = getMaxStack(cp, il, getExceptionHandlers());
@@ -821,6 +877,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * Compute maximum number of local variables.
      */
+    @Impure
     public void setMaxLocals() {
         if (il != null) {
             int max = isStatic() ? 0 : 1;
@@ -850,6 +907,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /** Do not/Do produce attributes code attributesLineNumberTable and
      * LocalVariableTable, like javac -O
      */
+    @Impure
     public void stripAttributes( boolean flag ) {
         strip_attributes = flag;
     }
@@ -860,6 +918,7 @@ public class MethodGen extends FieldGenOrMethodGen {
         int stackDepth;
 
 
+        @SideEffectFree
         BranchTarget(InstructionHandle target, int stackDepth) {
             this.target = target;
             this.stackDepth = stackDepth;
@@ -872,6 +931,7 @@ public class MethodGen extends FieldGenOrMethodGen {
         Hashtable visitedTargets = new Hashtable();
 
 
+        @Impure
         public void push( InstructionHandle target, int stackDepth ) {
             if (visited(target)) {
                 return;
@@ -880,6 +940,7 @@ public class MethodGen extends FieldGenOrMethodGen {
         }
 
 
+        @Impure
         public BranchTarget pop() {
             if (!branchTargets.empty()) {
                 BranchTarget bt = (BranchTarget) branchTargets.pop();
@@ -889,6 +950,7 @@ public class MethodGen extends FieldGenOrMethodGen {
         }
 
 
+        @Impure
         private final BranchTarget visit( InstructionHandle target, int stackDepth ) {
             BranchTarget bt = new BranchTarget(target, stackDepth);
             visitedTargets.put(target, bt);
@@ -896,6 +958,7 @@ public class MethodGen extends FieldGenOrMethodGen {
         }
 
 
+        @Pure
         private final boolean visited( InstructionHandle target ) {
             return (visitedTargets.get(target) != null);
         }
@@ -907,6 +970,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      *
      * @return maximum stack depth used by method
      */
+    @Impure
     public static int getMaxStack( ConstantPoolGen cp, InstructionList il, CodeExceptionGen[] et ) {
         BranchStack branchTargets = new BranchStack();
         /* Initially, populate the branch stack with the exception
@@ -982,6 +1046,7 @@ public class MethodGen extends FieldGenOrMethodGen {
 
     /** Add observer for this object.
      */
+    @Impure
     public void addObserver( MethodObserver o ) {
         if (observers == null) {
             observers = new ArrayList();
@@ -992,6 +1057,7 @@ public class MethodGen extends FieldGenOrMethodGen {
 
     /** Remove observer for this object.
      */
+    @Impure
     public void removeObserver( MethodObserver o ) {
         if (observers != null) {
             observers.remove(o);
@@ -1003,6 +1069,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      * automatically whenever the state has changed, but has to be
      * called by the user after he has finished editing the object.
      */
+    @Impure
     public void update() {
         if (observers != null) {
             for (Iterator e = observers.iterator(); e.hasNext();) {
@@ -1018,6 +1085,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      *
      * @return String representation of the method.
      */
+    @Impure
     public final String toString() {
         String access = Utility.accessToString(access_flags);
         String signature = Type.getMethodSignature(type, arg_types);
@@ -1035,6 +1103,7 @@ public class MethodGen extends FieldGenOrMethodGen {
 
     /** @return deep copy of this method
      */
+    @Impure
     public MethodGen copy( String class_name, ConstantPoolGen cp ) {
         Method m = ((MethodGen) clone()).getMethod();
         MethodGen mg = new MethodGen(m, class_name, this.cp);
@@ -1049,6 +1118,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * @return Comparison strategy object
      */
+    @Pure
     public static BCELComparator getComparator() {
         return _cmp;
     }
@@ -1057,6 +1127,7 @@ public class MethodGen extends FieldGenOrMethodGen {
     /**
      * @param comparator Comparison strategy object
      */
+    @Impure
     public static void setComparator( BCELComparator comparator ) {
         _cmp = comparator;
     }
@@ -1069,6 +1140,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      * 
      * @see java.lang.Object#equals(java.lang.Object)
      */
+    @Impure
     public boolean equals( Object obj ) {
         return _cmp.equals(this, obj);
     }
@@ -1080,6 +1152,7 @@ public class MethodGen extends FieldGenOrMethodGen {
      * 
      * @see java.lang.Object#hashCode()
      */
+    @Impure
     public int hashCode() {
         return _cmp.hashCode(this);
     }

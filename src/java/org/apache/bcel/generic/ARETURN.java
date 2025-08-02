@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * ARETURN -  Return reference from method
@@ -28,6 +30,8 @@ public class ARETURN extends ReturnInstruction {
     /** 
      * Return reference from method
      */
+    @SideEffectFree
+    @Impure
     public ARETURN() {
         super(org.apache.bcel.Constants.ARETURN);
     }
@@ -41,6 +45,7 @@ public class ARETURN extends ReturnInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitExceptionThrower(this);
         v.visitTypedInstruction(this);

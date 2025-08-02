@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * BALOAD - Load byte or boolean from array
@@ -27,6 +29,8 @@ public class BALOAD extends ArrayInstruction implements StackProducer {
 
     /** Load byte or boolean from array
      */
+    @SideEffectFree
+    @Impure
     public BALOAD() {
         super(org.apache.bcel.Constants.BALOAD);
     }
@@ -40,6 +44,7 @@ public class BALOAD extends ArrayInstruction implements StackProducer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackProducer(this);
         v.visitExceptionThrower(this);

@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * ISTORE - Store int from stack into local variable
@@ -29,6 +31,8 @@ public class ISTORE extends StoreInstruction {
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     ISTORE() {
         super(org.apache.bcel.Constants.ISTORE, org.apache.bcel.Constants.ISTORE_0);
     }
@@ -37,6 +41,7 @@ public class ISTORE extends StoreInstruction {
     /** Store int into local variable
      * @param n index of local variable
      */
+    @Impure
     public ISTORE(int n) {
         super(org.apache.bcel.Constants.ISTORE, org.apache.bcel.Constants.ISTORE_0, n);
     }
@@ -50,6 +55,7 @@ public class ISTORE extends StoreInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         super.accept(v);
         v.visitISTORE(this);

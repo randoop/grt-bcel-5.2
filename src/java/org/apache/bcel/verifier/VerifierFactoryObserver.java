@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.verifier;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * VerifierFactoryObserver instances are notified when new Verifier
@@ -35,5 +36,6 @@ public interface VerifierFactoryObserver {
      * The String argument is the fully qualified class name of a class a
      * new Verifier instance created by the VerifierFactory operates on.
      */
+    @Impure
     public void update( String s );
 }

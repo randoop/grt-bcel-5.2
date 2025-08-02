@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.Constants;
 
 /** 
@@ -37,6 +40,7 @@ public final class PUSH implements CompoundInstruction, VariableLengthInstructio
      * @param cp Constant pool
      * @param value to be pushed 
      */
+    @Impure
     public PUSH(ConstantPoolGen cp, int value) {
         if ((value >= -1) && (value <= 5)) {
             instruction = INSTRUCTIONS[Constants.ICONST_0 + value];
@@ -54,6 +58,7 @@ public final class PUSH implements CompoundInstruction, VariableLengthInstructio
      * @param cp Constant pool
      * @param value to be pushed 
      */
+    @SideEffectFree
     public PUSH(ConstantPoolGen cp, boolean value) {
         instruction = INSTRUCTIONS[Constants.ICONST_0 + (value ? 1 : 0)];
     }
@@ -63,6 +68,7 @@ public final class PUSH implements CompoundInstruction, VariableLengthInstructio
      * @param cp Constant pool
      * @param value to be pushed 
      */
+    @Impure
     public PUSH(ConstantPoolGen cp, float value) {
         if (value == 0.0) {
             instruction = FCONST_0;
@@ -80,6 +86,7 @@ public final class PUSH implements CompoundInstruction, VariableLengthInstructio
      * @param cp Constant pool
      * @param value to be pushed 
      */
+    @Impure
     public PUSH(ConstantPoolGen cp, long value) {
         if (value == 0) {
             instruction = LCONST_0;
@@ -95,6 +102,7 @@ public final class PUSH implements CompoundInstruction, VariableLengthInstructio
      * @param cp Constant pool
      * @param value to be pushed 
      */
+    @Impure
     public PUSH(ConstantPoolGen cp, double value) {
         if (value == 0.0) {
             instruction = DCONST_0;
@@ -110,6 +118,7 @@ public final class PUSH implements CompoundInstruction, VariableLengthInstructio
      * @param cp Constant pool
      * @param value to be pushed 
      */
+    @Impure
     public PUSH(ConstantPoolGen cp, String value) {
         if (value == null) {
             instruction = ACONST_NULL;
@@ -123,6 +132,7 @@ public final class PUSH implements CompoundInstruction, VariableLengthInstructio
      * @param cp Constant pool
      * @param value to be pushed 
      */
+    @Impure
     public PUSH(ConstantPoolGen cp, Number value) {
         if ((value instanceof Integer) || (value instanceof Short) || (value instanceof Byte)) {
             instruction = new PUSH(cp, value.intValue()).instruction;
@@ -145,6 +155,7 @@ public final class PUSH implements CompoundInstruction, VariableLengthInstructio
      * @param cp Constant pool
      * @param value to be pushed 
      */
+    @Impure
     public PUSH(ConstantPoolGen cp, Character value) {
         this(cp, value.charValue());
     }
@@ -154,16 +165,20 @@ public final class PUSH implements CompoundInstruction, VariableLengthInstructio
      * @param cp Constant pool
      * @param value to be pushed 
      */
+    @SideEffectFree
+    @Impure
     public PUSH(ConstantPoolGen cp, Boolean value) {
         this(cp, value.booleanValue());
     }
 
 
+    @Impure
     public final InstructionList getInstructionList() {
         return new InstructionList(instruction);
     }
 
 
+    @Pure
     public final Instruction getInstruction() {
         return instruction;
     }
@@ -172,6 +187,7 @@ public final class PUSH implements CompoundInstruction, VariableLengthInstructio
     /**
      * @return mnemonic for instruction
      */
+    @SideEffectFree
     public String toString() {
         return instruction.toString() + " (PUSH)";
     }

@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Get the type associated with an instruction, int for ILOAD, or the type
@@ -25,5 +26,6 @@ package org.apache.bcel.generic;
  */
 public interface TypedInstruction {
 
+    @Impure
     public Type getType( ConstantPoolGen cpg );
 }

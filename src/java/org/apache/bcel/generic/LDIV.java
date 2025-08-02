@@ -15,6 +15,9 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * LDIV - Divide longs
@@ -26,11 +29,14 @@ package org.apache.bcel.generic;
  */
 public class LDIV extends ArithmeticInstruction implements ExceptionThrower {
 
+    @SideEffectFree
+    @Impure
     public LDIV() {
         super(org.apache.bcel.Constants.LDIV);
     }
 
 
+    @Pure
     public Class[] getExceptions() {
         return new Class[] {
             org.apache.bcel.ExceptionConstants.ARITHMETIC_EXCEPTION
@@ -46,6 +52,7 @@ public class LDIV extends ArithmeticInstruction implements ExceptionThrower {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitExceptionThrower(this);
         v.visitTypedInstruction(this);

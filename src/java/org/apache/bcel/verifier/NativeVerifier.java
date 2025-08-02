@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.verifier;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * The NativeVerifier class implements a main(String[] args) method that's
@@ -31,6 +33,7 @@ public abstract class NativeVerifier {
     /**
      * This class must not be instantiated.
      */
+    @SideEffectFree
     private NativeVerifier() {
     }
 
@@ -38,6 +41,7 @@ public abstract class NativeVerifier {
     /**
      * Works only on the first argument.
      */
+    @Impure
     public static void main( String[] args ) {
         if (args.length != 1) {
             System.out.println("Verifier front-end: need exactly one argument.");

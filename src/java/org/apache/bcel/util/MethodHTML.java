@@ -16,6 +16,7 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -42,6 +43,7 @@ final class MethodHTML implements org.apache.bcel.Constants {
     private AttributeHTML attribute_html;
 
 
+    @Impure
     MethodHTML(String dir, String class_name, Method[] methods, Field[] fields,
             ConstantHTML constant_html, AttributeHTML attribute_html) throws IOException {
         this.class_name = class_name;
@@ -72,6 +74,7 @@ final class MethodHTML implements org.apache.bcel.Constants {
      * @param field field to print
      * @exception java.io.IOException
      */
+    @Impure
     private void writeField( Field field ) throws IOException {
         String type = Utility.signatureToString(field.getSignature());
         String name = field.getName();
@@ -99,6 +102,7 @@ final class MethodHTML implements org.apache.bcel.Constants {
     }
 
 
+    @Impure
     private final void writeMethod( Method method, int method_number ) throws IOException {
         // Get raw signature
         String signature = method.getSignature();

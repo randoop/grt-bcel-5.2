@@ -15,6 +15,7 @@
  *
  */
 package org.apache.bcel.classfile;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Denote class to have an accept method();
@@ -24,5 +25,6 @@ package org.apache.bcel.classfile;
  */
 public interface Node {
 
+    @Impure
     public void accept( Visitor obj );
 }

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.classfile.LineNumber;
 
 /** 
@@ -38,6 +41,7 @@ public class LineNumberGen implements InstructionTargeter, Cloneable, java.io.Se
      *
      * @param ih instruction handle to reference
      */
+    @Impure
     public LineNumberGen(InstructionHandle ih, int src_line) {
         setInstruction(ih);
         setSourceLine(src_line);
@@ -47,6 +51,7 @@ public class LineNumberGen implements InstructionTargeter, Cloneable, java.io.Se
     /**
      * @return true, if ih is target of this line number
      */
+    @Pure
     public boolean containsTarget( InstructionHandle ih ) {
         return this.ih == ih;
     }
@@ -56,6 +61,7 @@ public class LineNumberGen implements InstructionTargeter, Cloneable, java.io.Se
      * @param old_ih old target
      * @param new_ih new target
      */
+    @Impure
     public void updateTarget( InstructionHandle old_ih, InstructionHandle new_ih ) {
         if (old_ih != ih) {
             throw new ClassGenException("Not targeting " + old_ih + ", but " + ih + "}");
@@ -71,17 +77,21 @@ public class LineNumberGen implements InstructionTargeter, Cloneable, java.io.Se
      * This relies on that the instruction list has already been dumped to byte code or
      * or that the `setPositions' methods has been called for the instruction list.
      */
+    @SideEffectFree
+    @Impure
     public LineNumber getLineNumber() {
         return new LineNumber(ih.getPosition(), src_line);
     }
 
 
+    @Impure
     public void setInstruction( InstructionHandle ih ) {
         BranchInstruction.notifyTarget(this.ih, ih, this);
         this.ih = ih;
     }
 
 
+    @Impure
     public Object clone() {
         try {
             return super.clone();
@@ -92,16 +102,19 @@ public class LineNumberGen implements InstructionTargeter, Cloneable, java.io.Se
     }
 
 
+    @Pure
     public InstructionHandle getInstruction() {
         return ih;
     }
 
 
+    @Impure
     public void setSourceLine( int src_line ) {
         this.src_line = src_line;
     }
 
 
+    @Pure
     public int getSourceLine() {
         return src_line;
     }

@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * IMPDEP2 - Implementation dependent
@@ -24,6 +26,8 @@ package org.apache.bcel.generic;
  */
 public class IMPDEP2 extends Instruction {
 
+    @SideEffectFree
+    @Impure
     public IMPDEP2() {
         super(org.apache.bcel.Constants.IMPDEP2, (short) 1);
     }
@@ -37,6 +41,8 @@ public class IMPDEP2 extends Instruction {
      *
      * @param v Visitor object
      */
+    @SideEffectFree
+    @Impure
     public void accept( Visitor v ) {
         v.visitIMPDEP2(this);
     }

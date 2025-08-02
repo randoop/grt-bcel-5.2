@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * CALOAD - Load char from array
@@ -27,6 +29,8 @@ public class CALOAD extends ArrayInstruction implements StackProducer {
 
     /** Load char from array
      */
+    @SideEffectFree
+    @Impure
     public CALOAD() {
         super(org.apache.bcel.Constants.CALOAD);
     }
@@ -40,6 +44,7 @@ public class CALOAD extends ArrayInstruction implements StackProducer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackProducer(this);
         v.visitExceptionThrower(this);

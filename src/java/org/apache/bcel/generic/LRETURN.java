@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * LRETURN -  Return long from method
@@ -25,6 +27,8 @@ package org.apache.bcel.generic;
  */
 public class LRETURN extends ReturnInstruction {
 
+    @SideEffectFree
+    @Impure
     public LRETURN() {
         super(org.apache.bcel.Constants.LRETURN);
     }
@@ -38,6 +42,7 @@ public class LRETURN extends ReturnInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitExceptionThrower(this);
         v.visitTypedInstruction(this);

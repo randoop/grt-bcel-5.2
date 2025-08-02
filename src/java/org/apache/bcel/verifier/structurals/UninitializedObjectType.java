@@ -17,6 +17,9 @@
 package org.apache.bcel.verifier.structurals;
 
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.bcel.Constants;
 import org.apache.bcel.generic.ObjectType;
 import org.apache.bcel.generic.ReferenceType;
@@ -35,6 +38,8 @@ public class UninitializedObjectType extends ReferenceType implements Constants{
 	private ObjectType initialized;
 	
 	/** Creates a new instance. */
+	@SideEffectFree
+	@Impure
 	public UninitializedObjectType(ObjectType t){
 		super(T_UNKNOWN, "<UNINITIALIZED OBJECT OF TYPE '"+t.getClassName()+"'>");
 		initialized = t;
@@ -44,12 +49,14 @@ public class UninitializedObjectType extends ReferenceType implements Constants{
 	 * Returns the ObjectType of the same class as the one of the uninitialized object
 	 * represented by this UninitializedObjectType instance.
 	 */
+	@Pure
 	public ObjectType getInitialized(){
 		return initialized;
 	}
 
 	/** @return a hash code value for the object.
      */
+	@Pure
 	public int hashCode() { return initialized.hashCode(); }
 
 	/**
@@ -58,6 +65,7 @@ public class UninitializedObjectType extends ReferenceType implements Constants{
 	 * equal one another in this and the o instance.
 	 *
 	 */
+	@Pure
 	public boolean equals(Object o){
 		if (! (o instanceof UninitializedObjectType)) {
             return false;

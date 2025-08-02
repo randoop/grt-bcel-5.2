@@ -44,7 +44,10 @@
         <pathelement location="src/java">
         </pathelement>
       </src>
-      <classpath refid="build.classpath">
+      <classpath>
+        <path refid="build.classpath"/>
+        <pathelement
+                location="../../../scripts/build/checker-framework/checker/dist/checker-qual.jar"/>
       </classpath>
     </javac>
     <mkdir dir="${classesdir}/META-INF">

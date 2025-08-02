@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Denotes an unparameterized instruction to store a value into a local variable,
@@ -30,6 +32,8 @@ public abstract class StoreInstruction extends LocalVariableInstruction implemen
      * Instruction.readInstruction(). Not to be used otherwise.
      * tag and length are defined in readInstruction and initFromFile, respectively.
      */
+    @SideEffectFree
+    @Impure
     StoreInstruction(short canon_tag, short c_tag) {
         super(canon_tag, c_tag);
     }
@@ -40,6 +44,7 @@ public abstract class StoreInstruction extends LocalVariableInstruction implemen
      * @param c_tag Instruction number for compact version, ASTORE_0, e.g.
      * @param n local variable index (unsigned short)
      */
+    @Impure
     protected StoreInstruction(short opcode, short c_tag, int n) {
         super(opcode, c_tag, n);
     }
@@ -53,6 +58,7 @@ public abstract class StoreInstruction extends LocalVariableInstruction implemen
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackConsumer(this);
         v.visitPopInstruction(this);

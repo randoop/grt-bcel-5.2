@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -51,6 +53,7 @@ final class AttributeHTML implements org.apache.bcel.Constants {
     private ConstantPool constant_pool;
 
 
+    @Impure
     AttributeHTML(String dir, String class_name, ConstantPool constant_pool,
             ConstantHTML constant_html) throws IOException {
         this.class_name = class_name;
@@ -61,23 +64,27 @@ final class AttributeHTML implements org.apache.bcel.Constants {
     }
 
 
+    @Pure
     private final String codeLink( int link, int method_number ) {
         return "<A HREF=\"" + class_name + "_code.html#code" + method_number + "@" + link
                 + "\" TARGET=Code>" + link + "</A>";
     }
 
 
+    @Impure
     final void close() {
         file.println("</TABLE></BODY></HTML>");
         file.close();
     }
 
 
+    @Impure
     final void writeAttribute( Attribute attribute, String anchor ) throws IOException {
         writeAttribute(attribute, anchor, 0);
     }
 
 
+    @Impure
     final void writeAttribute( Attribute attribute, String anchor, int method_number )
             throws IOException {
         byte tag = attribute.getTag();

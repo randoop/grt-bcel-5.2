@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -43,6 +46,8 @@ public class FieldGen extends FieldGenOrMethodGen {
     private Object value = null;
     private static BCELComparator _cmp = new BCELComparator() {
 
+        @Pure
+        @Impure
         public boolean equals( Object o1, Object o2 ) {
             FieldGen THIS = (FieldGen) o1;
             FieldGen THAT = (FieldGen) o2;
@@ -51,6 +56,8 @@ public class FieldGen extends FieldGenOrMethodGen {
         }
 
 
+        @Pure
+        @Impure
         public int hashCode( Object o ) {
             FieldGen THIS = (FieldGen) o;
             return THIS.getSignature().hashCode() ^ THIS.getName().hashCode();
@@ -68,6 +75,7 @@ public class FieldGen extends FieldGenOrMethodGen {
      * @param name field name
      * @param cp constant pool
      */
+    @Impure
     public FieldGen(int access_flags, Type type, String name, ConstantPoolGen cp) {
         setAccessFlags(access_flags);
         setType(type);
@@ -82,6 +90,7 @@ public class FieldGen extends FieldGenOrMethodGen {
      * @param field Field object
      * @param cp constant pool (must contain the same entries as the field's constant pool)
      */
+    @Impure
     public FieldGen(Field field, ConstantPoolGen cp) {
         this(field.getAccessFlags(), Type.getType(field.getSignature()), field.getName(), cp);
         Attribute[] attrs = field.getAttributes();
@@ -95,6 +104,7 @@ public class FieldGen extends FieldGenOrMethodGen {
     }
 
 
+    @Impure
     private void setValue( int index ) {
         ConstantPool cp = this.cp.getConstantPool();
         Constant c = cp.getConstant(index);
@@ -106,6 +116,7 @@ public class FieldGen extends FieldGenOrMethodGen {
      * Set (optional) initial value of field, otherwise it will be set to null/0/false
      * by the JVM automatically.
      */
+    @Impure
     public void setInitValue( String str ) {
         checkType(new ObjectType("java.lang.String"));
         if (str != null) {
@@ -114,6 +125,7 @@ public class FieldGen extends FieldGenOrMethodGen {
     }
 
 
+    @Impure
     public void setInitValue( long l ) {
         checkType(Type.LONG);
         if (l != 0L) {
@@ -122,6 +134,7 @@ public class FieldGen extends FieldGenOrMethodGen {
     }
 
 
+    @Impure
     public void setInitValue( int i ) {
         checkType(Type.INT);
         if (i != 0) {
@@ -130,6 +143,7 @@ public class FieldGen extends FieldGenOrMethodGen {
     }
 
 
+    @Impure
     public void setInitValue( short s ) {
         checkType(Type.SHORT);
         if (s != 0) {
@@ -138,6 +152,7 @@ public class FieldGen extends FieldGenOrMethodGen {
     }
 
 
+    @Impure
     public void setInitValue( char c ) {
         checkType(Type.CHAR);
         if (c != 0) {
@@ -146,6 +161,7 @@ public class FieldGen extends FieldGenOrMethodGen {
     }
 
 
+    @Impure
     public void setInitValue( byte b ) {
         checkType(Type.BYTE);
         if (b != 0) {
@@ -154,6 +170,7 @@ public class FieldGen extends FieldGenOrMethodGen {
     }
 
 
+    @Impure
     public void setInitValue( boolean b ) {
         checkType(Type.BOOLEAN);
         if (b) {
@@ -162,6 +179,7 @@ public class FieldGen extends FieldGenOrMethodGen {
     }
 
 
+    @Impure
     public void setInitValue( float f ) {
         checkType(Type.FLOAT);
         if (f != 0.0) {
@@ -170,6 +188,7 @@ public class FieldGen extends FieldGenOrMethodGen {
     }
 
 
+    @Impure
     public void setInitValue( double d ) {
         checkType(Type.DOUBLE);
         if (d != 0.0) {
@@ -180,11 +199,14 @@ public class FieldGen extends FieldGenOrMethodGen {
 
     /** Remove any initial value.
      */
+    @Impure
     public void cancelInitValue() {
         value = null;
     }
 
 
+    @SideEffectFree
+    @Impure
     private void checkType( Type atype ) {
         if (type == null) {
             throw new ClassGenException("You haven't defined the type of the field yet");
@@ -201,6 +223,7 @@ public class FieldGen extends FieldGenOrMethodGen {
     /**
      * Get field object after having set up all necessary values.
      */
+    @Impure
     public Field getField() {
         String signature = getSignature();
         int name_index = cp.addUtf8(name);
@@ -216,6 +239,7 @@ public class FieldGen extends FieldGenOrMethodGen {
     }
 
 
+    @Impure
     private int addConstant() {
         switch (type.getType()) {
             case Constants.T_INT:
@@ -238,6 +262,8 @@ public class FieldGen extends FieldGenOrMethodGen {
     }
 
 
+    @Pure
+    @Impure
     public String getSignature() {
         return type.getSignature();
     }
@@ -247,6 +273,7 @@ public class FieldGen extends FieldGenOrMethodGen {
 
     /** Add observer for this object.
      */
+    @Impure
     public void addObserver( FieldObserver o ) {
         if (observers == null) {
             observers = new ArrayList();
@@ -257,6 +284,7 @@ public class FieldGen extends FieldGenOrMethodGen {
 
     /** Remove observer for this object.
      */
+    @Impure
     public void removeObserver( FieldObserver o ) {
         if (observers != null) {
             observers.remove(o);
@@ -268,6 +296,7 @@ public class FieldGen extends FieldGenOrMethodGen {
      * automatically whenever the state has changed, but has to be
      * called by the user after he has finished editing the object.
      */
+    @Impure
     public void update() {
         if (observers != null) {
             for (Iterator e = observers.iterator(); e.hasNext();) {
@@ -277,6 +306,7 @@ public class FieldGen extends FieldGenOrMethodGen {
     }
 
 
+    @SideEffectFree
     public String getInitValue() {
         if (value != null) {
             return value.toString();
@@ -292,6 +322,7 @@ public class FieldGen extends FieldGenOrMethodGen {
      *
      * @return String representation of field
      */
+    @Impure
     public final String toString() {
         String name, signature, access; // Short cuts to constant pool
         access = Utility.accessToString(access_flags);
@@ -310,6 +341,7 @@ public class FieldGen extends FieldGenOrMethodGen {
 
     /** @return deep copy of this field
      */
+    @Impure
     public FieldGen copy( ConstantPoolGen cp ) {
         FieldGen fg = (FieldGen) clone();
         fg.setConstantPool(cp);
@@ -320,6 +352,7 @@ public class FieldGen extends FieldGenOrMethodGen {
     /**
      * @return Comparison strategy object
      */
+    @Pure
     public static BCELComparator getComparator() {
         return _cmp;
     }
@@ -328,6 +361,7 @@ public class FieldGen extends FieldGenOrMethodGen {
     /**
      * @param comparator Comparison strategy object
      */
+    @Impure
     public static void setComparator( BCELComparator comparator ) {
         _cmp = comparator;
     }
@@ -340,6 +374,7 @@ public class FieldGen extends FieldGenOrMethodGen {
      * 
      * @see java.lang.Object#equals(java.lang.Object)
      */
+    @Impure
     public boolean equals( Object obj ) {
         return _cmp.equals(this, obj);
     }
@@ -351,6 +386,7 @@ public class FieldGen extends FieldGenOrMethodGen {
      * 
      * @see java.lang.Object#hashCode()
      */
+    @Impure
     public int hashCode() {
         return _cmp.hashCode(this);
     }

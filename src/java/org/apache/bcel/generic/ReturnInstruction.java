@@ -16,6 +16,10 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Deterministic;
 import org.apache.bcel.Constants;
 import org.apache.bcel.ExceptionConstants;
 
@@ -32,6 +36,8 @@ public abstract class ReturnInstruction extends Instruction implements Exception
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     ReturnInstruction() {
     }
 
@@ -39,11 +45,15 @@ public abstract class ReturnInstruction extends Instruction implements Exception
     /**
      * @param opcode of instruction
      */
+    @SideEffectFree
+    @Impure
     protected ReturnInstruction(short opcode) {
         super(opcode, (short) 1);
     }
 
 
+    @Pure
+    @Deterministic
     public Type getType() {
         switch (opcode) {
             case Constants.IRETURN:
@@ -64,6 +74,7 @@ public abstract class ReturnInstruction extends Instruction implements Exception
     }
 
 
+    @Pure
     public Class[] getExceptions() {
         return new Class[] {
             ExceptionConstants.ILLEGAL_MONITOR_STATE
@@ -73,6 +84,9 @@ public abstract class ReturnInstruction extends Instruction implements Exception
 
     /** @return type associated with the instruction
      */
+    @Pure
+    @Deterministic
+    @Impure
     public Type getType( ConstantPoolGen cp ) {
         return getType();
     }

@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * FASTORE -  Store into float array
@@ -27,6 +29,8 @@ public class FASTORE extends ArrayInstruction implements StackConsumer {
 
     /** Store float into array
      */
+    @SideEffectFree
+    @Impure
     public FASTORE() {
         super(org.apache.bcel.Constants.FASTORE);
     }
@@ -40,6 +44,7 @@ public class FASTORE extends ArrayInstruction implements StackConsumer {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitStackConsumer(this);
         v.visitExceptionThrower(this);

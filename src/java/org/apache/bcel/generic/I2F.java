@@ -15,6 +15,8 @@
  *
  */
 package org.apache.bcel.generic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** 
  * I2F - Convert int to float
@@ -27,6 +29,8 @@ public class I2F extends ConversionInstruction {
 
     /** Convert int to float
      */
+    @SideEffectFree
+    @Impure
     public I2F() {
         super(org.apache.bcel.Constants.I2F);
     }
@@ -40,6 +44,7 @@ public class I2F extends ConversionInstruction {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitTypedInstruction(this);
         v.visitStackProducer(this);

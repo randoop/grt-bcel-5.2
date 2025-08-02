@@ -15,6 +15,9 @@
  *
  */ 
 package org.apache.bcel.verifier.exc;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 
 /**
@@ -37,12 +40,14 @@ public abstract class VerifierConstraintViolatedException extends RuntimeExcepti
 	/**
 	 * Constructs a new VerifierConstraintViolatedException with null as its error message string.
 	 */
+	@SideEffectFree
 	VerifierConstraintViolatedException(){
 		super();
 	}
 	/**
 	 * Constructs a new VerifierConstraintViolatedException with the specified error message.
 	 */
+	@SideEffectFree
 	VerifierConstraintViolatedException(String message){
 		super(message); // Not that important
 		detailMessage = message;
@@ -54,6 +59,7 @@ public abstract class VerifierConstraintViolatedException extends RuntimeExcepti
 	    is always replaced by the empty string (""). In particular, after invoking this
 	    method, the error message of this object can no longer be null.
 	*/
+	@Impure
 	public void extendMessage(String pre, String post){
 		if (pre  == null) {
             pre="";
@@ -70,6 +76,7 @@ public abstract class VerifierConstraintViolatedException extends RuntimeExcepti
 	 * Returns the error message string of this VerifierConstraintViolatedException object.
 	 * @return the error message string of this VerifierConstraintViolatedException.
 	 */
+	@Pure
 	public String getMessage(){
 		return detailMessage;
 	}

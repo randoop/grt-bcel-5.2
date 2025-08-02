@@ -15,6 +15,8 @@
  *
  */ 
 package org.apache.bcel.verifier.exc;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /**
@@ -28,6 +30,8 @@ package org.apache.bcel.verifier.exc;
  * @author Enver Haase
  */
 public abstract class StaticCodeConstraintException extends CodeConstraintException{
+	@SideEffectFree
+	@Impure
 	public StaticCodeConstraintException(String message){
 		super(message);
 	}

@@ -16,6 +16,10 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -40,6 +44,8 @@ public final class SourceFile extends Attribute {
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use clone() for a physical copy.
      */
+    @SideEffectFree
+    @Impure
     public SourceFile(SourceFile c) {
         this(c.getNameIndex(), c.getLength(), c.getSourceFileIndex(), c.getConstantPool());
     }
@@ -53,6 +59,7 @@ public final class SourceFile extends Attribute {
      * @param constant_pool Array of constants
      * @throws IOException
      */
+    @Impure
     SourceFile(int name_index, int length, DataInputStream file, ConstantPool constant_pool)
             throws IOException {
         this(name_index, length, file.readUnsignedShort(), constant_pool);
@@ -72,6 +79,8 @@ public final class SourceFile extends Attribute {
      * information has to be supplied the consumer of this attribute - in
      * many cases, the JVM.
      */
+    @SideEffectFree
+    @Impure
     public SourceFile(int name_index, int length, int sourcefile_index, ConstantPool constant_pool) {
         super(Constants.ATTR_SOURCE_FILE, name_index, length, constant_pool);
         this.sourcefile_index = sourcefile_index;
@@ -85,6 +94,7 @@ public final class SourceFile extends Attribute {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitSourceFile(this);
     }
@@ -96,6 +106,7 @@ public final class SourceFile extends Attribute {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         super.dump(file);
         file.writeShort(sourcefile_index);
@@ -105,6 +116,7 @@ public final class SourceFile extends Attribute {
     /**
      * @return Index in constant pool of source file name.
      */
+    @Pure
     public final int getSourceFileIndex() {
         return sourcefile_index;
     }
@@ -113,6 +125,7 @@ public final class SourceFile extends Attribute {
     /**
      * @param sourcefile_index
      */
+    @Impure
     public final void setSourceFileIndex( int sourcefile_index ) {
         this.sourcefile_index = sourcefile_index;
     }
@@ -121,6 +134,9 @@ public final class SourceFile extends Attribute {
     /**
      * @return Source file name.
      */
+    @Pure
+    @Deterministic
+    @Impure
     public final String getSourceFileName() {
         ConstantUtf8 c = (ConstantUtf8) constant_pool.getConstant(sourcefile_index,
                 Constants.CONSTANT_Utf8);
@@ -131,6 +147,9 @@ public final class SourceFile extends Attribute {
     /**
      * @return String representation
      */
+    @Pure
+    @Deterministic
+    @Impure
     public final String toString() {
         return "SourceFile(" + getSourceFileName() + ")";
     }
@@ -139,6 +158,7 @@ public final class SourceFile extends Attribute {
     /**
      * @return deep copy of this attribute
      */
+    @SideEffectFree
     public Attribute copy( ConstantPool _constant_pool ) {
         return (SourceFile) clone();
     }

@@ -16,6 +16,9 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -40,6 +43,8 @@ public final class ConstantNameAndType extends Constant {
     /**
      * Initialize from another object.
      */
+    @SideEffectFree
+    @Impure
     public ConstantNameAndType(ConstantNameAndType c) {
         this(c.getNameIndex(), c.getSignatureIndex());
     }
@@ -51,6 +56,7 @@ public final class ConstantNameAndType extends Constant {
      * @param file Input stream
      * @throws IOException
      */
+    @Impure
     ConstantNameAndType(DataInputStream file) throws IOException {
         this(file.readUnsignedShort(), file.readUnsignedShort());
     }
@@ -60,6 +66,8 @@ public final class ConstantNameAndType extends Constant {
      * @param name_index Name of field/method
      * @param signature_index and its signature
      */
+    @SideEffectFree
+    @Impure
     public ConstantNameAndType(int name_index, int signature_index) {
         super(Constants.CONSTANT_NameAndType);
         this.name_index = name_index;
@@ -74,6 +82,7 @@ public final class ConstantNameAndType extends Constant {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitConstantNameAndType(this);
     }
@@ -85,6 +94,7 @@ public final class ConstantNameAndType extends Constant {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         file.writeByte(tag);
         file.writeShort(name_index);
@@ -95,6 +105,7 @@ public final class ConstantNameAndType extends Constant {
     /**
      * @return Name index in constant pool of field/method name.
      */
+    @Pure
     public final int getNameIndex() {
         return name_index;
     }
@@ -102,6 +113,7 @@ public final class ConstantNameAndType extends Constant {
 
     /** @return name
      */
+    @Impure
     public final String getName( ConstantPool cp ) {
         return cp.constantToString(getNameIndex(), Constants.CONSTANT_Utf8);
     }
@@ -110,6 +122,7 @@ public final class ConstantNameAndType extends Constant {
     /**
      * @return Index in constant pool of field/method signature.
      */
+    @Pure
     public final int getSignatureIndex() {
         return signature_index;
     }
@@ -117,6 +130,7 @@ public final class ConstantNameAndType extends Constant {
 
     /** @return signature
      */
+    @Impure
     public final String getSignature( ConstantPool cp ) {
         return cp.constantToString(getSignatureIndex(), Constants.CONSTANT_Utf8);
     }
@@ -125,6 +139,7 @@ public final class ConstantNameAndType extends Constant {
     /**
      * @param name_index the name index of this constant
      */
+    @Impure
     public final void setNameIndex( int name_index ) {
         this.name_index = name_index;
     }
@@ -133,6 +148,7 @@ public final class ConstantNameAndType extends Constant {
     /**
      * @param signature_index the signature index in the constant pool of this type
      */
+    @Impure
     public final void setSignatureIndex( int signature_index ) {
         this.signature_index = signature_index;
     }
@@ -141,6 +157,7 @@ public final class ConstantNameAndType extends Constant {
     /**
      * @return String representation
      */
+    @SideEffectFree
     public final String toString() {
         return super.toString() + "(name_index = " + name_index + ", signature_index = "
                 + signature_index + ")";

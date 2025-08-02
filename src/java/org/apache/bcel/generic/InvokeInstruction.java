@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.generic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.StringTokenizer;
 import org.apache.bcel.Constants;
 import org.apache.bcel.classfile.Constant;
@@ -34,6 +36,8 @@ public abstract class InvokeInstruction extends FieldOrMethod implements Excepti
      * Empty constructor needed for the Class.newInstance() statement in
      * Instruction.readInstruction(). Not to be used otherwise.
      */
+    @SideEffectFree
+    @Impure
     InvokeInstruction() {
     }
 
@@ -41,6 +45,7 @@ public abstract class InvokeInstruction extends FieldOrMethod implements Excepti
     /**
      * @param index to constant pool
      */
+    @Impure
     protected InvokeInstruction(short opcode, int index) {
         super(opcode, index);
     }
@@ -49,6 +54,7 @@ public abstract class InvokeInstruction extends FieldOrMethod implements Excepti
     /**
      * @return mnemonic for instruction with symbolic references resolved
      */
+    @Impure
     public String toString( ConstantPool cp ) {
         Constant c = cp.getConstant(index);
         StringTokenizer tok = new StringTokenizer(cp.constantToString(c));
@@ -62,6 +68,7 @@ public abstract class InvokeInstruction extends FieldOrMethod implements Excepti
      * constant pool entry they reference.
      * @return Number of words consumed from stack by this instruction
      */
+    @Impure
     public int consumeStack( ConstantPoolGen cpg ) {
         String signature = getSignature(cpg);
         Type[] args = Type.getArgumentTypes(signature);
@@ -84,6 +91,7 @@ public abstract class InvokeInstruction extends FieldOrMethod implements Excepti
      * constant pool entry they reference.
      * @return Number of words produced onto stack by this instruction
      */
+    @Impure
     public int produceStack( ConstantPoolGen cpg ) {
         return getReturnType(cpg).getSize();
     }
@@ -91,6 +99,7 @@ public abstract class InvokeInstruction extends FieldOrMethod implements Excepti
 
     /** @return return type of referenced method.
      */
+    @Impure
     public Type getType( ConstantPoolGen cpg ) {
         return getReturnType(cpg);
     }
@@ -98,6 +107,7 @@ public abstract class InvokeInstruction extends FieldOrMethod implements Excepti
 
     /** @return name of referenced method.
      */
+    @Impure
     public String getMethodName( ConstantPoolGen cpg ) {
         return getName(cpg);
     }
@@ -105,6 +115,7 @@ public abstract class InvokeInstruction extends FieldOrMethod implements Excepti
 
     /** @return return type of referenced method.
      */
+    @Impure
     public Type getReturnType( ConstantPoolGen cpg ) {
         return Type.getReturnType(getSignature(cpg));
     }
@@ -112,6 +123,7 @@ public abstract class InvokeInstruction extends FieldOrMethod implements Excepti
 
     /** @return argument types of referenced method.
      */
+    @Impure
     public Type[] getArgumentTypes( ConstantPoolGen cpg ) {
         return Type.getArgumentTypes(getSignature(cpg));
     }

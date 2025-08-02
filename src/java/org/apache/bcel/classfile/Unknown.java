@@ -16,6 +16,8 @@
  */
 package org.apache.bcel.classfile;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -49,6 +51,7 @@ public final class Unknown extends Attribute {
 
     /** @return array of unknown attributes, but just one for each kind.
      */
+    @Impure
     static Unknown[] getUnknownAttributes() {
         Unknown[] unknowns = new Unknown[unknown_attributes.size()];
         Iterator entries = unknown_attributes.values().iterator();
@@ -64,6 +67,7 @@ public final class Unknown extends Attribute {
      * Initialize from another object. Note that both objects use the same
      * references (shallow copy). Use clone() for a physical copy.
      */
+    @Impure
     public Unknown(Unknown c) {
         this(c.getNameIndex(), c.getLength(), c.getBytes(), c.getConstantPool());
     }
@@ -77,6 +81,7 @@ public final class Unknown extends Attribute {
      * @param bytes Attribute contents
      * @param constant_pool Array of constants
      */
+    @Impure
     public Unknown(int name_index, int length, byte[] bytes, ConstantPool constant_pool) {
         super(Constants.ATTR_UNKNOWN, name_index, length, constant_pool);
         this.bytes = bytes;
@@ -94,6 +99,7 @@ public final class Unknown extends Attribute {
      * @param constant_pool Array of constants
      * @throws IOException
      */
+    @Impure
     Unknown(int name_index, int length, DataInputStream file, ConstantPool constant_pool)
             throws IOException {
         this(name_index, length, (byte[]) null, constant_pool);
@@ -111,6 +117,7 @@ public final class Unknown extends Attribute {
      *
      * @param v Visitor object
      */
+    @Impure
     public void accept( Visitor v ) {
         v.visitUnknown(this);
     }
@@ -122,6 +129,7 @@ public final class Unknown extends Attribute {
      * @param file Output file stream
      * @throws IOException
      */
+    @Impure
     public final void dump( DataOutputStream file ) throws IOException {
         super.dump(file);
         if (length > 0) {
@@ -133,6 +141,7 @@ public final class Unknown extends Attribute {
     /**
      * @return data bytes.
      */
+    @Pure
     public final byte[] getBytes() {
         return bytes;
     }
@@ -141,6 +150,7 @@ public final class Unknown extends Attribute {
     /**
      * @return name of attribute.
      */
+    @Pure
     public final String getName() {
         return name;
     }
@@ -149,6 +159,7 @@ public final class Unknown extends Attribute {
     /**
      * @param bytes the bytes to set
      */
+    @Impure
     public final void setBytes( byte[] bytes ) {
         this.bytes = bytes;
     }
@@ -157,6 +168,7 @@ public final class Unknown extends Attribute {
     /**
      * @return String representation.
      */
+    @Impure
     public final String toString() {
         if (length == 0 || bytes == null) {
             return "(Unknown attribute " + name + ")";
@@ -176,6 +188,7 @@ public final class Unknown extends Attribute {
     /**
      * @return deep copy of this attribute
      */
+    @Impure
     public Attribute copy( ConstantPool _constant_pool ) {
         Unknown c = (Unknown) clone();
         if (bytes != null) {
